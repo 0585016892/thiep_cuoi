@@ -1,171 +1,266 @@
+/* ============================================
+   GLOBAL DOUBLE HAPPINESS - BURGUNDY & CHAMPAGNE
+============================================ */
+
 .global-hy-container {
   position: fixed;
   inset: 0;
-
   width: 100%;
   height: 100%;
-
   overflow: hidden;
-
   pointer-events: none;
-
   z-index: 2;
+  isolation: isolate;
 }
 
-/* ICON */
+/* DOUBLE HAPPINESS */
+
 .global-hy {
   position: absolute;
-  top: -10%;
-  color: rgb(255 0 85 / 55%);
-  font-size: 26px;
-  font-family: serif;
+  top: -8%;
+  display: block;
+  color: #782d3d;
+  font-family: "Times New Roman", serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1;
   text-shadow:
-    0 0 10px rgb(254 100 156 / 40%),
-    0 0 25px rgb(225 18 73 / 20%);
+    0 1px 5px rgba(195, 160, 106, 0.18),
+    0 0 12px rgba(195, 160, 106, 0.12);
   animation-name: fallingHy;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
-  -webkit-user-select: none;
   user-select: none;
+  -webkit-user-select: none;
+  will-change: transform, opacity;
 }
 
-/* animation */
+/* FALLING ANIMATION */
+
 @keyframes fallingHy {
   0% {
-    transform: translateY(-120px) rotate(0deg) translateX(0px);
-
+    transform: translate3d(0, -8vh, 0) rotate(-15deg);
     opacity: 0;
   }
 
-  10% {
-    opacity: 1;
+  12% {
+    opacity: 0.65;
   }
 
   50% {
-    transform: translateY(50vh) rotate(180deg) translateX(30px);
+    transform: translate3d(18px, 50vh, 0) rotate(160deg);
+    opacity: 0.55;
+  }
+
+  85% {
+    opacity: 0.4;
   }
 
   100% {
-    transform: translateY(110vh) rotate(360deg) translateX(-30px);
-
+    transform: translate3d(-15px, 110vh, 0) rotate(340deg);
     opacity: 0;
   }
 }
 
-/* RANDOM */
+/* POSITION & RANDOM TIMING */
+
 .hy-0 {
   left: 3%;
-  animation-duration: 10s;
+  font-size: 15px;
+  animation-duration: 17s;
   animation-delay: 0s;
-  font-size: 18px;
 }
 
 .hy-1 {
   left: 10%;
-  animation-duration: 14s;
-  animation-delay: 1s;
+  font-size: 18px;
+  animation-duration: 21s;
+  animation-delay: 4s;
 }
 
 .hy-2 {
   left: 18%;
-  animation-duration: 11s;
-  animation-delay: 2s;
+  font-size: 14px;
+  animation-duration: 19s;
+  animation-delay: 8s;
 }
 
 .hy-3 {
   left: 26%;
-  animation-duration: 15s;
-  animation-delay: 0s;
+  font-size: 17px;
+  animation-duration: 23s;
+  animation-delay: 2s;
 }
 
 .hy-4 {
   left: 35%;
-  animation-duration: 12s;
-  animation-delay: 3s;
+  font-size: 14px;
+  animation-duration: 20s;
+  animation-delay: 11s;
 }
 
 .hy-5 {
   left: 44%;
-  animation-duration: 16s;
-  animation-delay: 1s;
+  font-size: 18px;
+  animation-duration: 24s;
+  animation-delay: 5s;
 }
 
 .hy-6 {
   left: 53%;
-  animation-duration: 13s;
-  animation-delay: 4s;
+  font-size: 15px;
+  animation-duration: 19s;
+  animation-delay: 13s;
 }
 
 .hy-7 {
   left: 62%;
-  animation-duration: 10s;
-  animation-delay: 2s;
+  font-size: 14px;
+  animation-duration: 22s;
+  animation-delay: 7s;
 }
 
 .hy-8 {
   left: 70%;
-  animation-duration: 14s;
-  animation-delay: 0s;
+  font-size: 17px;
+  animation-duration: 21s;
+  animation-delay: 1s;
 }
 
 .hy-9 {
   left: 78%;
-  animation-duration: 12s;
-  animation-delay: 3s;
+  font-size: 14px;
+  animation-duration: 18s;
+  animation-delay: 10s;
 }
 
 .hy-10 {
   left: 86%;
-  animation-duration: 15s;
-  animation-delay: 1s;
+  font-size: 18px;
+  animation-duration: 23s;
+  animation-delay: 6s;
 }
 
 .hy-11 {
   left: 94%;
-  animation-duration: 11s;
-  animation-delay: 4s;
+  font-size: 15px;
+  animation-duration: 20s;
+  animation-delay: 14s;
 }
 
 .hy-12 {
   left: 7%;
-  animation-duration: 17s;
-  animation-delay: 5s;
+  font-size: 13px;
+  animation-duration: 25s;
+  animation-delay: 12s;
 }
 
 .hy-13 {
   left: 22%;
-  animation-duration: 13s;
-  animation-delay: 6s;
+  font-size: 16px;
+  animation-duration: 22s;
+  animation-delay: 16s;
 }
 
 .hy-14 {
   left: 40%;
-  animation-duration: 15s;
-  animation-delay: 2s;
+  font-size: 13px;
+  animation-duration: 24s;
+  animation-delay: 9s;
 }
 
 .hy-15 {
   left: 58%;
-  animation-duration: 12s;
-  animation-delay: 5s;
+  font-size: 16px;
+  animation-duration: 20s;
+  animation-delay: 17s;
 }
 
 .hy-16 {
   left: 75%;
-  animation-duration: 16s;
-  animation-delay: 3s;
+  font-size: 14px;
+  animation-duration: 25s;
+  animation-delay: 11s;
 }
 
 .hy-17 {
   left: 90%;
-  animation-duration: 14s;
-  animation-delay: 6s;
+  font-size: 16px;
+  animation-duration: 22s;
+  animation-delay: 18s;
 }
 
-/* MOBILE */
+/* TABLET */
+
 @media (max-width: 768px) {
   .global-hy {
-    font-size: 16px;
-    opacity: 0.5;
+    font-size: 13px;
+    color: rgba(195, 160, 106, 0.42);
+    text-shadow: 0 0 8px rgba(195, 160, 106, 0.12);
+  }
+
+  .hy-0,
+  .hy-2,
+  .hy-4,
+  .hy-6,
+  .hy-8,
+  .hy-10,
+  .hy-12,
+  .hy-14,
+  .hy-16 {
+    font-size: 11px;
+  }
+
+  .hy-1,
+  .hy-3,
+  .hy-5,
+  .hy-7,
+  .hy-9,
+  .hy-11,
+  .hy-13,
+  .hy-15,
+  .hy-17 {
+    font-size: 14px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+  .global-hy {
+    color: rgba(195, 160, 106, 0.35);
+  }
+
+  .hy-1,
+  .hy-5,
+  .hy-10,
+  .hy-15 {
+    font-size: 12px;
+  }
+
+  .hy-0,
+  .hy-2,
+  .hy-3,
+  .hy-4,
+  .hy-6,
+  .hy-7,
+  .hy-8,
+  .hy-9,
+  .hy-11,
+  .hy-12,
+  .hy-13,
+  .hy-14,
+  .hy-16,
+  .hy-17 {
+    font-size: 10px;
+  }
+}
+
+/* REDUCE MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .global-hy {
+    animation: none;
+    opacity: 0.2;
   }
 }

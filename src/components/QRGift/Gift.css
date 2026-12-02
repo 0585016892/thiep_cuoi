@@ -405,7 +405,7 @@
   position: absolute;
   pointer-events: none;
   z-index: 10;
-  color: rgb(124, 184, 130); /* Tông xanh mint lá cây nhẹ nhàn, quý phái */
+  color: #701f2b; /* Tông xanh mint lá cây nhẹ nhàn, quý phái */
   display: inline-block;
   will-change: transform, opacity;
   animation: sparkleTwinkle linear infinite;

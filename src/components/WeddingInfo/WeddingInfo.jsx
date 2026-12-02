@@ -1,91 +1,38 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
-import { FaMapMarkerAlt, FaCalendarAlt, FaClock } from "react-icons/fa";
+import {
+  FaMapMarkerAlt,
+  FaCalendarAlt,
+  FaClock,
+  FaHeart,
+} from "react-icons/fa";
+
 import "./WeddingInfo.css";
 import ringImage from "../../assets/Bill.png";
-import { layKhach } from "../../api/guestApi"; // Sửa theo đường dẫn API thực tế
+const WeddingInfo = ({ weddingParty }) => {
+  const { laNhaGai, khaiTiec } = weddingParty;
 
-const WeddingInfo = () => {
-  const [laKhachNhaGai, setLaKhachNhaGai] = useState(false);
-  const [dangTaiKhach, setDangTaiKhach] = useState(true);
+  const nhaTrai = {
+    className: "groom-family",
+    title: "HỌ NHÀ TRAI",
+    ong: "Trần Khánh Duy",
+    ba: "Nguyễn Thị Thịnh",
+    diaChi1: "Thôn 4, xã Vũ Quý, tỉnh Hưng Yên",
+    diaChi2: "Thôn Đồng Tâm, xã Vũ An, tỉnh Thái Bình",
+  };
 
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const guestId = params.get("guest");
+  const nhaGai = {
+    className: "bride-family",
+    title: "HỌ NHÀ GÁI",
+    ong: "Nguyễn Ngọc Ánh",
+    ba: "Đoàn Thị Thìn",
+    diaChi1: "Thôn Ngái Đông, xã Quang Bình, tỉnh Hưng Yên",
+    diaChi2: "Thôn Đông, xã Quang Bình, tỉnh Thái Bình",
+  };
 
-    if (!guestId) {
-      setDangTaiKhach(false);
-      return;
-    }
+  const giaDinh = laNhaGai ? [nhaGai, nhaTrai] : [nhaTrai, nhaGai];
 
-    let cancelled = false;
-
-    layKhach(guestId)
-      .then((data) => {
-        if (cancelled) return;
-
-        if (data?.thanhCong && data?.khach) {
-          const quanHe = String(data.khach.quanHe || "")
-            .trim()
-            .toLowerCase();
-
-          setLaKhachNhaGai(quanHe === "bạn cô dâu");
-        }
-      })
-      .catch((error) => {
-        console.error("Không thể lấy thông tin khách mời:", error);
-      })
-      .finally(() => {
-        if (!cancelled) setDangTaiKhach(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  if (dangTaiKhach) return null;
-
-  // Đảo thứ tự hai bên gia đình theo nhóm khách mời.
-  const giaDinh = laKhachNhaGai
-    ? [
-        {
-          className: "bride-family",
-          title: "HỌ NHÀ GÁI",
-          ong: "Nguyễn Ngọc Ánh",
-          ba: "Đoàn Thị Thìn",
-          diaChi1: "Thôn Ngái Đông, xã Quang Bình, tỉnh Hưng Yên",
-          diaChi2: "Thôn Đông, xã Quang Bình, tỉnh Thái Bình",
-        },
-        {
-          className: "groom-family",
-          title: "HỌ NHÀ TRAI",
-          ong: "Trần Khánh Duy",
-          ba: "Nguyễn Thị Thịnh",
-          diaChi1: "Thôn 4, xã Vũ Quý, tỉnh Hưng Yên",
-          diaChi2: "Thôn Đồng Tâm, xã Vũ An, tỉnh Thái Bình",
-        },
-      ]
-    : [
-        {
-          className: "groom-family",
-          title: "HỌ NHÀ TRAI",
-          ong: "Trần Khánh Duy",
-          ba: "Nguyễn Thị Thịnh",
-          diaChi1: "Thôn 4, xã Vũ Quý, tỉnh Hưng Yên",
-          diaChi2: "Thôn Đồng Tâm, xã Vũ An, tỉnh Thái Bình",
-        },
-        {
-          className: "bride-family",
-          title: "HỌ NHÀ GÁI",
-          ong: "Nguyễn Ngọc Ánh",
-          ba: "Đoàn Thị Thìn",
-          diaChi1: "Thôn Ngái Đông, xã Quang Bình, tỉnh Hưng Yên",
-          diaChi2: "Thôn Đông, xã Quang Bình, tỉnh Thái Bình",
-        },
-      ];
-
-  const thongTinCoDauChuRe = laKhachNhaGai
+  const thongTinCoDauChuRe = laNhaGai
     ? [
         { role: "ÚT NỮ", name: "Trang Trang" },
         { role: "TRƯỞNG NAM", name: "Khánh Hưng" },
@@ -97,106 +44,199 @@ const WeddingInfo = () => {
 
   return (
     <section className="wedding-arch-section">
-      <div className="bg-leaf-pattern"></div>
-
       <motion.div
         className="arch-card-container"
         initial={{ opacity: 0, y: 35 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-50px" }}
-        transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+        viewport={{ once: true, margin: "-40px" }}
+        transition={{
+          duration: 1.1,
+          ease: [0.16, 1, 0.3, 1],
+        }}
       >
-        <div className="arch-inner-border"></div>
+        {/* Decorative border */}
+        <div className="arch-inner-border" />
 
-        <div className="arch-header">
-          <span className="sub-title-tag">SAVE OUR DATE</span>
-          <h2 className="main-title">Trân Trọng Báo Tin</h2>
+        <div className="wedding-card-decoration">
+          <span className="decoration-flower">✿</span>
+          <span className="decoration-leaf">❧</span>
+        </div>
+
+        {/* HEADER */}
+        <motion.div
+          className="arch-header"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.9, delay: 0.2 }}
+        >
+          <span className="sub-title-tag">THE WEDDING INVITATION</span>
+
+          <h2 className="main-title">Thông Tin Lễ Cưới</h2>
+
           <div className="header-divider">
-            <span className="line"></span>
-            <span className="leaf-symbol">🌿</span>
-            <span className="line"></span>
+            <span className="line" />
+            <FaHeart className="divider-heart" />
+            <span className="line" />
           </div>
-        </div>
+        </motion.div>
 
+        {/* FAMILY INFORMATION */}
         <div className="families-container">
-          {giaDinh.map((family) => (
-            <div
-              className={`family-box ${family.className}`}
-              key={family.title}
-            >
-              <span className="family-title">{family.title}</span>
+          {giaDinh.map((family, index) => (
+            <React.Fragment key={family.className}>
+              <motion.div
+                className={`family-box ${family.className}`}
+                initial={{
+                  opacity: 0,
+                  x: index === 0 ? -25 : 25,
+                }}
+                whileInView={{
+                  opacity: 1,
+                  x: 0,
+                }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 0.8,
+                  delay: 0.3 + index * 0.2,
+                }}
+              >
+                <span className="family-title">{family.title}</span>
 
-              <p className="parents-name">
-                Ông: <strong>{family.ong}</strong>
-              </p>
+                <p className="parents-name">
+                  Ông: <strong>{family.ong}</strong>
+                </p>
 
-              <p className="parents-name">
-                Bà: <strong>{family.ba}</strong>
-              </p>
+                <p className="parents-name">
+                  Bà: <strong>{family.ba}</strong>
+                </p>
 
-              <p className="family-location">
-                <FaMapMarkerAlt className="mini-icon" /> {family.diaChi1}
-              </p>
+                <div className="family-locations">
+                  <p className="family-location">
+                    <FaMapMarkerAlt />
+                    <span>{family.diaChi1}</span>
+                  </p>
 
-              <p className="family-location" style={{ fontSize: "11px" }}>
-                <FaMapMarkerAlt className="mini-icon" /> {family.diaChi2}
-              </p>
-            </div>
-          ))}
+                  <p className="family-location">
+                    <FaMapMarkerAlt />
+                    <span>{family.diaChi2}</span>
+                  </p>
+                </div>
+              </motion.div>
 
-          <div className="family-center-icon">
-            <img
-              src={ringImage}
-              alt="Nhẫn cưới"
-              className="wedding-ring-icon"
-            />
-          </div>
-        </div>
-
-        <div className="hero-couple-names">
-          {thongTinCoDauChuRe.map((person, index) => (
-            <React.Fragment key={person.role}>
-              {index === 1 && <span className="couple-ampersand">&</span>}
-
-              <div className="person-block">
-                <span className="person-role">{person.role}</span>
-                <h3 className="person-name">{person.name}</h3>
-              </div>
+              {index === 0 && (
+                <div className="family-separator">
+                  <span />
+                  <img src={ringImage} alt="Nhẫn cưới" />
+                  <span />
+                </div>
+              )}
             </React.Fragment>
           ))}
         </div>
 
-        <div className="event-details-card">
+        {/* INVITATION MESSAGE */}
+        <motion.div
+          className="invitation-message"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.9, delay: 0.5 }}
+        >
+          <p>TRÂN TRỌNG BÁO TIN</p>
+          <p>LỄ THÀNH HÔN CỦA CON CHÚNG TÔI</p>
+        </motion.div>
+
+        {/* COUPLE NAMES */}
+        <div className="hero-couple-names">
+          {thongTinCoDauChuRe.map((person, index) => (
+            <React.Fragment key={person.role}>
+              {index === 1 && (
+                <motion.span
+                  className="couple-ampersand"
+                  initial={{ opacity: 0, scale: 0.5 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1 }}
+                >
+                  &
+                </motion.span>
+              )}
+
+              <motion.div
+                className="person-block"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 1,
+                  delay: 0.3 + index * 0.3,
+                }}
+              >
+                <span className="person-role">{person.role}</span>
+
+                <h3 className="person-name">{person.name}</h3>
+              </motion.div>
+            </React.Fragment>
+          ))}
+        </div>
+
+        {/* EVENT DETAILS */}
+        <motion.div
+          className="event-details-card"
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1, delay: 0.5 }}
+        >
+          <div className="event-ornament">
+            <span />
+            <FaHeart />
+            <span />
+          </div>
+
           <h5>
-            TRÂN TRỌNG KÍNH MỜI QUÝ KHÁCH ĐẾN DỰ BỮA CƠM THÂN MẬT CHUNG VUI CÙNG
-            GIA ĐÌNH CHÚNG TÔI
+            TRÂN TRỌNG KÍNH MỜI QUÝ KHÁCH
+            <br />
+            ĐẾN CHUNG VUI CÙNG GIA ĐÌNH CHÚNG TÔI
           </h5>
+
           <p className="venue-header">
-            {laKhachNhaGai
+            {laNhaGai
               ? "TẠI TƯ GIA NHÀ GÁI"
               : "LỄ THÀNH HÔN CỬ HÀNH TẠI TƯ GIA NHÀ TRAI"}
           </p>
 
           <div className="event-time-badge">
-            <FaClock className="time-icon" />
-            <span>
-              {laKhachNhaGai ? "Vào lúc 9:00 Sáng " : "Vào lúc 8:00 Sáng"}
-            </span>
+            <FaClock />
+            <span>VÀO LÚC {khaiTiec} SÁNG</span>
           </div>
 
+          {/* WEDDING DATE */}
           <div className="minimal-date-display">
-            <div className="date-col text-col">CHỦ NHẬT</div>
+            <div className="date-col weekday-col">CHỦ NHẬT</div>
+
             <div className="date-col number-col">27</div>
-            <div className="date-col text-col">
+
+            <div className="date-divider" />
+
+            <div className="date-col month-col">
               <span>THÁNG 12</span>
               <span className="year-sub">2026</span>
             </div>
           </div>
 
           <div className="lunar-pill">
-            <FaCalendarAlt className="lunar-icon" />
-            <span>Tức ngày 19/11/2026 (Âm lịch Bính Ngọ)</span>
+            <FaCalendarAlt />
+            <span>TỨC NGÀY 19 THÁNG 11 NĂM BÍNH NGỌ</span>
           </div>
+        </motion.div>
+
+        {/* FOOTER */}
+        <div className="wedding-card-footer">
+          <FaHeart />
+          <span>THANK YOU FOR BEING PART OF OUR STORY</span>
+          <FaHeart />
         </div>
       </motion.div>
     </section>

@@ -1,122 +1,374 @@
 .rsvp-floating-banner {
+  --rsvp-burgundy: #702b3a;
+  --rsvp-dark: #481824;
+  --rsvp-champagne: #ead9bd;
+  --rsvp-gold: #bd9860;
+  --rsvp-cream: #fffaf3;
+  --rsvp-text: #49383a;
+  --rsvp-muted: #897779;
+
   position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 999;
-  max-width: 420px;
-  width: calc(100% - 48px);
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(107, 142, 120, 0.25);
-  border-radius: 20px;
-  padding: 18px 20px;
+  right: 28px;
+  bottom: 28px;
+  z-index: 9998;
+
+  width: min(390px, calc(100vw - 32px));
+  padding: 25px 24px 20px;
+
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(234, 217, 189, 0.35),
+      transparent 45%
+    ),
+    linear-gradient(145deg, #fffdf9, var(--rsvp-cream));
+
+  border: 1px solid rgba(189, 152, 96, 0.48);
+  border-radius: 18px;
+
   box-shadow:
-    0 12px 32px rgba(45, 60, 50, 0.12),
-    0 2px 6px rgba(0, 0, 0, 0.04);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+    0 18px 55px rgba(72, 24, 36, 0.16),
+    0 3px 12px rgba(72, 24, 36, 0.06);
+
+  color: var(--rsvp-text);
+  overflow: hidden;
+  font-family: "Plus Jakarta Sans", sans-serif;
 }
+
+/* Đường viền trang trí */
+
+.rsvp-floating-banner::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(189, 152, 96, 0.22);
+  border-radius: 13px;
+  pointer-events: none;
+}
+
+.rsvp-floating-banner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--rsvp-gold),
+    var(--rsvp-burgundy),
+    var(--rsvp-gold),
+    transparent
+  );
+}
+
+/* Trang trí phía trên */
+
+.rsvp-banner-decoration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 18px;
+
+  color: var(--rsvp-gold);
+  font-size: 11px;
+}
+
+.rsvp-decoration-line {
+  width: 55px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rsvp-gold));
+}
+
+.rsvp-decoration-line:last-child {
+  transform: rotate(180deg);
+}
+
+/* Nút đóng */
 
 .rsvp-close-btn {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  background: rgba(0, 0, 0, 0.05);
-  border: none;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+
+  width: 30px;
+  height: 30px;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #666;
+
+  border: 1px solid rgba(112, 43, 58, 0.12);
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--rsvp-muted);
+
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.25s ease;
 }
 
 .rsvp-close-btn:hover {
-  background: rgba(217, 83, 79, 0.15);
-  color: #d9534f;
+  background: var(--rsvp-burgundy);
+  color: white;
+  transform: rotate(90deg);
 }
+
+/* Nội dung */
 
 .rsvp-banner-content {
   display: flex;
-  align-items: center;
-  gap: 14px;
-  padding-right: 16px;
+  align-items: flex-start;
+  gap: 16px;
 }
 
 .rsvp-icon-wrapper {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #e8f0ec 0%, #c8dcd0 100%);
-  color: #3d6346;
+  position: relative;
+  flex: 0 0 54px;
+
+  width: 54px;
+  height: 54px;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
+
+  background: linear-gradient(145deg, #f5e9d7, #ead5bd);
+
+  border: 1px solid rgba(189, 152, 96, 0.45);
+  border-radius: 15px;
+
+  color: var(--rsvp-burgundy);
+}
+
+.rsvp-icon {
+  font-size: 23px;
+}
+
+.rsvp-icon-heart {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+
+  width: 21px;
+  height: 21px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid var(--rsvp-cream);
+  border-radius: 50%;
+
+  background: var(--rsvp-burgundy);
+  color: white;
+  font-size: 9px;
 }
 
 .rsvp-text-group {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  flex: 1;
+  min-width: 0;
 }
 
 .rsvp-tag {
-  font-size: 11px;
+  display: block;
+  margin-bottom: 7px;
+
+  color: var(--rsvp-gold);
+  font-size: 9px;
   font-weight: 700;
-  letter-spacing: 1px;
-  color: #4a7052;
-  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.rsvp-heading {
+  margin: 0 0 8px;
+
+  color: var(--rsvp-burgundy);
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 .rsvp-message {
-  font-size: 14px;
-  color: #2c3e35;
   margin: 0;
-  line-height: 1.4;
-  font-weight: 500;
+
+  color: var(--rsvp-muted);
+  font-size: 12px;
+  line-height: 1.8;
 }
+
+/* Ngày cưới */
+
+.rsvp-wedding-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 12px;
+
+  color: var(--rsvp-burgundy);
+  font-family: "Playfair Display", serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.rsvp-wedding-date span {
+  width: 18px;
+  height: 1px;
+  background: var(--rsvp-gold);
+}
+
+/* Hành động */
 
 .rsvp-banner-actions {
   display: flex;
-  justify-content: flex-end;
+  flex-direction: column;
+  gap: 9px;
+
+  margin-top: 21px;
 }
 
 .btn-rsvp-primary {
   width: 100%;
-  display: inline-flex;
+  min-height: 45px;
+
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  background: #3d6346;
-  color: #ffffff;
-  border: none;
-  padding: 10px 18px;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 600;
+  gap: 10px;
+
+  border: 1px solid var(--rsvp-burgundy);
+  border-radius: 9px;
+
+  background: linear-gradient(135deg, var(--rsvp-burgundy), var(--rsvp-dark));
+
+  color: white;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+
   cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 4px 12px rgba(61, 99, 70, 0.25);
+  box-shadow: 0 5px 15px rgba(112, 43, 58, 0.18);
+  transition: all 0.25s ease;
 }
 
 .btn-rsvp-primary:hover {
-  background: #2e4d35;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(112, 43, 58, 0.25);
+  background: linear-gradient(135deg, #8d3d4d, var(--rsvp-burgundy));
 }
 
-/* Mobile responsive */
+.btn-rsvp-primary svg {
+  font-size: 14px;
+}
+
+.btn-rsvp-later {
+  align-self: center;
+
+  padding: 5px 12px;
+  border: none;
+  background: transparent;
+
+  color: var(--rsvp-muted);
+  font-family: inherit;
+  font-size: 11px;
+
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.btn-rsvp-later:hover {
+  color: var(--rsvp-burgundy);
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+  .rsvp-floating-banner {
+    right: 16px;
+    bottom: 16px;
+    width: min(365px, calc(100vw - 32px));
+    padding: 22px 20px 17px;
+  }
+
+  .rsvp-heading {
+    font-size: 18px;
+  }
+}
+
+/* Mobile */
+
 @media (max-width: 480px) {
   .rsvp-floating-banner {
-    bottom: 16px;
-    right: 16px;
-    left: 16px;
-    width: auto;
+    right: 12px;
+    bottom: 12px;
+
+    width: calc(100vw - 24px);
+    max-width: 360px;
+
+    padding: 20px 18px 15px;
+    border-radius: 16px;
+  }
+
+  .rsvp-banner-decoration {
+    margin-bottom: 15px;
+  }
+
+  .rsvp-icon-wrapper {
+    flex-basis: 46px;
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+  }
+
+  .rsvp-icon {
+    font-size: 20px;
+  }
+
+  .rsvp-heading {
+    font-size: 17px;
+  }
+
+  .rsvp-message {
+    font-size: 11px;
+  }
+
+  .rsvp-banner-actions {
+    margin-top: 17px;
+  }
+
+  .btn-rsvp-primary {
+    min-height: 43px;
+  }
+}
+
+/* Màn hình nhỏ */
+
+@media (max-width: 360px) {
+  .rsvp-banner-content {
+    gap: 11px;
+  }
+
+  .rsvp-heading {
+    font-size: 15px;
+  }
+}
+
+/* Giảm chuyển động */
+
+@media (prefers-reduced-motion: reduce) {
+  .rsvp-floating-banner *,
+  .rsvp-floating-banner *::before,
+  .rsvp-floating-banner *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

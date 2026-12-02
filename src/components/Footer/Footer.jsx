@@ -1,204 +1,267 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import {
   CalendarDays,
   MapPin,
-  Navigation,
   Sparkles,
   Heart,
   Shirt,
+  Clock3,
+  ArrowUpRight,
+  Church,
+  Flower2,
+  Gem,
 } from "lucide-react";
-import { layKhach } from "../../api/guestApi";
+
 import "./Footer.css";
 
-// Thông tin tiệc cưới nhà trai
-const THONG_TIN_NHA_TRAI = {
-  thoiGian: "Chủ Nhật, 27 Tháng 12, 2027",
-  donKhach: "7:30 AM",
-  khaiTiec: "8:00 AM",
-  tenDiaDiem: "Tư Gia Nhà Trai",
-  diaChi: "Thôn 4,xã Vũ Quý, Tỉnh Hưng Yên ( Nhà thờ Đồng Quan )",
-  mapUrl: "https://maps.google.com/?q=20.420832,106.402754",
-  mapEmbed:
-    "https://maps.google.com/maps?q=20.420832,106.402754&z=15&output=embed",
-  title: "“Sự gì Thiên Chúa đã kết hợp, loài người không được phân ly.”",
-};
-
-const THONG_TIN_NHA_GAI = {
-  thoiGian: "Chủ Nhật, 27 Tháng 12, 2026",
-  donKhach: "8:30 AM",
-  khaiTiec: "9:00 AM",
-  tenDiaDiem: "Tư Gia Nhà Gái",
-  diaChi: "20°23'32.3\"N 106°24'18.6\"E",
-  title: "",
-
-  mapUrl: "https://www.google.com/maps?q=20.392352741369223,106.402550805051",
-
-  mapEmbed:
-    "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3651.5475070417483!2d106.402550805051!3d20.392352741369223!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjDCsDIzJzMyLjMiTiAxMDbCsDI0JzE4LjYiRQ!5e1!3m2!1svi!2s!4v1793259524575!5m2!1svi!2s",
-};
-
-export default function FooterWedding() {
-  const [quanHe, setQuanHe] = useState("");
-  const [dangTaiKhach, setDangTaiKhach] = useState(true);
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const guestId = params.get("guest");
-
-    if (!guestId) {
-      setDangTaiKhach(false);
-      return;
-    }
-
-    layKhach(guestId)
-      .then((data) => {
-        if (data?.thanhCong && data?.khach) {
-          setQuanHe(data.khach.quanHe || "");
-        }
-      })
-      .catch((error) => {
-        console.error("Lỗi lấy thông tin khách mời:", error);
-      })
-      .finally(() => {
-        setDangTaiKhach(false);
-      });
-  }, []);
-
-  // Chỉ khách có quan hệ Bạn cô dâu mới hiển thị thông tin nhà gái
-  const laKhachNhaGai = quanHe.trim().toLowerCase() === "bạn cô dâu";
-
-  const thongTin = laKhachNhaGai ? THONG_TIN_NHA_GAI : THONG_TIN_NHA_TRAI;
-
-  // Tránh hiển thị nhầm nhà trai trong lúc đang tải thông tin khách
-  if (dangTaiKhach) {
-    return null;
-  }
+export default function FooterWedding({ weddingParty: thongTin }) {
+  const { laNhaGai } = thongTin;
 
   return (
-    <footer className="arch-footer-section">
-      <div className="arch-ambient ambient-1"></div>
-      <div className="arch-ambient ambient-2"></div>
+    <footer className="wedding-footer" id="wedding-footer">
+      {/* DECORATIVE BACKGROUND */}
+      <div className="footer-bg-circle footer-bg-circle-1" />
+      <div className="footer-bg-circle footer-bg-circle-2" />
+      <div className="footer-bg-glow" />
 
-      <div className="arch-footer-container">
+      <div className="footer-container">
+        {/* CLOSING HEADER */}
         <motion.div
-          className="arch-header-card"
-          initial={{ opacity: 0, y: 40 }}
+          className="footer-hero"
+          initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.8 }}
         >
-          <div className="arch-badge-tag">
-            <span className="dot"></span>
-            <span>WEDDING CELEBRATION</span>
-            <span className="dot"></span>
+          <div className="footer-ornament">
+            <span />
+            <Flower2 size={17} />
+            <span />
           </div>
 
-          <h1 className="arch-couple-title">
-            Khánh Hưng <span className="ampersand">&</span> Trang Trang
-          </h1>
+          <span className="footer-eyebrow">THE BEGINNING OF FOREVER</span>
 
-          <p className="arch-quote">{thongTin.title}</p>
+          <h2 className="footer-couple-name">
+            Khánh Hưng
+            <span className="footer-ampersand">&</span>
+            Trang Trang
+          </h2>
 
-          <div className="arch-date-pill">
+          <p className="footer-hero-description">
+            Hai trái tim, một hành trình.
+            <br />
+            Một lời hứa, một mái nhà.
+          </p>
+
+          <div className="footer-date-seal">
             <CalendarDays size={16} />
             <span>27 . 12 . 2026</span>
           </div>
         </motion.div>
 
-        <div className="arch-content-grid">
+        {/* WEDDING QUOTE */}
+        <motion.div
+          className="footer-scripture"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, delay: 0.15 }}
+        >
+          <Gem size={18} />
+          <p>
+            {laNhaGai ? (
+              "“Hạnh phúc là có nhau trong những ngày bình dị nhất.”"
+            ) : (
+              <>
+                “Sự gì Thiên Chúa đã kết hợp,
+                <br />
+                loài người không được phân ly.”
+              </>
+            )}
+          </p>
+          {!laNhaGai && <span>MATTHÊU 19:6</span>}
+        </motion.div>
+
+        {/* MAIN CONTENT */}
+        <div className="footer-main-grid">
+          {/* EVENT INFORMATION */}
           <motion.div
-            className="arch-details-column"
+            className="footer-event-panel"
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.1 }}
+            transition={{ duration: 0.8 }}
           >
-            <div className="arch-info-block">
-              <div className="info-icon-badge">
+            <div className="footer-section-heading">
+              <span className="footer-section-kicker">WEDDING INFORMATION</span>
+              <h3>Ngày vui của chúng mình</h3>
+              <p>Những thông tin dành riêng cho bạn</p>
+            </div>
+
+            {/* DATE */}
+            <div className="footer-info-card">
+              <div className="footer-info-icon">
                 <CalendarDays size={20} />
               </div>
-              <div className="info-content">
-                <span className="info-label">Thời Gian</span>
-                <h4>{thongTin.thoiGian}</h4>
-                <p>
-                  Đón khách: {thongTin.donKhach} — Khai tiệc:{" "}
-                  {thongTin.khaiTiec}
-                </p>
+
+              <div className="footer-info-content">
+                <span className="footer-info-label">THỜI GIAN</span>
+                <h4>Chủ Nhật, 27 Tháng 12, 2026</h4>
+
+                <div className="footer-time-list">
+                  <div>
+                    <Clock3 size={13} />
+                    <span>Đón khách</span>
+                    <strong>{thongTin.donKhach}</strong>
+                  </div>
+
+                  <div>
+                    <Church size={13} />
+                    <span>Khai tiệc</span>
+                    <strong>{thongTin.khaiTiec}</strong>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div className="arch-info-block">
-              <div className="info-icon-badge">
+            {/* LOCATION */}
+            <div className="footer-info-card">
+              <div className="footer-info-icon">
                 <MapPin size={20} />
               </div>
-              <div className="info-content">
-                <span className="info-label">Địa Điểm Tổ Chức</span>
+
+              <div className="footer-info-content">
+                <span className="footer-info-label">ĐỊA ĐIỂM</span>
                 <h4>{thongTin.tenDiaDiem}</h4>
                 <p>{thongTin.diaChi}</p>
               </div>
             </div>
 
-            <div className="arch-info-block">
-              <div className="info-icon-badge">
+            {/* DRESS CODE */}
+            <div className="footer-info-card">
+              <div className="footer-info-icon">
                 <Shirt size={20} />
               </div>
-              <div className="info-content">
-                <span className="info-label">Trang Phục Ưu Tiên</span>
-                <h4>Be, Trắng Kem, Xanh Sage</h4>
-                <p>Trang trọng & Lịch sự</p>
+
+              <div className="footer-info-content">
+                <span className="footer-info-label">DRESS CODE</span>
+                <h4>Elegant & Graceful</h4>
+                <p>Be · Trắng kem · Xanh Sage</p>
+
+                <div className="footer-color-palette">
+                  <span className="dress-color dress-beige" />
+                  <span className="dress-color dress-cream" />
+                  <span className="dress-color dress-sage" />
+                  <span className="dress-color dress-burgundy" />
+                </div>
               </div>
             </div>
           </motion.div>
 
+          {/* MAP */}
           <motion.div
-            className="arch-map-column"
+            className="footer-map-column"
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ duration: 0.8, delay: 0.15 }}
           >
-            <div className="arch-map-card">
-              <div className="map-card-top">
-                <span className="map-title">
-                  <Navigation size={15} /> Vị Trí Tiệc Cưới
+            <div className="footer-map-heading">
+              <div>
+                <span className="footer-section-kicker">
+                  FIND OUR CELEBRATION
                 </span>
+                <h3>Đường đến ngày vui</h3>
+              </div>
+
+              <span className="footer-map-pin">
+                <MapPin size={18} />
+              </span>
+            </div>
+
+            <div className="footer-map-card">
+              <div className="footer-map-frame">
+                <iframe
+                  title="Địa điểm tổ chức tiệc cưới"
+                  src={thongTin.mapEmbed}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+
+              <div className="footer-map-caption">
+                <div className="footer-map-address">
+                  <MapPin size={16} />
+                  <div>
+                    <strong>{thongTin.tenDiaDiem}</strong>
+                    <span>{thongTin.diaChi}</span>
+                  </div>
+                </div>
 
                 <a
                   href={thongTin.mapUrl}
                   target="_blank"
-                  rel="noreferrer"
-                  className="btn-open-map"
+                  rel="noopener noreferrer"
+                  className="footer-map-button"
                 >
-                  Mở Google Maps
+                  <span>Chỉ đường</span>
+                  <ArrowUpRight size={16} />
                 </a>
               </div>
+            </div>
 
-              <div className="arch-map-frame">
-                <iframe
-                  title="wedding-location"
-                  src={thongTin.mapEmbed}
-                  allowFullScreen
-                  loading="lazy"
-                />
-              </div>
+            <div className="footer-map-note">
+              <Sparkles size={15} />
+              <span>
+                Chúng mình rất mong được đón tiếp bạn trong ngày đặc biệt này.
+              </span>
             </div>
           </motion.div>
         </div>
 
-        <div className="arch-footer-bottom">
-          <div className="thank-message">
-            <Sparkles size={16} className="sparkle" />
-            <span>
-              Sự hiện diện của quý vị là niềm may mắn & hạnh phúc lớn nhất của
-              chúng mình 🤍
-            </span>
+        {/* THANK YOU */}
+        <motion.div
+          className="footer-thankyou"
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+        >
+          <div className="footer-thankyou-ornament">
+            <span />
+            <Heart size={17} />
+            <span />
           </div>
 
-          <div className="copyright">
-            Design with{" "}
-            <Heart size={13} fill="currentColor" className="heart" /> by{" "}
-            <strong>Khánh Hưng</strong>
+          <h3>Cảm ơn vì đã đến bên chúng mình</h3>
+
+          <p>
+            Sự hiện diện và những lời chúc phúc của bạn
+            <br />
+            chính là món quà quý giá nhất trong ngày vui này.
+          </p>
+
+          <div className="footer-signature">
+            <span>With love,</span>
+            <strong>Khánh Hưng & Trang Trang</strong>
+          </div>
+        </motion.div>
+
+        {/* BOTTOM */}
+        <div className="footer-bottom">
+          <div className="footer-bottom-line" />
+
+          <div className="footer-bottom-content">
+            <span>27 . 12 . 2026</span>
+
+            <div className="footer-bottom-heart">
+              Made with <Heart size={12} fill="currentColor" /> by
+              <strong>Khánh Hưng</strong>
+            </div>
+
+            <span>FOREVER & ALWAYS</span>
           </div>
         </div>
       </div>

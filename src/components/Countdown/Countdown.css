@@ -1,86 +1,354 @@
-@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600&family=Great+Vibes&display=swap");
 
-:root {
-  --cd-sage: #6b7c67;
-  --cd-sage-soft: #eef2ed;
-  --cd-sage-border: #cbd5c9;
-  --cd-dark: #242c24;
-  --cd-gold: #c2a15f;
-  --cd-cream: #fdfcf9;
-}
+/* =========================================
+   BURGUNDY LUXURY COUNTDOWN
+========================================= */
 
 .sage-countdown-section {
+  --wine: #54191d;
+  --wine-dark: #351014;
+  --wine-light: #762d35;
+  --cream: #f8ecdd;
+  --champagne: #d8b98e;
+  --gold: #c8a779;
+  --muted: #d7bdab;
+
   position: relative;
+  isolation: isolate;
+
   width: 100%;
-  padding: 90px 20px;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  color: var(--cd-dark);
+  padding: 65px 20px 55px;
+
   overflow: hidden;
+  box-sizing: border-box;
+
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(139, 64, 69, 0.3), transparent 55%),
+    linear-gradient(145deg, #451419, #5a1c22 50%, #391014);
+
+  font-family: "Be Vietnam Pro", sans-serif;
 }
 
-/* Background Soft Glows */
-.countdown-glow {
+.sage-countdown-section * {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   BACKGROUND
+========================================= */
+
+.countdown-background {
   position: absolute;
-  width: 380px;
-  height: 380px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(107, 124, 103, 0.12) 0%,
-    rgba(255, 255, 255, 0) 70%
-  );
+  inset: 0;
+  z-index: -1;
+
+  overflow: hidden;
   pointer-events: none;
 }
 
+.countdown-glow {
+  position: absolute;
+
+  width: 320px;
+  height: 320px;
+
+  border-radius: 50%;
+
+  filter: blur(90px);
+  opacity: 0.2;
+}
+
 .glow-left {
-  top: 10%;
-  left: -80px;
+  top: 5%;
+  left: -150px;
+
+  background: #d6a77e;
+
+  animation: glowFloatLeft 12s ease-in-out infinite alternate;
 }
 
 .glow-right {
-  bottom: 10%;
-  right: -80px;
+  right: -150px;
+  bottom: 0;
+
+  background: #bb6970;
+
+  animation: glowFloatRight 14s ease-in-out infinite alternate;
 }
+
+.glow-center {
+  top: 40%;
+  left: 45%;
+
+  width: 250px;
+  height: 250px;
+
+  background: #d2ad82;
+  opacity: 0.07;
+
+  animation: glowPulse 8s ease-in-out infinite;
+}
+
+@keyframes glowFloatLeft {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(100px, 80px);
+  }
+}
+
+@keyframes glowFloatRight {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-100px, -90px);
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    opacity: 0.05;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.16;
+    transform: scale(1.3);
+  }
+}
+
+/* =========================================
+   ORBIT DECORATION
+========================================= */
+
+.countdown-orbit {
+  position: absolute;
+
+  border: 1px solid rgba(216, 185, 142, 0.1);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-one {
+  width: 500px;
+  height: 500px;
+
+  top: -350px;
+  right: -170px;
+
+  animation: orbitRotate 45s linear infinite;
+}
+
+.orbit-two {
+  width: 350px;
+  height: 350px;
+
+  bottom: -280px;
+  left: -100px;
+
+  animation: orbitRotate 35s linear infinite reverse;
+}
+
+@keyframes orbitRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   PARTICLES
+========================================= */
+
+.countdown-particle {
+  position: absolute;
+
+  width: 4px;
+  height: 4px;
+
+  border-radius: 50%;
+
+  background: #e5c89e;
+
+  box-shadow: 0 0 10px #e5c89e;
+
+  opacity: 0;
+
+  animation: particleFloat 7s ease-in-out infinite;
+}
+
+.particle-1 {
+  top: 15%;
+  left: 12%;
+  animation-delay: 0s;
+}
+
+.particle-2 {
+  top: 35%;
+  left: 80%;
+  animation-delay: 1s;
+}
+
+.particle-3 {
+  top: 75%;
+  left: 15%;
+  animation-delay: 2s;
+}
+
+.particle-4 {
+  top: 80%;
+  left: 85%;
+  animation-delay: 3s;
+}
+
+.particle-5 {
+  top: 20%;
+  left: 50%;
+  animation-delay: 4s;
+}
+
+.particle-6 {
+  top: 60%;
+  left: 65%;
+  animation-delay: 1.5s;
+}
+
+.particle-7 {
+  top: 45%;
+  left: 8%;
+  animation-delay: 2.5s;
+}
+
+.particle-8 {
+  top: 90%;
+  left: 45%;
+  animation-delay: 3.5s;
+}
+
+.particle-9 {
+  top: 10%;
+  left: 90%;
+  animation-delay: 4.5s;
+}
+
+.particle-10 {
+  top: 55%;
+  left: 92%;
+  animation-delay: 1.8s;
+}
+
+.particle-11 {
+  top: 30%;
+  left: 30%;
+  animation-delay: 2.8s;
+}
+
+.particle-12 {
+  top: 88%;
+  left: 70%;
+  animation-delay: 3.8s;
+}
+
+@keyframes particleFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(15px) scale(0.5);
+  }
+
+  30% {
+    opacity: 0.8;
+  }
+
+  70% {
+    opacity: 0.5;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-65px) scale(1.5);
+  }
+}
+
+/* =========================================
+   CONTENT WRAPPER
+========================================= */
 
 .countdown-content-wrapper {
-  max-width: 900px;
-  margin: 0 auto;
   position: relative;
   z-index: 2;
+
+  width: 100%;
+  max-width: 850px;
+
+  margin: 0 auto;
 }
 
-/* HEADER STYLES */
+/* =========================================
+   HEADER
+========================================= */
+
 .editorial-countdown-header {
   text-align: center;
-  max-width: 620px;
-  margin: 0 auto 50px;
+  margin-bottom: 38px;
 }
 
 .countdown-badge {
-  display: inline-flex;
+  display: flex;
+  justify-content: center;
   align-items: center;
-  gap: 8px;
-  font-family: "Cinzel", serif;
-  font-size: 0.8rem;
-  letter-spacing: 3px;
-  color: var(--cd-sage);
-  font-weight: 600;
-  margin-bottom: 8px;
+  gap: 12px;
+
+  margin-bottom: 13px;
+
+  color: var(--champagne);
+
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 4px;
 }
 
 .countdown-badge .dot {
-  width: 4px;
-  height: 4px;
-  background-color: var(--cd-sage);
+  width: 5px;
+  height: 5px;
+
   border-radius: 50%;
+
+  background: var(--gold);
+
+  animation: badgeDot 2s ease-in-out infinite;
+}
+
+.countdown-badge .dot:last-child {
+  animation-delay: 1s;
+}
+
+@keyframes badgeDot {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.4);
+    box-shadow: 0 0 10px var(--gold);
+  }
 }
 
 .countdown-title {
-  font-family: "Playfair Display", serif;
-  font-size: 2.6rem;
-  font-weight: 600;
-  color: var(--cd-dark);
   margin: 0;
+
+  color: var(--cream);
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 600;
+
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+
+  text-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
 }
 
 .header-leaf-divider {
@@ -88,91 +356,490 @@
   align-items: center;
   justify-content: center;
   gap: 15px;
-  margin: 15px 0;
+
+  margin: 18px auto;
+  transform-origin: center;
 }
 
 .header-leaf-divider .line {
+  width: 55px;
   height: 1px;
-  width: 50px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--cd-sage-border),
-    transparent
-  );
+
+  background: linear-gradient(to right, transparent, var(--gold));
+}
+
+.header-leaf-divider .line:last-child {
+  transform: rotate(180deg);
 }
 
 .header-leaf-divider .leaf {
-  font-size: 0.9rem;
-  color: var(--cd-sage);
+  color: var(--gold);
+  font-size: 13px;
+
+  animation: heartBeat 2.5s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.2);
+  }
+  30% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.15);
+  }
 }
 
 .countdown-subtitle {
-  font-size: 0.95rem;
-  color: #556054;
-  line-height: 1.6;
-  margin: 0;
+  max-width: 540px;
+
+  margin: 0 auto;
+
+  color: var(--muted);
+
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1.9;
+  letter-spacing: 0.2px;
 }
 
-/* COUNTDOWN GRID */
+/* =========================================
+   COUNTDOWN GRID
+========================================= */
+
 .countdown-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 17px;
+
+  width: 100%;
+  max-width: 690px;
+
+  margin: 0 auto;
+  perspective: 1000px;
 }
 
+/* =========================================
+   TIME CARD
+========================================= */
+
 .time-card {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--cd-sage-border);
-  border-radius: 20px;
-  padding: 28px 15px;
-  text-align: center;
-  box-shadow: 0 10px 30px rgba(36, 44, 36, 0.04);
+  position: relative;
+
+  min-width: 0;
+  padding: 1px;
+
+  border-radius: 13px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(229, 201, 165, 0.8),
+    rgba(200, 167, 121, 0.15),
+    rgba(229, 201, 165, 0.5)
+  );
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+
   transition:
-    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.4s ease;
+    box-shadow 0.4s ease,
+    background 0.4s ease;
+
+  transform-style: preserve-3d;
 }
 
 .time-card:hover {
-  box-shadow: 0 16px 35px rgba(36, 44, 36, 0.08);
-  border-color: var(--cd-sage);
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.2),
+    0 0 20px rgba(216, 185, 142, 0.2);
+}
+
+/* Card inner */
+
+.card-inner {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 155px;
+  padding: 15px 8px;
+
+  overflow: hidden;
+
+  border-radius: 12px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 250, 243, 0.13),
+    rgba(255, 255, 255, 0.035)
+  );
+
+  backdrop-filter: blur(12px);
+}
+
+/* Shine animation */
+
+.card-inner::before {
+  content: "";
+
+  position: absolute;
+  top: -100%;
+  left: -70%;
+
+  width: 45%;
+  height: 300%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 244, 224, 0.13),
+    transparent
+  );
+
+  transform: rotate(25deg);
+
+  animation: cardShine 7s ease-in-out infinite;
+}
+
+.time-card-2 .card-inner::before {
+  animation-delay: 1s;
+}
+
+.time-card-3 .card-inner::before {
+  animation-delay: 2s;
+}
+
+.time-card-4 .card-inner::before {
+  animation-delay: 3s;
+}
+
+@keyframes cardShine {
+  0%,
+  65% {
+    left: -100%;
+  }
+
+  100% {
+    left: 150%;
+  }
+}
+
+/* =========================================
+   CARD DECORATION
+========================================= */
+
+.card-top-decoration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+
+  margin-bottom: 10px;
+
+  color: var(--gold);
+  font-size: 8px;
+
+  opacity: 0.8;
+}
+
+.card-top-decoration span {
+  width: 15px;
+  height: 1px;
+
+  background: var(--gold);
+  opacity: 0.7;
+}
+
+.card-bottom-line {
+  width: 25px;
+  height: 1px;
+
+  margin-top: 12px;
+
+  background: var(--gold);
+  opacity: 0.65;
+
+  transition: width 0.4s ease;
+}
+
+.time-card:hover .card-bottom-line {
+  width: 55px;
+}
+
+/* =========================================
+   NUMBER
+========================================= */
+
+.time-number-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 55px;
+  width: 100%;
+
+  perspective: 500px;
 }
 
 .time-number {
-  font-family: "Playfair Display", serif;
-  font-size: 3.2rem;
-  font-weight: 700;
-  color: var(--cd-sage);
+  color: var(--cream);
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(43px, 6vw, 65px);
+  font-weight: 500;
+
   line-height: 1;
-  margin-bottom: 8px;
+
+  font-variant-numeric: tabular-nums;
+
+  text-shadow: 0 3px 15px rgba(0, 0, 0, 0.18);
 }
+
+/* =========================================
+   LABEL
+========================================= */
 
 .time-label {
-  font-family: "Cinzel", serif;
-  font-size: 0.78rem;
-  letter-spacing: 2px;
-  font-weight: 700;
-  color: var(--cd-dark);
   display: block;
+
+  margin-top: 8px;
+
+  color: var(--champagne);
+
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 3px;
 }
 
-/* RESPONSIVE */
+/* =========================================
+   FOOTER
+========================================= */
+
+.countdown-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  margin-top: 35px;
+
+  text-align: center;
+}
+
+.footer-date {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--champagne);
+
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 2px;
+}
+
+.footer-date svg {
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.footer-love {
+  margin-top: 15px;
+
+  color: #d5a6a0;
+  font-size: 13px;
+}
+
+.countdown-footer p {
+  margin: 9px 0 0;
+
+  color: rgba(248, 236, 221, 0.65);
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 16px;
+  font-style: italic;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
 @media (max-width: 768px) {
-  .countdown-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
+  .sage-countdown-section {
+    padding: 50px 20px 45px;
   }
 
-  .countdown-title {
-    font-size: 2.1rem;
+  .countdown-grid {
+    gap: 12px;
+    max-width: 600px;
+  }
+
+  .card-inner {
+    min-height: 135px;
   }
 
   .time-number {
-    font-size: 2.6rem;
+    font-size: 52px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .sage-countdown-section {
+    padding: 42px 14px 38px;
+  }
+
+  .editorial-countdown-header {
+    margin-bottom: 27px;
+  }
+
+  .countdown-badge {
+    font-size: 8px;
+    letter-spacing: 2.5px;
+    gap: 8px;
+  }
+
+  .countdown-title {
+    font-size: 31px;
+  }
+
+  .countdown-subtitle {
+    max-width: 350px;
+
+    padding: 0 5px;
+
+    font-size: 10px;
+    line-height: 1.8;
+  }
+
+  .header-leaf-divider {
+    margin: 13px auto;
+  }
+
+  .countdown-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
   }
 
   .time-card {
-    padding: 22px 10px;
+    border-radius: 9px;
+  }
+
+  .card-inner {
+    min-height: 105px;
+    padding: 10px 3px;
+    border-radius: 8px;
+  }
+
+  .card-top-decoration {
+    gap: 4px;
+    margin-bottom: 8px;
+    font-size: 7px;
+  }
+
+  .card-top-decoration span {
+    width: 9px;
+  }
+
+  .time-number-wrapper {
+    min-height: 40px;
+  }
+
+  .time-number {
+    font-size: clamp(29px, 8vw, 43px);
+  }
+
+  .time-label {
+    margin-top: 6px;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .card-bottom-line {
+    margin-top: 8px;
+    width: 18px;
+  }
+
+  .countdown-footer {
+    margin-top: 25px;
+  }
+
+  .footer-date {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .countdown-footer p {
+    font-size: 14px;
+  }
+
+  .countdown-glow {
+    width: 200px;
+    height: 200px;
+    filter: blur(65px);
+  }
+
+  .countdown-orbit {
+    opacity: 0.5;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .sage-countdown-section {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .countdown-grid {
+    gap: 5px;
+  }
+
+  .card-inner {
+    min-height: 95px;
+  }
+
+  .time-number {
+    font-size: 28px;
+  }
+
+  .time-label {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .countdown-title {
+    font-size: 27px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .sage-countdown-section *,
+  .sage-countdown-section *::before,
+  .sage-countdown-section *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

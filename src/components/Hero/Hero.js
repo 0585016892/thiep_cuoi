@@ -1,145 +1,434 @@
 import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import "./Hero.css";
-import { motion } from "framer-motion";
-import anhcuoi from "../../assets/anhkiniem/anhcuoi2.jpg";
+
+import anhcuoi from "../../assets/anhkiniem/anhcuoi7.jpg";
+
 import { FaCalendarAlt, FaMapMarkerAlt, FaHeart } from "react-icons/fa";
 
-function Hero() {
-  // Cập nhật ngày đích: 27/12/2026
-  const targetDate = new Date("2026-12-27T00:00:00").getTime();
-  const [timeLeft, setTimeLeft] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-  });
+// ============================================
+// ANIMATION VARIANTS
+// ============================================
+
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.16,
+      delayChildren: 0.15,
+    },
+  },
+};
+
+const fadeUpVariants = {
+  hidden: {
+    opacity: 0,
+    y: 28,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.85,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+const fadeRightVariants = {
+  hidden: {
+    opacity: 0,
+    x: 35,
+  },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 1,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+// ============================================
+// HERO COMPONENT
+// ============================================
+
+function Hero({ weddingParty }) {
+  const shouldReduceMotion = useReducedMotion();
+
+  const targetDate = weddingParty?.startsAt;
+  const [now, setNow] = useState(Date.now);
+  const difference = Math.max(0, (targetDate ?? now) - now);
+  const timeLeft = {
+    days: Math.floor(difference / 86400000),
+    hours: Math.floor((difference / 3600000) % 24),
+    minutes: Math.floor((difference / 60000) % 60),
+    seconds: Math.floor((difference / 1000) % 60),
+  };
+
+  // ============================================
+  // COUNTDOWN
+  // ============================================
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      const now = new Date().getTime();
-      const difference = targetDate - now;
-
-      if (difference > 0) {
-        setTimeLeft({
-          days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-          hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
-          minutes: Math.floor((difference / 1000 / 60) % 60),
-          seconds: Math.floor((difference / 1000) % 60),
-        });
-      } else {
-        // Nếu đã qua ngày cưới
-        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-      }
-    }, 1000);
-
+    const interval = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(interval);
-  }, [targetDate]);
+  }, []);
+
+  // ============================================
+  // MOTION CONFIG
+  // ============================================
+
+  const motionProps = shouldReduceMotion
+    ? {
+        initial: false,
+        whileInView: undefined,
+        viewport: undefined,
+      }
+    : {
+        initial: "hidden",
+        whileInView: "visible",
+        viewport: {
+          once: true,
+          amount: 0.18,
+        },
+      };
 
   return (
     <section className="editorial-hero">
-      <div className="hero-blur-bg">
-        <img src={anhcuoi} alt="Background Blur" />
-      </div>
+      {/* DECORATIVE BACKGROUND */}
+      <motion.div
+        className="hero-decoration hero-decoration-one"
+        aria-hidden="true"
+        animate={
+          shouldReduceMotion
+            ? {}
+            : {
+                y: [0, -12, 0],
+                rotate: [0, 3, 0],
+              }
+        }
+        transition={{
+          duration: 8,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      />
 
+      <motion.div
+        className="hero-decoration hero-decoration-two"
+        aria-hidden="true"
+        animate={
+          shouldReduceMotion
+            ? {}
+            : {
+                y: [0, 14, 0],
+                rotate: [0, -4, 0],
+              }
+        }
+        transition={{
+          duration: 10,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      />
+
+      {/* MAIN LAYOUT */}
       <div className="hero-main-layout">
+        {/* =====================================
+            LEFT CONTENT
+        ===================================== */}
+
         <motion.div
           className="hero-text-side"
-          initial={{ opacity: 0, x: -40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1.2, ease: "easeOut" }}
+          variants={containerVariants}
+          {...motionProps}
         >
-          <div className="editorial-tag">
-            <span className="dot"></span>
+          {/* TOP LABEL */}
+          <motion.div className="editorial-tag" variants={fadeUpVariants}>
+            <span className="tag-line" />
+
+            <motion.span
+              animate={
+                shouldReduceMotion
+                  ? {}
+                  : {
+                      scale: [1, 1.2, 1],
+                    }
+              }
+              transition={{
+                duration: 2.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            >
+              <FaHeart />
+            </motion.span>
+
             <span>THE WEDDING OF</span>
-          </div>
 
+            <span className="tag-line" />
+          </motion.div>
+
+          {/* COUPLE NAMES */}
           <div className="names-creative">
-            <motion.h1
-              className="bride-name"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 1 }}
-            >
-              Khánh Hưng
-            </motion.h1>
+            <motion.h1 variants={fadeUpVariants}>Khánh Hưng</motion.h1>
 
-            <div className="ampersand-badge">
+            <motion.div className="ampersand-badge" variants={fadeUpVariants}>
               <span>&</span>
-            </div>
+            </motion.div>
 
-            <motion.h1
-              className="bride-name"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 1 }}
+            <motion.h1 variants={fadeUpVariants}>Trang Trang</motion.h1>
+          </div>
+
+          {/* DIVIDER */}
+          <motion.div className="hero-divider" variants={fadeUpVariants}>
+            <span />
+            <motion.i
+              animate={
+                shouldReduceMotion
+                  ? {}
+                  : {
+                      scale: [1, 1.25, 1],
+                    }
+              }
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+              }}
             >
-              Trang Trang
-            </motion.h1>
-          </div>
+              <FaHeart />
+            </motion.i>
+            <span />
+          </motion.div>
 
-          <p className="wedding-quote">
-            "Hai trái tim — Một hành trình tình yêu trọn vẹn"
-          </p>
-
-          <div className="info-chips">
-            <div className="chip">
-              <FaCalendarAlt className="chip-icon" />
+          {/* WEDDING INFORMATION */}
+          <motion.div className="info-chips" variants={containerVariants}>
+            <motion.div
+              className="chip"
+              variants={fadeUpVariants}
+              whileHover={
+                shouldReduceMotion
+                  ? {}
+                  : {
+                      y: -3,
+                      scale: 1.02,
+                    }
+              }
+            >
+              <FaCalendarAlt />
               <span>Chủ Nhật, 27.12.2026</span>
-            </div>
-            <div className="chip">
-              <FaMapMarkerAlt className="chip-icon" />
-              <span>Xã Vũ Quý, Tỉnh Hưng Yên</span>
-            </div>
-          </div>
+            </motion.div>
 
-          {/* Bộ Đếm Ngược Countdown đã cập nhật theo ngày mới */}
-          <div className="countdown-container">
-            <div className="time-block">
-              <span className="number">{timeLeft.days}</span>
-              <span className="label">Ngày</span>
-            </div>
-            <span className="colon">:</span>
-            <div className="time-block">
-              <span className="number">{timeLeft.hours}</span>
-              <span className="label">Giờ</span>
-            </div>
-            <span className="colon">:</span>
-            <div className="time-block">
-              <span className="number">{timeLeft.minutes}</span>
-              <span className="label">Phút</span>
-            </div>
-            <span className="colon">:</span>
-            <div className="time-block">
-              <span className="number">{timeLeft.seconds}</span>
-              <span className="label">Giây</span>
-            </div>
-          </div>
+            <motion.div
+              className="chip"
+              variants={fadeUpVariants}
+              whileHover={
+                shouldReduceMotion
+                  ? {}
+                  : {
+                      y: -3,
+                      scale: 1.02,
+                    }
+              }
+            >
+              <FaMapMarkerAlt />
+              <span>{weddingParty?.khuVuc ?? "Đang tải địa điểm…"}</span>
+            </motion.div>
+          </motion.div>
+
+          {/* COUNTDOWN TITLE */}
+          <motion.div className="countdown-heading" variants={fadeUpVariants}>
+            <span>COUNTDOWN TO OUR WEDDING</span>
+          </motion.div>
+
+          {/* COUNTDOWN */}
+          <motion.div
+            className="countdown-container"
+            variants={containerVariants}
+          >
+            {[
+              { value: timeLeft.days, label: "NGÀY" },
+              { value: timeLeft.hours, label: "GIỜ" },
+              { value: timeLeft.minutes, label: "PHÚT" },
+              { value: timeLeft.seconds, label: "GIÂY" },
+            ].map((item, index) => (
+              <motion.div
+                className="time-block"
+                key={item.label}
+                variants={fadeUpVariants}
+                whileHover={
+                  shouldReduceMotion
+                    ? {}
+                    : {
+                        y: -5,
+                        scale: 1.04,
+                      }
+                }
+              >
+                <motion.span
+                  className="number"
+                  key={item.value}
+                  initial={
+                    shouldReduceMotion
+                      ? false
+                      : {
+                          opacity: 0.5,
+                          y: 5,
+                        }
+                  }
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                  }}
+                  transition={{
+                    duration: 0.25,
+                  }}
+                >
+                  {targetDate == null
+                    ? "–"
+                    : String(item.value).padStart(2, "0")}
+                </motion.span>
+
+                <span className="label">{item.label}</span>
+              </motion.div>
+            ))}
+          </motion.div>
         </motion.div>
+
+        {/* =====================================
+            RIGHT IMAGE
+        ===================================== */}
 
         <motion.div
           className="hero-image-side"
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.2, delay: 0.2 }}
+          variants={fadeRightVariants}
+          {...motionProps}
         >
-          <div className="arch-frame">
-            <motion.img
-              src={anhcuoi}
-              alt="Khánh Hưng & Trang Trang"
-              className="photo-main"
-              whileHover={{ scale: 1.03 }}
-              transition={{ duration: 0.6 }}
-            />
-            <div className="frame-border"></div>
-            <div className="save-date-badge">
-              <FaHeart className="badge-heart" />
-              <span>27 • 12 • 2026</span>
+          <motion.div
+            className="arch-frame"
+            initial={
+              shouldReduceMotion
+                ? false
+                : {
+                    opacity: 0,
+                    scale: 0.92,
+                    y: 25,
+                  }
+            }
+            whileInView={{
+              opacity: 1,
+              scale: 1,
+              y: 0,
+            }}
+            viewport={{
+              once: true,
+              amount: 0.2,
+            }}
+            transition={{
+              duration: 1.1,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+            {/* PHOTO FRAME */}
+            <div className="arch-inner">
+              <motion.img
+                src={anhcuoi}
+                alt="Khánh Hưng và Trang Trang"
+                className="photo-main"
+                loading="eager"
+                decoding="async"
+                whileHover={
+                  shouldReduceMotion
+                    ? {}
+                    : {
+                        scale: 1.045,
+                      }
+                }
+                transition={{
+                  duration: 0.8,
+                  ease: "easeOut",
+                }}
+              />
             </div>
-          </div>
+
+            <div className="frame-border" />
+
+            {/* SAVE DATE BADGE */}
+            <motion.div
+              className="save-date-badge"
+              initial={
+                shouldReduceMotion
+                  ? false
+                  : {
+                      opacity: 0,
+                      scale: 0.7,
+                      rotate: -8,
+                    }
+              }
+              whileInView={{
+                opacity: 1,
+                scale: 1,
+                rotate: 0,
+              }}
+              viewport={{
+                once: true,
+              }}
+              transition={{
+                delay: 0.65,
+                duration: 0.7,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
+              <FaHeart />
+              <span>SAVE THE DATE</span>
+              <strong>27.12.2026</strong>
+            </motion.div>
+          </motion.div>
+
+          {/* PHOTO CAPTION */}
+          <motion.div
+            className="photo-caption"
+            variants={fadeUpVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{
+              once: true,
+            }}
+          >
+            <span>FOREVER</span>
+            <FaHeart />
+            <span>TOGETHER</span>
+          </motion.div>
         </motion.div>
       </div>
 
-      <div className="bottom-wave-fade"></div>
+      {/* BOTTOM NOTE */}
+      <motion.div
+        className="hero-bottom-note"
+        initial={
+          shouldReduceMotion
+            ? false
+            : {
+                opacity: 0,
+                y: 15,
+              }
+        }
+        whileInView={{
+          opacity: 1,
+          y: 0,
+        }}
+        viewport={{
+          once: true,
+        }}
+        transition={{
+          delay: 0.4,
+          duration: 0.8,
+        }}
+      >
+        <span>WITH LOVE & GRATITUDE</span>
+      </motion.div>
     </section>
   );
 }

@@ -238,7 +238,7 @@
 .first-name {
   font-family: "Alex Brush", cursive;
   font-size: 2.1rem;
-  color: #2c4a3e;
+  color: #782d3d;
   line-height: 1.1;
 }
 
@@ -299,7 +299,7 @@
   gap: 8px;
   font-size: 0.75rem;
   font-weight: 600;
-  color: #2c4a3e;
+  color: #782d3d;
   letter-spacing: 1px;
   border-top: 1px dashed #e0d6c8;
   border-bottom: 1px dashed #e0d6c8;
@@ -344,7 +344,7 @@
 .music-toggle-btn .bar {
   width: 3px;
   height: 14px;
-  background-color: #2c4a3e;
+  background-color: #782d3d;
   border-radius: 2px;
 }
 

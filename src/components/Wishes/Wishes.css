@@ -1,341 +1,938 @@
-@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
+/* ============================================
+   WEDDING WISHES - BURGUNDY & CHAMPAGNE
+============================================ */
 
-:root {
-  --wishes-sage: #6b7c67;
-  --wishes-sage-soft: #eef2ed;
-  --wishes-sage-border: #cbd5c9;
-  --wishes-dark: #242c24;
-  --wishes-cream: #fdfcf9;
-  --wishes-green-bg: #e8f3e6;
-  --wishes-green-text: #3c6e39;
-}
+.wishes-section {
+  --wish-burgundy: #701f2b;
+  --wish-deep: #48121d;
+  --wish-gold: #bd9860;
+  --wish-champagne: #dfc69e;
+  --wish-cream: #fffaf5;
+  --wish-text: #725e59;
 
-.sage-wishes-section {
   position: relative;
   width: 100%;
-  padding: 100px 20px;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  color: var(--wishes-dark);
+  padding: 80px 0 70px;
   overflow: hidden;
+  box-sizing: border-box;
 }
 
-/* Background Soft Glows */
-.wishes-glow {
-  position: absolute;
-  width: 500px;
-  height: 500px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(107, 124, 103, 0.08) 0%,
-    rgba(255, 255, 255, 0) 70%
-  );
-  pointer-events: none;
-}
-
-.glow-1 {
-  top: 5%;
-  right: -150px;
-}
-
-.glow-2 {
-  bottom: 5%;
-  left: -150px;
+.wishes-section *,
+.wishes-section *::before,
+.wishes-section *::after {
+  box-sizing: border-box;
 }
 
 .wishes-container {
-  max-width: 1080px;
-  margin: 0 auto;
   position: relative;
   z-index: 2;
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 0 25px;
 }
 
-/* HEADER STYLES */
-.wishes-header {
-  text-align: center;
-  max-width: 650px;
-  margin: 0 auto 50px;
-}
+/* BACKGROUND DECORATION */
 
-.wishes-badge-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: "Cinzel", serif;
-  font-size: 0.8rem;
-  letter-spacing: 3px;
-  color: var(--wishes-sage);
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.wishes-badge-tag .dot {
-  width: 4px;
-  height: 4px;
-  background-color: var(--wishes-sage);
-  border-radius: 50%;
-}
-
-.wishes-title {
-  font-family: "Playfair Display", serif;
-  font-size: 2.6rem;
-  font-weight: 600;
-  color: var(--wishes-dark);
-  margin: 0;
-}
-
-.header-leaf-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-  margin: 15px 0;
-}
-
-.header-leaf-divider .line {
-  height: 1px;
-  width: 50px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--wishes-sage-border),
-    transparent
-  );
-}
-
-.header-leaf-divider .leaf {
-  font-size: 0.9rem;
-  color: var(--wishes-sage);
-}
-
-.wishes-subtitle {
-  font-size: 0.95rem;
-  color: #556054;
-  line-height: 1.6;
-  margin: 0 0 30px;
-}
-
-/* FILTER TABS */
-.wishes-filter-bar {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(10px);
-  padding: 6px;
-  border-radius: 40px;
-  border: 1px solid var(--wishes-sage-border);
-  box-shadow: 0 4px 15px rgba(36, 44, 36, 0.03);
-}
-
-.filter-btn {
-  border: none;
-  background: transparent;
-  padding: 8px 18px;
-  border-radius: 30px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #556054;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.filter-btn .btn-icon {
-  font-size: 0.8rem;
-}
-
-.filter-btn.active {
-  background: var(--wishes-sage);
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(107, 124, 103, 0.25);
-}
-
-/* BENTO MASONRY GRID */
-.wishes-bento-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-  gap: 24px;
-  align-items: start;
-}
-
-.wish-bento-card {
-  position: relative;
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--wishes-sage-border);
-  border-radius: 24px;
-  padding: 28px;
-  box-shadow: 0 10px 25px rgba(36, 44, 36, 0.03);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
-  transition:
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.wish-bento-card.card-wide {
-  grid-column: span 2;
-}
-
-.wish-bento-card:hover {
-  border-color: var(--wishes-sage);
-  box-shadow: 0 14px 35px rgba(36, 44, 36, 0.07);
-}
-
-/* BACKGROUND QUOTE ICON */
-.quote-bg-icon {
+.wishes-bg-decoration {
   position: absolute;
-  top: 15px;
-  right: 20px;
-  font-size: 3.5rem;
-  color: rgba(107, 124, 103, 0.05);
   pointer-events: none;
-}
-
-/* USER INFO TOP */
-.wish-card-top {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 18px;
-}
-
-.user-avatar-pill {
-  width: 46px;
-  height: 46px;
+  border: 1px solid rgba(189, 152, 96, 0.16);
   border-radius: 50%;
-  background: var(--wishes-sage-soft);
-  color: var(--wishes-sage);
-  border: 1px solid var(--wishes-sage-border);
+}
+
+.wishes-bg-decoration-1 {
+  top: -130px;
+  left: -160px;
+  width: 360px;
+  height: 360px;
+}
+
+.wishes-bg-decoration-2 {
+  right: -170px;
+  bottom: 5%;
+  width: 430px;
+  height: 430px;
+}
+
+.wishes-bg-decoration-3 {
+  top: 40%;
+  left: -70px;
+  width: 140px;
+  height: 140px;
+  border-color: rgba(112, 31, 43, 0.08);
+}
+
+/* HEADER */
+
+.wishes-header {
+  max-width: 650px;
+  margin: 0 auto 35px;
+  text-align: center;
+}
+
+.wishes-overline {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: "Cinzel", serif;
+  gap: 13px;
+  color: var(--wish-gold);
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 10px;
   font-weight: 700;
-  font-size: 1.1rem;
-  flex-shrink: 0;
+  letter-spacing: 3px;
 }
 
-.user-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
+.wishes-overline span {
+  width: 27px;
+  height: 1px;
+  background: var(--wish-gold);
 }
 
-.user-name {
-  font-size: 1.02rem;
-  font-weight: 700;
-  color: var(--wishes-dark);
-  margin: 0;
-  line-height: 1.2;
+.wishes-main-title {
+  margin: 18px 0 13px;
+  color: var(--wish-deep);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(32px, 4.5vw, 46px);
+  font-weight: 500;
+  line-height: 1.3;
 }
 
-.attend-status-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 3px 10px;
-  border-radius: 20px;
-}
-
-.status-green {
-  background: var(--wishes-green-bg);
-  color: var(--wishes-green-text);
-}
-
-.status-sage {
-  background: var(--wishes-sage-soft);
-  color: var(--wishes-sage);
-}
-
-/* MESSAGE BODY */
-.wish-card-body {
-  margin-bottom: 15px;
-}
-
-.wish-text {
-  font-size: 0.93rem;
-  color: #485447;
-  line-height: 1.65;
-  margin: 0;
-  white-space: pre-line;
-}
-
-/* CARD FOOTER */
-.wish-card-footer {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.card-sparkle {
-  font-size: 0.75rem;
-  color: var(--wishes-sage);
-  opacity: 0.5;
-}
-
-/* EMPTY STATE */
-.empty-wishes-state {
-  text-align: center;
-  padding: 60px 0;
-  color: #889486;
+.wishes-main-title span {
+  color: var(--wish-burgundy);
   font-style: italic;
 }
 
-/* LOAD MORE BUTTON */
-.wishes-loadmore-wrapper {
-  text-align: center;
-  margin-top: 45px;
+.wishes-intro {
+  max-width: 490px;
+  margin: 0 auto;
+  color: var(--wish-text);
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 12px;
+  line-height: 1.9;
 }
 
-.btn-loadmore-sage {
-  background: transparent;
-  border: 1px solid var(--wishes-sage);
-  color: var(--wishes-sage);
-  padding: 12px 32px;
-  border-radius: 30px;
-  font-size: 0.9rem;
+.wishes-title-decoration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+  color: var(--wish-gold);
+  font-size: 11px;
+}
+
+.wishes-title-decoration span {
+  width: 40px;
+  height: 1px;
+  background: rgba(189, 152, 96, 0.55);
+}
+
+/* STATISTICS */
+
+.wishes-statistics {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 42px;
+  padding: 15px 30px;
+  border: 1px solid rgba(189, 152, 96, 0.3);
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 8px 25px rgba(72, 18, 29, 0.04);
+}
+
+.wishes-stat-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wishes-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  background: #f5e9dc;
+  color: var(--wish-burgundy);
+  font-size: 14px;
+}
+
+.wishes-stat-item strong {
+  display: block;
+  color: var(--wish-deep);
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
   font-weight: 600;
+  line-height: 1.2;
+}
+
+.wishes-stat-item div > span {
+  display: block;
+  margin-top: 3px;
+  color: #9a8278;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 9px;
+}
+
+.wishes-stat-divider {
+  width: 1px;
+  height: 30px;
+  background: rgba(189, 152, 96, 0.35);
+}
+
+/* LOADING */
+
+.wishes-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  text-align: center;
+}
+
+.wishes-loading-heart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  margin-bottom: 15px;
+  border: 1px solid rgba(189, 152, 96, 0.5);
+  border-radius: 50%;
+  color: var(--wish-burgundy);
+  animation: wishes-heart-beat 1.2s infinite ease-in-out;
+}
+
+.wishes-loading p {
+  margin: 0;
+  color: var(--wish-deep);
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  font-style: italic;
+}
+
+.wishes-loading > span {
+  margin-top: 8px;
+  color: #9b8276;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 10px;
+}
+
+@keyframes wishes-heart-beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+/* SLIDER AREA */
+
+.wishes-slider-area {
+  position: relative;
+  width: 100%;
+  padding: 27px 0 22px;
+  border-top: 1px solid rgba(189, 152, 96, 0.3);
+  border-bottom: 1px solid rgba(189, 152, 96, 0.3);
+  background: linear-gradient(
+    90deg,
+    rgba(223, 198, 158, 0.08),
+    rgba(255, 255, 255, 0.3),
+    rgba(223, 198, 158, 0.08)
+  );
+}
+
+.wishes-slider-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 750px;
+  margin: 0 auto 22px;
+  padding: 0 15px;
+}
+
+.wishes-slider-topline > span:first-child {
+  color: var(--wish-gold);
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.wishes-live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--wish-burgundy);
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.wishes-live-indicator i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #9d554f;
+  box-shadow: 0 0 0 4px rgba(157, 85, 79, 0.1);
+}
+
+/* SWIPER */
+
+.wishes-swiper {
+  width: 100%;
+  padding: 20px 0 35px;
+  overflow: hidden !important;
+}
+
+.wishes-swiper .swiper-slide {
+  width: min(390px, 76%);
+  height: auto;
+  display: flex;
+  align-items: stretch;
+  opacity: 0.48;
+  transform: scale(0.91);
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s ease;
+}
+
+.wishes-swiper .swiper-slide-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.wishes-swiper .swiper-slide-active .wish-letter-card {
+  border-color: rgba(189, 152, 96, 0.8);
+  box-shadow: 0 20px 55px rgba(72, 18, 29, 0.13);
+}
+
+/* LETTER CARD */
+
+.wish-letter-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 350px;
+  padding: 25px 25px 18px;
+  overflow: hidden;
+  border: 1px solid rgba(189, 152, 96, 0.4);
+  border-radius: 5px;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(223, 198, 158, 0.14),
+      transparent 35%
+    ),
+    #fffdf9;
+  box-shadow: 0 10px 30px rgba(72, 18, 29, 0.07);
+  transition:
+    border-color 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.wish-letter-card::before {
+  position: absolute;
+  inset: 7px;
+  z-index: 0;
+  border: 1px solid rgba(189, 152, 96, 0.16);
+  content: "";
+  pointer-events: none;
+}
+
+.wish-letter-top,
+.wish-letter-message,
+.wish-letter-author,
+.wish-letter-divider,
+.wish-letter-bottom,
+.wish-letter-quote {
+  position: relative;
+  z-index: 1;
+}
+
+.wish-letter-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wish-letter-label {
+  color: var(--wish-gold);
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.wish-letter-number {
+  color: rgba(189, 152, 96, 0.65);
+  font-family: "Playfair Display", serif;
+  font-size: 14px;
+  font-style: italic;
+}
+
+.wish-letter-quote {
+  margin-top: 25px;
+  color: rgba(189, 152, 96, 0.5);
+  font-size: 22px;
+}
+
+.wish-letter-message {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-height: 125px;
+  padding: 10px 0 17px;
+}
+
+.wish-letter-message p {
+  width: 100%;
+  max-height: 180px;
+  margin: 0;
+  overflow-y: auto;
+  color: #604b47;
+  font-family: "Playfair Display", serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.85;
+  text-align: center;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(189, 152, 96, 0.45) transparent;
+}
+
+.wish-letter-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 5px 0 18px;
+  color: var(--wish-gold);
+  font-size: 10px;
+}
+
+.wish-letter-divider span {
+  width: 40px;
+  height: 1px;
+  background: rgba(189, 152, 96, 0.4);
+}
+
+/* AUTHOR */
+
+.wish-letter-author {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  margin-bottom: 17px;
+}
+
+.wish-author-avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  border: 1px solid rgba(189, 152, 96, 0.65);
+  border-radius: 50%;
+  background: #f5e9dc;
+  color: var(--wish-burgundy);
+  font-family: "Playfair Display", serif;
+  font-size: 17px;
+  font-style: italic;
+}
+
+.wish-author-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.wish-author-info strong {
+  color: var(--wish-deep);
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.wish-author-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 9px;
+}
+
+.wish-status-attend {
+  color: #64836a;
+}
+
+.wish-status-message {
+  color: #a27b51;
+}
+
+/* CARD BOTTOM */
+
+.wish-letter-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid rgba(189, 152, 96, 0.25);
+  color: var(--wish-gold);
+}
+
+.wish-letter-bottom span {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.wish-letter-bottom svg {
+  font-size: 15px;
+}
+
+.wish-letter-watermark {
+  position: absolute;
+  right: 15px;
+  bottom: 65px;
+  z-index: 0;
+  color: rgba(189, 152, 96, 0.055);
+  font-family: "Playfair Display", serif;
+  font-size: 68px;
+  font-style: italic;
+  pointer-events: none;
+}
+
+/* SLIDER CONTROLS */
+
+.wishes-slider-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 5px auto 0;
+}
+
+.wishes-control-btn {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(189, 152, 96, 0.55);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--wish-burgundy);
+  font-size: 10px;
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
-.btn-loadmore-sage:hover {
-  background: var(--wishes-sage);
-  color: #ffffff;
-  box-shadow: 0 6px 20px rgba(107, 124, 103, 0.25);
+.wishes-control-btn:hover {
+  border-color: var(--wish-burgundy);
+  background: var(--wish-burgundy);
+  color: #fff;
+  transform: translateY(-2px);
 }
 
-/* RESPONSIVE DESIGN */
+.wishes-play-btn {
+  background: var(--wish-burgundy);
+  color: #fff;
+}
+
+.wishes-play-btn:hover {
+  background: var(--wish-deep);
+}
+
+.wishes-slider-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 160px;
+}
+
+.wishes-current-number,
+.wishes-total-number {
+  color: var(--wish-burgundy);
+  font-family: "Playfair Display", serif;
+  font-size: 12px;
+  font-style: italic;
+}
+
+.wishes-total-number {
+  color: #a58c7c;
+}
+
+.wishes-progress-track {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  overflow: hidden;
+  background: rgba(189, 152, 96, 0.25);
+}
+
+.wishes-progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: var(--wish-burgundy);
+}
+
+/* HINT */
+
+.wishes-slider-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 20px 0 0;
+  color: #9b8276;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 10px;
+  font-style: italic;
+  text-align: center;
+}
+
+.wishes-slider-hint svg {
+  color: var(--wish-gold);
+  font-size: 9px;
+}
+
+/* EMPTY STATE */
+
+.wishes-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 450px;
+  min-height: 290px;
+  margin: 0 auto;
+  padding: 35px;
+  border: 1px solid rgba(189, 152, 96, 0.35);
+  background: rgba(255, 255, 255, 0.55);
+  text-align: center;
+}
+
+.wishes-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(189, 152, 96, 0.55);
+  border-radius: 50%;
+  color: var(--wish-burgundy);
+  font-size: 22px;
+}
+
+.wishes-empty-state h3 {
+  margin: 0 0 10px;
+  color: var(--wish-deep);
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+  font-weight: 500;
+}
+
+.wishes-empty-state p {
+  margin: 0;
+  color: var(--wish-text);
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+.wishes-empty-heart {
+  margin-top: 18px;
+  color: var(--wish-gold);
+  font-size: 13px;
+}
+
+/* FOOTER */
+
+.wishes-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 55px;
+  text-align: center;
+}
+
+.wishes-footer-line {
+  width: 45px;
+  height: 1px;
+  margin-bottom: 20px;
+  background: var(--wish-gold);
+}
+
+.wishes-footer p {
+  margin: 0;
+  color: var(--wish-text);
+  font-family: "Playfair Display", serif;
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.8;
+}
+
+.wishes-footer-signature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 17px;
+  color: var(--wish-burgundy);
+  font-family: "Playfair Display", serif;
+  font-size: 17px;
+  font-style: italic;
+}
+
+.wishes-footer-signature svg {
+  color: var(--wish-gold);
+  font-size: 11px;
+}
+
+.wishes-footer-date {
+  margin-top: 12px;
+  color: var(--wish-gold);
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+/* RESPONSIVE TABLET */
+
 @media (max-width: 768px) {
-  .wishes-title {
-    font-size: 2.1rem;
+  .wishes-section {
+    padding: 60px 0 55px;
   }
 
-  .wishes-filter-bar {
-    flex-wrap: wrap;
-    justify-content: center;
-    border-radius: 20px;
-    padding: 8px;
+  .wishes-container {
+    padding: 0 17px;
   }
 
-  .filter-btn {
-    padding: 6px 14px;
-    font-size: 0.8rem;
+  .wishes-header {
+    margin-bottom: 27px;
   }
 
-  .wishes-bento-grid {
-    grid-template-columns: 1fr;
+  .wishes-main-title {
+    font-size: 34px;
   }
 
-  .wish-bento-card.card-wide {
-    grid-column: span 1;
+  .wishes-statistics {
+    gap: 22px;
+    margin-bottom: 30px;
+    padding: 12px 22px;
+  }
+
+  .wishes-slider-area {
+    padding: 22px 0 18px;
+  }
+
+  .wishes-swiper {
+    padding: 15px 0 28px;
+  }
+
+  .wishes-swiper .swiper-slide {
+    width: min(350px, 82%);
+  }
+
+  .wish-letter-card {
+    min-height: 330px;
+    padding: 22px 20px 16px;
+  }
+
+  .wish-letter-message p {
+    font-size: 16px;
+  }
+
+  .wishes-footer {
+    margin-top: 42px;
+  }
+}
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width: 480px) {
+  .wishes-section {
+    padding: 48px 0 45px;
+  }
+
+  .wishes-container {
+    padding: 0 12px;
+  }
+
+  .wishes-overline {
+    gap: 8px;
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .wishes-overline span {
+    width: 20px;
+  }
+
+  .wishes-main-title {
+    margin-top: 14px;
+    font-size: 29px;
+  }
+
+  .wishes-intro {
+    max-width: 330px;
+    font-size: 10px;
+  }
+
+  .wishes-statistics {
+    gap: 15px;
+    padding: 10px 15px;
+  }
+
+  .wishes-stat-icon {
+    width: 31px;
+    height: 31px;
+    font-size: 12px;
+  }
+
+  .wishes-stat-item {
+    gap: 8px;
+  }
+
+  .wishes-stat-item strong {
+    font-size: 17px;
+  }
+
+  .wishes-stat-item div > span {
+    font-size: 8px;
+  }
+
+  .wishes-slider-topline {
+    padding: 0 9px;
+  }
+
+  .wishes-slider-topline > span:first-child {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .wishes-live-indicator {
+    font-size: 7px;
+  }
+
+  .wishes-swiper .swiper-slide {
+    width: 86%;
+  }
+
+  .wish-letter-card {
+    min-height: 320px;
+    padding: 20px 18px 15px;
+  }
+
+  .wish-letter-message {
+    min-height: 115px;
+  }
+
+  .wish-letter-message p {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .wish-letter-quote {
+    margin-top: 20px;
+    font-size: 19px;
+  }
+
+  .wishes-slider-controls {
+    gap: 9px;
+  }
+
+  .wishes-control-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 9px;
+  }
+
+  .wishes-slider-progress {
+    width: 115px;
+    gap: 7px;
+  }
+
+  .wishes-current-number,
+  .wishes-total-number {
+    font-size: 10px;
+  }
+
+  .wishes-slider-hint {
+    padding: 0 12px;
+    font-size: 9px;
+    line-height: 1.7;
+  }
+
+  .wishes-footer {
+    margin-top: 35px;
+  }
+
+  .wishes-footer p {
+    font-size: 14px;
+  }
+
+  .wishes-footer-signature {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 360px) {
+  .wishes-statistics {
+    gap: 10px;
+    padding: 9px 11px;
+  }
+
+  .wishes-stat-item div > span {
+    font-size: 7px;
+  }
+
+  .wishes-swiper .swiper-slide {
+    width: 90%;
+  }
+
+  .wish-letter-card {
+    min-height: 310px;
+    padding: 18px 15px 14px;
+  }
+
+  .wish-letter-message p {
+    font-size: 14px;
+  }
+
+  .wishes-slider-progress {
+    width: 95px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .wishes-section *,
+  .wishes-section *::before,
+  .wishes-section *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

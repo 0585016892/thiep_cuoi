@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import {
   FaHeart,
@@ -8,10 +8,10 @@ import {
   FaCalendarCheck,
   FaDirections,
 } from "react-icons/fa";
-import { layKhach } from "../../api/guestApi"; // Sửa đường dẫn theo dự án của m
+import { weddingDate } from "../../weddingInvitation";
 import "./Timeline.css";
 
-const TIMELINE_NHA_TRAI = [
+const EARLY_EVENTS = [
   {
     icon: <FaHeart />,
     title: "Lễ Dạm Ngõ",
@@ -28,103 +28,29 @@ const TIMELINE_NHA_TRAI = [
     map: "https://maps.app.goo.gl/Wf1Fopbw9sWoW8Ab7",
     description: "Trao gửi sính lễ, đính ước tình yêu trăm năm.",
   },
-  {
-    icon: <FaChurch />,
-    title: "Thánh Lễ Hôn Phối",
-    time: "08:00 AM • 26.12.2026",
-    location: "Giáo xứ Đồng Quan",
-    map: "https://maps.app.goo.gl/qgz9At8wYAMLviVA8",
-    description: "Nguyện hứa thủy chung trước Thiên Chúa & gia đình.",
-  },
-  {
-    icon: <FaGlassCheers />,
-    title: "Tiệc Cưới - Lễ Thành Hôn",
-    time: "08:00 AM • 27.12.2026",
-    location: "Tư gia nhà trai",
-    map: "https://maps.app.goo.gl/p7adbek3JrYSdqJM9",
-    description: "Bữa tiệc ấm cúng, nâng ly chúc mừng hạnh phúc.",
-  },
 ];
 
-// Điền thời gian và địa điểm thực tế của nhà gái vào đây.
-const TIMELINE_NHA_GAI = [
-  {
-    icon: <FaHeart />,
-    title: "Lễ Dạm Ngõ",
-    time: "08:00 AM • 18.03.2026",
-    location: "Tư gia nhà gái",
-    map: "https://maps.app.goo.gl/Wf1Fopbw9sWoW8Ab7",
-    description: "Gặp gỡ hai gia đình, khởi đầu chuyện chung đôi.",
-  },
-  {
-    icon: <FaCalendarCheck />,
-    title: "Lễ Ăn Hỏi",
-    time: "14:00 • 26.12.2026 • 18/11/2026 Âm lịch",
-    location: "Tư gia nhà gái",
-    map: "https://maps.app.goo.gl/Wf1Fopbw9sWoW8Ab7",
-    description: "Trao gửi sính lễ, đính ước tình yêu trăm năm.",
-  },
-  {
-    icon: <FaChurch />,
-    title: "Thánh Lễ Hôn Phối",
-    time: "07:00 AM • 26.12.2026",
-    location: "Giáo xứ Đồng Quan",
-    map: "https://maps.app.goo.gl/qgz9At8wYAMLviVA8",
-    description: "Nguyện hứa thủy chung trước Thiên Chúa & gia đình.",
-  },
-  {
-    icon: <FaGlassCheers />,
-    title: "Tiệc Cưới - Lễ Thành Hôn",
-    time: "Thời gian tiệc nhà gái",
-    location: "Tư gia nhà gái",
-    map: "https://www.google.com/maps?q=20.392352741369223,106.402550805051",
-    description: "Bữa tiệc ấm cúng, nâng ly chúc mừng hạnh phúc.",
-  },
-];
-
-function Timeline() {
-  const [laKhachNhaGai, setLaKhachNhaGai] = useState(false);
-  const [dangTaiKhach, setDangTaiKhach] = useState(true);
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const guestId = params.get("guest");
-
-    if (!guestId) {
-      setDangTaiKhach(false);
-      return;
-    }
-
-    let cancelled = false;
-
-    layKhach(guestId)
-      .then((data) => {
-        if (cancelled) return;
-
-        if (data?.thanhCong && data?.khach) {
-          const quanHe = String(data.khach.quanHe || "")
-            .trim()
-            .toLowerCase();
-
-          setLaKhachNhaGai(quanHe === "bạn cô dâu");
-        }
-      })
-      .catch((error) => {
-        console.error("Không thể lấy thông tin khách mời:", error);
-      })
-      .finally(() => {
-        if (!cancelled) setDangTaiKhach(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  // Tránh hiển thị nhầm dữ liệu nhà trai khi đang tải thông tin khách.
-  if (dangTaiKhach) return null;
-
-  const timelineData = laKhachNhaGai ? TIMELINE_NHA_GAI : TIMELINE_NHA_TRAI;
+function Timeline({ weddingParty }) {
+  const { laNhaGai, khaiTiec, tenDiaDiem, timelineMap, mapUrl } = weddingParty;
+  const timelineData = [
+    ...EARLY_EVENTS,
+    {
+      icon: <FaChurch />,
+      title: "Thánh Lễ Hôn Phối",
+      time: `${laNhaGai ? "07:00" : "08:00"} AM • 26.12.2026`,
+      location: "Giáo xứ Đồng Quan",
+      map: "https://maps.app.goo.gl/qgz9At8wYAMLviVA8",
+      description: "Nguyện hứa thủy chung trước Thiên Chúa & gia đình.",
+    },
+    {
+      icon: <FaGlassCheers />,
+      title: "Tiệc Cưới - Lễ Thành Hôn",
+      time: `${khaiTiec} AM • ${weddingDate}`,
+      location: tenDiaDiem,
+      map: timelineMap || mapUrl,
+      description: "Bữa tiệc ấm cúng, nâng ly chúc mừng hạnh phúc.",
+    },
+  ];
 
   return (
     <section className="compact-v-timeline-section">
@@ -142,7 +68,7 @@ function Timeline() {
             <span className="dot"></span>
           </div>
 
-          <h2 className="wishes-title">Sổ Lưu Bút Yêu Thương</h2>
+          <h2 className="wishes-title">Lịch Trình Lễ Cưới</h2>
         </motion.div>
 
         <div className="v-timeline-wrapper">

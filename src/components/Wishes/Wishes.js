@@ -1,64 +1,80 @@
-import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay } from "swiper/modules";
 import {
   FaHeart,
   FaCheckCircle,
   FaEnvelopeOpenText,
   FaQuoteLeft,
+  FaPause,
+  FaPlay,
+  FaChevronLeft,
+  FaChevronRight,
 } from "react-icons/fa";
 import { HiSparkles } from "react-icons/hi";
+
+import "swiper/css";
 import "./Wishes.css";
 
-// Import API từ guestApi
 import { layDanhSachGhiChu } from "../../api/guestApi";
 
 function Wishes() {
   const [wishes, setWishes] = useState([]);
-  const [filter, setFilter] = useState("all"); // 'all' | 'attend' | 'wish'
-  const [displayCount, setDisplayCount] = useState(6);
   const [loading, setLoading] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const swiperRef = useRef(null);
 
   useEffect(() => {
     const fetchGhiChuData = async () => {
       try {
         setLoading(true);
-        const res = await layDanhSachGhiChu();
-        console.log("Dữ liệu ghi chú từ API:", res);
 
-        // Tùy theo cấu trúc trả về của API layDanhSachGhiChu (mảng hoặc res.danhSach / res.data)
+        const res = await layDanhSachGhiChu();
+
         const rawData = Array.isArray(res)
           ? res
           : res?.danhSach || res?.data || [];
 
         if (Array.isArray(rawData)) {
-          // Chuẩn hóa dữ liệu tương thích với Bento Card Layout
           const formattedList = rawData
-            .map((item) => {
+            .map((item, index) => {
               const name = item.hoTen || item.tenKhach || item.name || "";
-              const message = item.ghiChu || item.loiChuc || item.message || "";
-              const xacNhan =
-                item.xacNhanThamDu || item.xacNhan || item.attend || "";
 
-              // Kiểm tra xem trạng thái có phải là 'Có tham dự' hay không
+              const message = item.ghiChu || item.loiChuc || item.message || "";
+
+              const xacNhan =
+                item.xacNhanThamDu ?? item.xacNhan ?? item.attend ?? "";
+
+              const normalizedAttend = String(xacNhan).trim().toLowerCase();
+
               const isAttend =
-                xacNhan === "Có" ||
-                xacNhan === "Có tham dự" ||
-                xacNhan === true;
+                xacNhan === true ||
+                normalizedAttend === "có" ||
+                normalizedAttend === "co" ||
+                normalizedAttend === "có tham dự" ||
+                normalizedAttend === "tham dự" ||
+                normalizedAttend === "yes" ||
+                normalizedAttend === "true";
 
               return {
-                id: item.idKhach || item.id || item._id,
-                name: name.trim(),
-                message: message.trim(),
+                id: item.idKhach || item.id || item._id || index,
+                name: String(name).trim(),
+                message: String(message).trim(),
                 attend: isAttend ? "Có tham dự" : "Gửi lời chúc",
               };
             })
-            // Lọc các bản ghi chỉ giữ lại bản ghi có cả Tên và Lời chúc/Ghi chú
-            .filter((w) => w.name !== "" && w.message !== "");
+            .filter((item) => item.name && item.message);
 
           setWishes(formattedList);
+        } else {
+          setWishes([]);
         }
       } catch (error) {
-        console.error("Lỗi khi tải danh sách ghi chú:", error);
+        console.error("Lỗi khi tải danh sách lời chúc:", error);
+        setWishes([]);
       } finally {
         setLoading(false);
       }
@@ -67,162 +83,287 @@ function Wishes() {
     fetchGhiChuData();
   }, []);
 
-  // Lọc danh sách theo tab
-  const filteredWishes = wishes.filter((item) => {
-    if (filter === "attend") return item.attend === "Có tham dự";
-    if (filter === "wish") return item.attend !== "Có tham dự";
-    return true;
-  });
+  const handlePrevious = () => {
+    swiperRef.current?.slidePrev();
+  };
 
-  const visibleWishes = filteredWishes.slice(0, displayCount);
+  const handleNext = () => {
+    swiperRef.current?.slideNext();
+  };
+
+  const toggleAutoplay = () => {
+    const swiper = swiperRef.current;
+
+    if (!swiper) return;
+
+    if (isPlaying) {
+      swiper.autoplay.stop();
+      setIsPlaying(false);
+    } else {
+      swiper.autoplay.start();
+      setIsPlaying(true);
+    }
+  };
+
+  const handleSwiper = (swiper) => {
+    swiperRef.current = swiper;
+  };
+
+  const handleSlideChange = (swiper) => {
+    setActiveIndex(swiper.realIndex || 0);
+  };
+
+  const totalWishes = wishes.length;
 
   return (
-    <section className="sage-wishes-section">
-      {/* Background Glow Effects */}
-      <div className="wishes-glow glow-1"></div>
-      <div className="wishes-glow glow-2"></div>
+    <section className="wishes-section" id="wishes">
+      {/* DECORATIVE BACKGROUND */}
+      <div className="wishes-bg-decoration wishes-bg-decoration-1" />
+      <div className="wishes-bg-decoration wishes-bg-decoration-2" />
+      <div className="wishes-bg-decoration wishes-bg-decoration-3" />
 
       <div className="wishes-container">
-        {/* HEADER SECTION */}
+        {/* HEADER */}
         <motion.div
           className="wishes-header"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.8 }}
         >
-          <div className="wishes-badge-tag">
-            <span className="dot"></span>
-            <span>WEDDING WISHES</span>
-            <span className="dot"></span>
+          <div className="wishes-overline">
+            <span />
+            A BOOK OF BLESSINGS
+            <span />
           </div>
 
-          <h2 className="wishes-title">Sổ Lưu Bút Yêu Thương</h2>
+          <h2 className="wishes-main-title">
+            Những lời <span>yêu thương</span>
+          </h2>
 
-          <div className="header-leaf-divider">
-            <span className="line"></span>
-            <span className="leaf">🌿</span>
-            <span className="line"></span>
-          </div>
-
-          <p className="wishes-subtitle">
-            Cảm ơn những tình cảm ấm áp và lời chúc phúc chân thành từ tất cả
-            mọi người 🤍
+          <p className="wishes-intro">
+            Hạnh phúc của chúng mình được góp nhặt từ những lời chúc chân thành
+            và tình cảm ấm áp của mọi người.
           </p>
 
-          {/* FILTER TABS */}
-          <div className="wishes-filter-bar">
-            <button
-              className={`filter-btn ${filter === "all" ? "active" : ""}`}
-              onClick={() => setFilter("all")}
-            >
-              Tất cả ({wishes.length})
-            </button>
-            <button
-              className={`filter-btn ${filter === "attend" ? "active" : ""}`}
-              onClick={() => setFilter("attend")}
-            >
-              <FaCheckCircle className="btn-icon" /> Sẽ tham dự (
-              {wishes.filter((w) => w.attend === "Có tham dự").length})
-            </button>
-            <button
-              className={`filter-btn ${filter === "wish" ? "active" : ""}`}
-              onClick={() => setFilter("wish")}
-            >
-              <FaEnvelopeOpenText className="btn-icon" /> Gửi lời chúc (
-              {wishes.filter((w) => w.attend !== "Có tham dự").length})
-            </button>
+          <div className="wishes-title-decoration">
+            <span />
+            <FaHeart />
+            <span />
           </div>
         </motion.div>
 
-        {/* LOADING STATE */}
+        {/* LOADING */}
         {loading ? (
-          <div
-            className="loading-wishes-state"
-            style={{ textAlign: "center", padding: "40px 0", color: "#6b8e78" }}
-          >
-            <p>🌿 Đang tải lời chúc từ sổ lưu bút...</p>
+          <div className="wishes-loading">
+            <div className="wishes-loading-heart">
+              <FaHeart />
+            </div>
+            <p>Đang mở cuốn sổ yêu thương...</p>
+            <span>Chờ chúng mình một chút nhé!</span>
           </div>
-        ) : filteredWishes.length > 0 ? (
-          /* WISHES BENTO MASONRY GRID */
-          <motion.div layout className="wishes-bento-grid">
-            <AnimatePresence>
-              {visibleWishes.map((item, index) => {
-                const isAttend = item.attend === "Có tham dự";
-                const isLongMessage = item.message.length > 120;
-                const cardKey = item.id || `${item.name}-${index}`;
-
-                return (
-                  <motion.div
-                    key={cardKey}
-                    layout
-                    initial={{ opacity: 0, scale: 0.9, y: 20 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.9 }}
-                    transition={{ duration: 0.5, delay: index * 0.05 }}
-                    whileHover={{ y: -6 }}
-                    className={`wish-bento-card ${isLongMessage ? "card-wide" : ""}`}
-                  >
-                    <FaQuoteLeft className="quote-bg-icon" />
-
-                    {/* TOP USER INFO */}
-                    <div className="wish-card-top">
-                      <div className="user-avatar-pill">
-                        {item.name?.charAt(0)?.toUpperCase()}
-                      </div>
-
-                      <div className="user-meta">
-                        <h4 className="user-name">{item.name}</h4>
-                        <span
-                          className={`attend-status-tag ${isAttend ? "status-green" : "status-sage"}`}
-                        >
-                          {isAttend ? (
-                            <>
-                              <FaCheckCircle /> Sẽ tham dự
-                            </>
-                          ) : (
-                            <>
-                              <FaHeart /> Gửi lời chúc
-                            </>
-                          )}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* MESSAGE CONTENT */}
-                    <div className="wish-card-body">
-                      <p className="wish-text">{item.message}</p>
-                    </div>
-
-                    <div className="wish-card-footer">
-                      <span className="card-sparkle">
-                        <HiSparkles />
-                      </span>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </AnimatePresence>
-          </motion.div>
-        ) : (
-          <div className="empty-wishes-state">
-            <p>Chưa có lời chúc nào trong mục này...</p>
-          </div>
-        )}
-
-        {/* LOAD MORE BUTTON */}
-        {!loading && visibleWishes.length < filteredWishes.length && (
-          <motion.div
-            className="wishes-loadmore-wrapper"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-          >
-            <button
-              className="btn-loadmore-sage"
-              onClick={() => setDisplayCount((prev) => prev + 6)}
+        ) : wishes.length > 0 ? (
+          <>
+            {/* SLIDER */}
+            <motion.div
+              className="wishes-slider-area"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.15 }}
             >
-              Xem thêm lời chúc ({filteredWishes.length - visibleWishes.length})
-            </button>
+              <div className="wishes-slider-topline">
+                <span>MESSAGES FROM OUR LOVED ONES</span>
+                <span className="wishes-live-indicator">
+                  <i />
+                  LOVE NOTES
+                </span>
+              </div>
+
+              <Swiper
+                modules={[Autoplay]}
+                onSwiper={handleSwiper}
+                onSlideChange={handleSlideChange}
+                slidesPerView="auto"
+                centeredSlides
+                spaceBetween={22}
+                loop={wishes.length > 2}
+                speed={850}
+                grabCursor
+                watchSlidesProgress
+                autoplay={{
+                  delay: 4000,
+                  disableOnInteraction: false,
+                  pauseOnMouseEnter: true,
+                }}
+                className="wishes-swiper"
+              >
+                {wishes.map((item, index) => {
+                  const isAttend = item.attend === "Có tham dự";
+
+                  return (
+                    <SwiperSlide
+                      key={item.id || `${item.name}-${index}`}
+                      className="wishes-swiper-slide"
+                    >
+                      <article className="wish-letter-card">
+                        {/* CARD TOP */}
+                        <div className="wish-letter-top">
+                          <span className="wish-letter-label">
+                            A LITTLE NOTE
+                          </span>
+
+                          <span className="wish-letter-number">
+                            {String(index + 1).padStart(2, "0")}
+                          </span>
+                        </div>
+
+                        {/* DECORATIVE QUOTE */}
+                        <div className="wish-letter-quote">
+                          <FaQuoteLeft />
+                        </div>
+
+                        {/* MESSAGE */}
+                        <div className="wish-letter-message">
+                          <p>{item.message}</p>
+                        </div>
+
+                        {/* SEPARATOR */}
+                        <div className="wish-letter-divider">
+                          <span />
+                          <FaHeart />
+                          <span />
+                        </div>
+
+                        {/* AUTHOR */}
+                        <div className="wish-letter-author">
+                          <div className="wish-author-avatar">
+                            {item.name.charAt(0).toUpperCase()}
+                          </div>
+
+                          <div className="wish-author-info">
+                            <strong>{item.name}</strong>
+
+                            <span
+                              className={`wish-author-status ${
+                                isAttend
+                                  ? "wish-status-attend"
+                                  : "wish-status-message"
+                              }`}
+                            >
+                              {isAttend ? (
+                                <>
+                                  <FaCheckCircle />
+                                  Sẽ tham dự
+                                </>
+                              ) : (
+                                <>
+                                  <FaHeart />
+                                  Gửi lời chúc
+                                </>
+                              )}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* CARD BOTTOM */}
+                        <div className="wish-letter-bottom">
+                          <span>WITH LOVE</span>
+                          <HiSparkles />
+                        </div>
+
+                        <div className="wish-letter-watermark">H & T</div>
+                      </article>
+                    </SwiperSlide>
+                  );
+                })}
+              </Swiper>
+
+              {/* SLIDER CONTROLS */}
+              <div className="wishes-slider-controls">
+                <button
+                  type="button"
+                  className="wishes-control-btn"
+                  onClick={handlePrevious}
+                  aria-label="Lời chúc trước"
+                >
+                  <FaChevronLeft />
+                </button>
+
+                <div className="wishes-slider-progress">
+                  <span className="wishes-current-number">
+                    {String(Math.min(activeIndex + 1, totalWishes)).padStart(
+                      2,
+                      "0",
+                    )}
+                  </span>
+
+                  <div className="wishes-progress-track">
+                    <motion.div
+                      className="wishes-progress-fill"
+                      animate={{
+                        width: `${
+                          totalWishes
+                            ? ((activeIndex + 1) / totalWishes) * 100
+                            : 0
+                        }%`,
+                      }}
+                      transition={{ duration: 0.35 }}
+                    />
+                  </div>
+
+                  <span className="wishes-total-number">
+                    {String(totalWishes).padStart(2, "0")}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  className="wishes-control-btn wishes-play-btn"
+                  onClick={toggleAutoplay}
+                  aria-label={
+                    isPlaying
+                      ? "Tạm dừng tự động chạy"
+                      : "Tiếp tục tự động chạy"
+                  }
+                >
+                  {isPlaying ? <FaPause /> : <FaPlay />}
+                </button>
+
+                <button
+                  type="button"
+                  className="wishes-control-btn"
+                  onClick={handleNext}
+                  aria-label="Lời chúc tiếp theo"
+                >
+                  <FaChevronRight />
+                </button>
+              </div>
+
+              <p className="wishes-slider-hint">
+                <FaHeart />
+                <span>
+                  Những lời chúc sẽ lần lượt được gửi đến hai chúng mình
+                </span>
+              </p>
+            </motion.div>
+          </>
+        ) : (
+          /* EMPTY STATE */
+          <motion.div
+            className="wishes-empty-state"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+          >
+            <div className="wishes-empty-icon">
+              <FaEnvelopeOpenText />
+            </div>
+            <h3>Cuốn sổ vẫn đang chờ...</h3>
+            <p>
+              Những lời chúc yêu thương sẽ được lưu giữ tại đây. Hãy là người
+              đầu tiên gửi lời chúc cho chúng mình nhé!
+            </p>
+            <FaHeart className="wishes-empty-heart" />
           </motion.div>
         )}
       </div>

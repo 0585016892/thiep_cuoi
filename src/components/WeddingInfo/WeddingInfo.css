@@ -1,36 +1,22 @@
-@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600&family=Great+Vibes&display=swap");
 
-/* ========================================
-   VARIABLES
-======================================== */
-
-:root {
-  --sage-main: #6b7c67;
-  --sage-light: #f2f5f1;
-  --sage-border: #cbd5c9;
-  --sage-dark: #242c24;
-  --gold-accent: #c2a15f;
-  --cream-white: #fdfcf9;
-  --text-muted: #73786f;
-  --card-shadow: 0 20px 50px rgba(36, 44, 36, 0.08);
-}
-
-/* ========================================
-   SECTION
-======================================== */
+/* =========================================
+   WEDDING INVITATION - BURGUNDY
+========================================= */
 
 .wedding-arch-section {
+  --wine: #54191d;
+  --wine-dark: #3f1116;
+  --wine-light: #702a32;
+  --cream: #f8ecdd;
+  --cream-muted: #d9c2ae;
+  --gold: #c8a779;
+
   position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 100%;
-  padding: 80px 20px;
-  overflow: hidden;
-  box-sizing: border-box;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  color: var(--sage-dark);
+  max-width: 100%;
+  padding: 28px 22px;
+  font-family: "Be Vietnam Pro", sans-serif;
 }
 
 .wedding-arch-section *,
@@ -39,699 +25,874 @@
   box-sizing: border-box;
 }
 
-/* Background */
-
-.bg-leaf-pattern {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image: radial-gradient(
-    rgba(107, 124, 103, 0.45) 0.75px,
-    transparent 0.75px
-  );
-  background-size: 24px 24px;
-  opacity: 0.18;
-  pointer-events: none;
-}
-
-/* ========================================
-   ARCH CARD
-======================================== */
+/* =========================================
+   MAIN CARD
+========================================= */
 
 .arch-card-container {
   position: relative;
   width: 100%;
-  max-width: 900px;
-  min-width: 0;
+  max-width: 1000px;
   margin: 0 auto;
-  padding: 76px 42px 48px;
+  padding: 55px clamp(20px, 5vw, 65px) 35px;
+
   overflow: hidden;
-  text-align: center;
-  background: var(--cream-white);
-  border: 1px solid var(--sage-border);
-  border-radius: 210px 210px 32px 32px;
-  box-shadow: var(--card-shadow);
+
+  background:
+    radial-gradient(
+      ellipse at 100% 50%,
+      rgba(130, 54, 57, 0.2),
+      transparent 40%
+    ),
+    linear-gradient(145deg, #641e23 0%, #50171c 45%, #461318 100%);
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 20px 50px rgba(65, 20, 25, 0.2),
+    inset 0 0 80px rgba(20, 0, 0, 0.12);
+
+  color: var(--cream);
 }
+
+/* Double border */
 
 .arch-inner-border {
   position: absolute;
-  inset: 15px;
-  border: 1px solid rgba(203, 213, 201, 0.9);
-  border-radius: 195px 195px 22px 22px;
+  z-index: 1;
+  inset: 9px;
+
+  border: 1px solid rgba(218, 185, 145, 0.28);
+  border-radius: 13px;
+
   pointer-events: none;
 }
 
-.arch-header,
-.families-container,
-.hero-couple-names,
-.event-details-card {
-  position: relative;
-  z-index: 1;
+.arch-inner-border::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+
+  border: 1px solid rgba(218, 185, 145, 0.12);
+  border-radius: 9px;
 }
-.event-details-card h2 {
+
+/* =========================================
+   DECORATION
+========================================= */
+
+.wedding-card-decoration {
+  position: absolute;
+  top: 28%;
+  right: -10px;
+  z-index: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  color: rgba(224, 188, 145, 0.13);
+  pointer-events: none;
 }
-/* ========================================
+
+.decoration-flower {
+  font-size: 180px;
+  line-height: 1;
+}
+
+.decoration-leaf {
+  margin-top: -30px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 130px;
+  transform: rotate(-35deg);
+}
+
+/* =========================================
    HEADER
-======================================== */
+========================================= */
+
+.arch-header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
 
 .sub-title-tag {
   display: block;
-  margin-bottom: 10px;
-  font-family: "Cinzel", serif;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 4px;
-  color: var(--gold-accent);
+  margin-bottom: 12px;
+
+  color: var(--gold);
+
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 5px;
 }
 
 .main-title {
   margin: 0;
-  font-family: "Playfair Display", serif;
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--sage-dark);
-  overflow-wrap: anywhere;
+
+  color: var(--cream);
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(30px, 4vw, 43px);
+  font-weight: 700;
+
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
 .header-divider {
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   gap: 15px;
-  margin: 20px 0 35px;
+
+  margin-top: 18px;
 }
 
 .header-divider .line {
-  width: 60px;
-  max-width: 20%;
+  width: 45px;
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--sage-main),
-    transparent
-  );
+  background: var(--gold);
+  opacity: 0.7;
 }
 
-.header-divider .leaf-symbol {
-  font-size: 1rem;
-  color: var(--sage-main);
+.divider-heart {
+  color: var(--gold);
+  font-size: 12px;
 }
 
-/* ========================================
-   FAMILY LAYOUT
-   Thứ tự JSX:
-   1. Family đầu tiên
-   2. Family thứ hai
-   3. Nhẫn ở giữa
-======================================== */
+/* =========================================
+   FAMILY INFORMATION
+========================================= */
 
 .families-container {
+  position: relative;
+  z-index: 2;
+
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 58px minmax(0, 1fr);
-  grid-template-rows: 1fr;
-  align-items: stretch;
-  gap: 16px;
-  width: 100%;
-  margin-bottom: 42px;
+  grid-template-columns: 1fr 50px 1fr;
+  align-items: center;
+
+  gap: 15px;
+
+  margin: 45px auto 38px;
+  max-width: 800px;
 }
-
-/* Hai thẻ gia đình luôn ở hai bên */
-
-.families-container > .family-box:first-child {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.families-container > .family-box:nth-child(2) {
-  grid-column: 3;
-  grid-row: 1;
-}
-
-/* Nhẫn luôn ở cột chính giữa */
-
-.families-container > .family-center-icon {
-  grid-column: 2;
-  grid-row: 1;
-  align-self: center;
-}
-
-/* Family cards */
 
 .family-box {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
   min-width: 0;
-  padding: 24px 14px;
-  background: rgba(242, 245, 241, 0.72);
-  border: 1px solid rgba(107, 124, 103, 0.2);
-  border-radius: 18px;
-  transition:
-    border-color 0.3s ease,
-    box-shadow 0.3s ease,
-    transform 0.3s ease;
-}
-
-.family-box:hover {
-  border-color: var(--sage-border);
-  box-shadow: 0 8px 22px rgba(36, 44, 36, 0.05);
-  transform: translateY(-2px);
+  text-align: center;
 }
 
 .family-title {
   display: block;
-  margin-bottom: 12px;
-  font-family: "Cinzel", serif;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-  line-height: 1.6;
-  color: var(--sage-main);
-  overflow-wrap: anywhere;
+  margin-bottom: 15px;
+
+  color: var(--gold);
+
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3px;
 }
 
 .parents-name {
-  margin: 4px 0;
-  font-size: 0.86rem;
-  line-height: 1.6;
-  color: #3d473c;
-  overflow-wrap: anywhere;
+  margin: 7px 0;
+
+  color: var(--cream-muted);
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 17px;
+  font-weight: 500;
 }
 
 .parents-name strong {
-  color: var(--sage-dark);
-  font-weight: 600;
+  color: var(--cream);
+  font-size: 20px;
+  font-weight: 700;
 }
 
-/* Family address */
+.family-locations {
+  margin-top: 13px;
+}
 
 .family-location {
   display: flex;
   align-items: flex-start;
   justify-content: center;
   gap: 6px;
-  width: 100%;
-  margin: 10px 0 0;
-  font-size: 0.74rem;
-  line-height: 1.65;
-  color: var(--text-muted);
+
+  margin: 6px 0;
+
+  color: #d2b7a6;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.family-location svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+
+  color: var(--gold);
+  font-size: 10px;
+}
+
+.family-location span {
   overflow-wrap: anywhere;
 }
 
-.mini-icon {
-  flex-shrink: 0;
-  margin-top: 4px;
-  color: var(--sage-main);
-}
+/* Center divider */
 
-/* ========================================
-   CENTER RING
-======================================== */
-
-.family-center-icon {
+.family-separator {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 58px;
-  height: 58px;
-  min-width: 0;
-  margin: auto 0;
+  gap: 10px;
+
+  height: 110px;
 }
 
-.wedding-ring-icon {
-  display: block;
-  width: 50px;
-  height: 50px;
+.family-separator > span {
+  width: 1px;
+  flex: 1;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(222, 190, 151, 0.75),
+    transparent
+  );
+}
+
+.family-separator img {
+  width: 35px;
+  height: 35px;
+
   object-fit: contain;
-  transform-origin: center;
-  animation: ringRotate 8s linear infinite;
+
+  filter: brightness(0) saturate(100%) invert(85%) sepia(18%) saturate(455%)
+    hue-rotate(344deg) brightness(91%);
 }
 
-@keyframes ringRotate {
-  from {
-    transform: rotate(0deg);
-  }
+/* =========================================
+   INVITATION MESSAGE
+========================================= */
 
-  to {
-    transform: rotate(360deg);
-  }
+.invitation-message {
+  position: relative;
+  z-index: 2;
+
+  margin: 40px 0 35px;
+  text-align: center;
 }
 
-/* ========================================
+.invitation-message p {
+  margin: 5px 0;
+
+  color: var(--cream);
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(17px, 2.5vw, 23px);
+  font-weight: 600;
+
+  letter-spacing: 0.7px;
+  line-height: 1.5;
+}
+
+/* =========================================
    COUPLE NAMES
-======================================== */
+========================================= */
 
 .hero-couple-names {
+  position: relative;
+  z-index: 2;
+
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: clamp(16px, 3vw, 32px);
-  margin: 28px 0 38px;
+
+  margin: 40px 0 45px;
+  text-align: center;
 }
 
 .person-block {
-  flex: 1 1 0;
-  min-width: 0;
+  width: 100%;
+  text-align: center;
 }
 
 .person-role {
   display: block;
-  margin-bottom: 6px;
-  font-family: "Cinzel", serif;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 1.8px;
-  line-height: 1.5;
-  color: var(--text-muted);
+  margin-bottom: 5px;
+
+  color: var(--gold);
+
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 4px;
 }
 
 .person-name {
   margin: 0;
-  font-family: "Great Vibes", cursive;
-  font-size: clamp(2rem, 4.5vw, 2.8rem);
-  font-weight: 500;
-  line-height: 1.35;
-  color: #005b18;
-  overflow-wrap: anywhere;
+
+  color: var(--cream);
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(45px, 6.5vw, 76px);
+  font-weight: 400;
+
+  line-height: 1.2;
+  letter-spacing: -1px;
+
+  text-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
 }
 
 .couple-ampersand {
-  flex: 0 0 auto;
-  margin-top: 10px;
+  display: block;
+
+  margin: 12px 0;
+
+  color: var(--gold);
+
   font-family: "Great Vibes", cursive;
-  font-size: 3.2rem;
+  font-size: 65px;
   line-height: 1;
-  color: var(--gold-accent);
 }
 
-/* ========================================
+/* =========================================
    EVENT DETAILS
-======================================== */
+========================================= */
 
 .event-details-card {
+  position: relative;
+  z-index: 2;
+
+  margin: 0 auto;
+  max-width: 700px;
+
+  text-align: center;
+}
+
+.event-ornament {
   display: flex;
-  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  width: 100%;
-  padding: 30px 20px;
-  background: #fff;
-  border: 1px solid var(--sage-border);
-  border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.035);
+  gap: 12px;
+
+  margin-bottom: 25px;
+
+  color: var(--gold);
+  font-size: 11px;
+}
+
+.event-ornament span {
+  width: 40px;
+  height: 1px;
+  background: rgba(200, 167, 121, 0.6);
+}
+
+.event-details-card h5 {
+  margin: 0 0 16px;
+
+  color: var(--cream-muted);
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(16px, 2.3vw, 21px);
+  font-weight: 600;
+
+  line-height: 1.7;
+  letter-spacing: 1px;
 }
 
 .venue-header {
-  max-width: 100%;
-  margin: 5px 0 16px;
-  font-family: "Cinzel", serif;
-  font-size: 0.8rem;
+  margin: 15px 0 22px;
+
+  color: var(--cream);
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(18px, 2.5vw, 24px);
   font-weight: 700;
-  letter-spacing: 1.3px;
-  line-height: 1.8;
-  color: var(--sage-dark);
-  overflow-wrap: anywhere;
+
+  letter-spacing: 1px;
 }
+
+/* Event time */
 
 .event-time-badge {
-  display: inline-flex;
-  align-items: center;
+  display: flex;
   justify-content: center;
-  gap: 8px;
-  margin-bottom: 22px;
-  padding: 8px 18px;
-  background: var(--sage-light);
-  border: 1px solid rgba(107, 124, 103, 0.12);
-  border-radius: 30px;
-  font-size: 0.84rem;
+  align-items: center;
+  gap: 10px;
+
+  margin: 20px auto;
+
+  color: var(--cream-muted);
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 17px;
   font-weight: 600;
-  color: var(--sage-main);
+  letter-spacing: 1px;
 }
 
-.time-icon {
-  flex-shrink: 0;
+.event-time-badge svg {
+  color: var(--gold);
+  font-size: 13px;
 }
 
-/* ========================================
+/* =========================================
    DATE DISPLAY
-======================================== */
+========================================= */
 
 .minimal-date-display {
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
+
   gap: 20px;
-  max-width: 100%;
-  margin-bottom: 20px;
+
+  margin: 25px auto 20px;
+  color: var(--cream);
 }
 
 .date-col {
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  min-width: 0;
 }
 
-.text-col {
-  font-family: "Cinzel", serif;
-  font-size: 0.78rem;
-  font-weight: 700;
-  line-height: 1.7;
-  color: var(--sage-dark);
-}
+.weekday-col {
+  color: var(--cream-muted);
 
-.year-sub {
-  display: block;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--text-muted);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 1px;
 }
 
 .number-col {
-  padding: 0 22px;
-  border-right: 1px solid var(--sage-border);
-  border-left: 1px solid var(--sage-border);
-  font-family: "Playfair Display", serif;
-  font-size: 3rem;
-  font-weight: 700;
-  line-height: 1.1;
-  color: var(--sage-main);
+  color: var(--cream);
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(65px, 8vw, 90px);
+  font-weight: 500;
+
+  line-height: 1;
 }
 
-/* ========================================
-   LUNAR DATE
-======================================== */
+.date-divider {
+  width: 1px;
+  height: 65px;
+
+  background: rgba(218, 185, 145, 0.65);
+}
+
+.month-col {
+  align-items: flex-start;
+  gap: 5px;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.year-sub {
+  font-size: 19px;
+  font-weight: 500;
+}
+
+/* Lunar date */
 
 .lunar-pill {
   display: flex;
-  align-items: flex-start;
   justify-content: center;
-  gap: 7px;
-  max-width: 100%;
-  font-size: 0.8rem;
-  line-height: 1.7;
-  font-style: italic;
-  color: var(--text-muted);
-  overflow-wrap: anywhere;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+
+  margin: 25px auto 0;
+
+  color: #d2b7a6;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
 }
 
-.lunar-icon {
-  flex-shrink: 0;
-  margin-top: 4px;
-  font-size: 0.8rem;
-  color: var(--sage-main);
+.lunar-pill svg {
+  color: var(--gold);
+  font-size: 12px;
 }
 
-/* ========================================
+/* =========================================
+   FOOTER
+========================================= */
+
+.wedding-card-footer {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+
+  margin-top: 40px;
+  padding-top: 20px;
+
+  border-top: 1px solid rgba(218, 185, 145, 0.22);
+
+  color: rgba(218, 185, 145, 0.7);
+
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.wedding-card-footer svg {
+  color: var(--gold);
+  font-size: 9px;
+}
+
+/* =========================================
    TABLET
-======================================== */
+========================================= */
 
-@media (max-width: 768px) {
-  .wedding-arch-section {
-    padding: 55px 16px;
-  }
-
+@media (max-width: 900px) {
   .arch-card-container {
-    max-width: 600px;
-    padding: 60px 24px 35px;
-    border-radius: 145px 145px 26px 26px;
-  }
-
-  .arch-inner-border {
-    inset: 12px;
-    border-radius: 132px 132px 18px 18px;
-  }
-
-  .header-divider {
-    margin-bottom: 28px;
+    padding: 45px 25px 30px;
   }
 
   .families-container {
-    grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr);
-    gap: 8px;
-    margin-bottom: 34px;
+    gap: 10px;
   }
 
-  .family-box {
-    padding: 20px 9px;
-    border-radius: 14px;
-  }
-
-  .family-title {
-    font-size: 0.68rem;
-    letter-spacing: 0.8px;
-  }
-
-  .parents-name {
-    font-size: 0.78rem;
+  .parents-name strong {
+    font-size: 17px;
   }
 
   .family-location {
-    font-size: 0.67rem;
-  }
-
-  .family-center-icon {
-    width: 42px;
-    height: 42px;
-  }
-
-  .wedding-ring-icon {
-    width: 38px;
-    height: 38px;
-  }
-
-  .hero-couple-names {
-    gap: 16px;
-    margin: 24px 0 30px;
+    font-size: 12px;
   }
 
   .person-name {
-    font-size: clamp(1.8rem, 4.5vw, 2.3rem);
-  }
-
-  .couple-ampersand {
-    font-size: 2.8rem;
+    font-size: clamp(42px, 7vw, 62px);
   }
 }
 
-/* ========================================
+/* =========================================
    MOBILE
-======================================== */
+========================================= */
 
-@media (max-width: 520px) {
+@media (max-width: 600px) {
   .wedding-arch-section {
-    padding: 38px 12px;
+    padding: 12px 8px;
   }
 
   .arch-card-container {
-    padding: 52px 18px 26px;
-    border-radius: 105px 105px 22px 22px;
+    padding: 40px 18px 25px;
+    border-radius: 13px;
   }
 
   .arch-inner-border {
-    inset: 9px;
-    border-radius: 95px 95px 16px 16px;
+    inset: 6px;
+  }
+
+  .main-title {
+    font-size: 29px;
   }
 
   .sub-title-tag {
-    margin-bottom: 8px;
-    font-size: 0.65rem;
-    letter-spacing: 2.5px;
+    font-size: 8px;
+    letter-spacing: 3px;
   }
-
-  .main-title {
-    font-size: clamp(1.55rem, 6vw, 2rem);
-  }
-
-  .header-divider {
-    gap: 10px;
-    margin: 15px 0 25px;
-  }
-
-  /* Mobile: nhà thứ nhất - nhẫn - nhà thứ hai */
 
   .families-container {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto;
-    gap: 12px;
-    margin-bottom: 30px;
-  }
+    grid-template-columns: 1fr;
+    gap: 18px;
 
-  .families-container > .family-box:first-child {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .families-container > .family-center-icon {
-    grid-column: 1;
-    grid-row: 2;
-    display: flex;
-    justify-self: center;
-    align-self: center;
-    width: 48px;
-    height: 48px;
-    margin: 0;
-  }
-
-  .families-container > .family-box:nth-child(2) {
-    grid-column: 1;
-    grid-row: 3;
+    margin: 35px auto;
   }
 
   .family-box {
-    padding: 18px 14px;
-    border-radius: 14px;
-  }
-
-  .family-title {
-    margin-bottom: 8px;
-    font-size: 0.74rem;
-    letter-spacing: 1px;
-  }
-
-  .parents-name {
-    font-size: 0.84rem;
-  }
-
-  .family-location {
-    max-width: 320px;
-    font-size: 0.73rem;
-  }
-
-  .wedding-ring-icon {
-    width: 44px;
-    height: 44px;
-  }
-
-  /* Couple */
-
-  .hero-couple-names {
-    flex-direction: column;
-    gap: 8px;
-    margin: 24px 0 28px;
-  }
-
-  .person-block {
-    flex: initial;
     width: 100%;
   }
 
-  .person-role {
-    margin-bottom: 3px;
-    font-size: 0.65rem;
+  .family-separator {
+    width: 100%;
+    height: 35px;
+
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .family-separator > span {
+    width: auto;
+    height: 1px;
+    flex: 1;
+
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(222, 190, 151, 0.65),
+      transparent
+    );
+  }
+
+  .family-separator img {
+    width: 27px;
+    height: 27px;
+  }
+
+  .family-title {
+    margin-bottom: 10px;
+  }
+
+  .parents-name {
+    font-size: 16px;
+  }
+
+  .parents-name strong {
+    font-size: 19px;
+  }
+
+  .family-location {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .invitation-message {
+    margin: 30px 0;
+  }
+
+  .invitation-message p {
+    font-size: 17px;
+  }
+
+  .hero-couple-names {
+    margin: 35px 0;
   }
 
   .person-name {
-    font-size: clamp(2rem, 9vw, 2.5rem);
-    line-height: 1.3;
+    font-size: clamp(43px, 10vw, 58px);
   }
 
   .couple-ampersand {
-    margin: -5px 0;
-    font-size: 2.4rem;
+    font-size: 55px;
+    margin: 8px 0;
   }
 
-  /* Event */
-
-  .event-details-card {
-    padding: 24px 12px;
-    border-radius: 16px;
+  .event-details-card h5 {
+    font-size: 16px;
   }
 
   .venue-header {
-    font-size: 0.7rem;
-    letter-spacing: 0.8px;
-    line-height: 1.8;
-  }
-
-  .event-time-badge {
-    margin-bottom: 18px;
-    padding: 7px 14px;
-    font-size: 0.78rem;
+    font-size: 18px;
   }
 
   .minimal-date-display {
-    gap: 12px;
-    margin-bottom: 16px;
+    gap: 13px;
   }
 
-  .text-col {
-    font-size: 0.68rem;
+  .weekday-col {
+    font-size: 13px;
   }
 
   .number-col {
-    padding: 0 14px;
-    font-size: 2.5rem;
+    font-size: 68px;
+  }
+
+  .date-divider {
+    height: 55px;
+  }
+
+  .month-col {
+    font-size: 19px;
   }
 
   .year-sub {
-    font-size: 0.68rem;
+    font-size: 17px;
   }
 
   .lunar-pill {
-    gap: 6px;
-    font-size: 0.72rem;
-    text-align: left;
+    font-size: 12px;
+    letter-spacing: 0.7px;
+    line-height: 1.6;
+  }
+
+  .wedding-card-footer {
+    font-size: 7px;
+    letter-spacing: 1px;
+    gap: 7px;
+  }
+
+  .wedding-card-decoration {
+    top: 45%;
+    right: -50px;
+    opacity: 0.6;
   }
 }
 
-/* ========================================
-   SMALL MOBILE
-======================================== */
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
 
 @media (max-width: 360px) {
-  .wedding-arch-section {
-    padding: 28px 8px;
-  }
-
   .arch-card-container {
-    padding: 46px 13px 22px;
+    padding-left: 14px;
+    padding-right: 14px;
   }
 
-  .arch-inner-border {
-    inset: 7px;
-  }
-
-  .main-title {
-    font-size: 1.45rem;
-  }
-
-  .family-box {
-    padding: 16px 10px;
+  .person-name {
+    font-size: 39px;
   }
 
   .minimal-date-display {
-    gap: 8px;
+    gap: 9px;
   }
 
   .number-col {
-    padding: 0 10px;
-    font-size: 2.2rem;
+    font-size: 60px;
   }
 
-  .text-col {
-    font-size: 0.62rem;
-  }
-
-  .event-details-card {
-    padding: 20px 9px;
+  .month-col {
+    font-size: 17px;
   }
 }
 
-/* ========================================
-   ACCESSIBILITY
-======================================== */
+/* =========================================
+   REDUCED MOTION
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .wedding-ring-icon {
-    animation: none;
+  .wedding-arch-section *,
+  .wedding-arch-section *::before,
+  .wedding-arch-section *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   FAMILY INFORMATION - MOBILE 2 COLUMNS
+========================================= */
+
+@media (max-width: 600px) {
+  .families-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+    align-items: stretch;
+    gap: 9px;
+
+    width: 100%;
+    margin: 30px auto;
   }
 
   .family-box {
-    transition: none;
+    min-width: 0;
+    width: 100%;
+    padding: 10px 3px;
+    text-align: center;
+  }
+
+  .family-title {
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    white-space: nowrap;
+  }
+
+  .parents-name {
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 8px 0;
+  }
+
+  .parents-name strong {
+    display: block;
+    font-size: 14px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .family-locations {
+    margin-top: 12px;
+  }
+
+  .family-location {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+
+    font-size: 10px;
+    line-height: 1.5;
+
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+  }
+
+  .family-location svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+    font-size: 9px;
+  }
+
+  /* Đường phân cách ở giữa */
+  .family-separator {
+    width: 1px;
+    height: 100%;
+    min-height: 160px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .family-separator > span {
+    width: 1px;
+    height: auto;
+    flex: 1;
+
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(222, 190, 151, 0.7),
+      transparent
+    );
+  }
+
+  .family-separator img {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+  }
+}
+
+/* Điện thoại nhỏ */
+@media (max-width: 380px) {
+  .families-container {
+    gap: 5px;
+  }
+
+  .family-title {
+    font-size: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .parents-name {
+    font-size: 11px;
+  }
+
+  .parents-name strong {
+    font-size: 12px;
+  }
+
+  .family-location {
+    font-size: 9px;
   }
 }

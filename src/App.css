@@ -1,114 +1,362 @@
-@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
 
 /* ==========================================
-   1. UNIFIED BAGKROUND (TONG XANH - TRẮNG SẠCH)
+   1. BURGUNDY & CHAMPAGNE DESIGN SYSTEM
    ========================================== */
-html,
+
+:root {
+  --wedding-burgundy: #702b3a;
+  --wedding-burgundy-dark: #481824;
+  --wedding-burgundy-deep: #35121c;
+  --wedding-wine: #8d3d4d;
+
+  --wedding-champagne: #ead9bd;
+  --wedding-gold: #bd9860;
+  --wedding-gold-light: #d9bd8d;
+
+  --wedding-cream: #fffaf3;
+  --wedding-cream-dark: #f7efe5;
+  --wedding-white: #ffffff;
+
+  --wedding-text: #49383a;
+  --wedding-muted: #897779;
+  --wedding-border: #eaded4;
+
+  --wedding-shadow: 0 12px 35px rgba(72, 24, 36, 0.07);
+
+  --wedding-radius: 18px;
+}
+
+/* ==========================================
+   2. RESET & GLOBAL
+   ========================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  scroll-behavior: auto;
+  scroll-padding-top: 20px;
+  background: var(--wedding-cream);
+}
+
 body {
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
-  background-color: #fcfdfd; /* Trắng sáng tinh tế, loại bỏ cảm giác ố vàng */
-  scroll-behavior: smooth;
+  width: 100%;
+  min-height: 100vh;
+
   font-family: "Plus Jakarta Sans", sans-serif;
-  color: #1e2923;
+  color: var(--wedding-text);
+
+  background:
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(234, 217, 189, 0.2),
+      transparent 32%
+    ),
+    linear-gradient(145deg, #fffaf5 0%, #fdf8f2 50%, #f8f0e8 100%);
+
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  color: #ffffff;
+  background: var(--wedding-burgundy);
+}
+
+/* ==========================================
+   3. MAIN CONTAINER
+   ========================================== */
 
 .wedding-app-container {
   position: relative;
   width: 100%;
   min-height: 100vh;
-  /* Nền trắng tươi kết hợp các vệt sáng xanh mint mờ */
-  background:
-    radial-gradient(
-      circle at 50% 0%,
-      rgba(16, 82, 45, 0.05) 0%,
-      transparent 60%
-    ),
-    radial-gradient(
-      circle at 10% 30%,
-      rgba(200, 230, 205, 0.25) 0%,
-      transparent 50%
-    ),
-    radial-gradient(
-      circle at 90% 70%,
-      rgba(16, 82, 45, 0.04) 0%,
-      transparent 50%
-    ),
-    #fcfdfd;
-  overflow-x: hidden;
+  overflow-x: clip;
+  isolation: isolate;
 }
 
 .wedding-main-content {
   position: relative;
   z-index: 2;
-  width: 100%;
+
+  width: 60%;
   max-width: 100%;
+  min-height: 100vh;
   margin: 0 auto;
+
+  background-color: var(--wedding-cream);
+
+  background-image:
+    linear-gradient(rgba(255, 250, 243, 0.88), rgba(255, 250, 243, 0.92)),
+    url("./assets/wedding-background.webp");
+
+  background-position: center top;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  box-shadow: 0 0 55px rgba(72, 24, 36, 0.055);
 }
 
 /* ==========================================
-   2. TRONG SUỐT CHO CÁC SECTION CON
+   4. SECTION LAYOUT
    ========================================== */
+
 .seamless-section {
   position: relative;
+  display: block;
+
   width: 100%;
+  max-width: 100%;
+  padding: 0 0 26px;
+
   background: transparent !important;
-  padding: 24px 0;
+  scroll-margin-top: 20px;
+}
+
+.wedding-main-content > footer {
+  position: relative;
+  width: 100%;
+  scroll-margin-top: 20px;
 }
 
 /* ==========================================
-   3. ĐƯỜNG PHÂN CÁCH SẠCH SẼ (SECTION DIVIDER)
+   5. SECTION DIVIDER
    ========================================== */
+
 .section-divider {
   display: flex;
   align-items: center;
   justify-content: center;
+
+  width: 76%;
+  max-width: 360px;
+  margin: 18px auto 22px;
   gap: 15px;
-  margin: 20px auto;
-  width: 80%;
-  max-width: 380px;
-  opacity: 0.7;
+
+  opacity: 0.85;
 }
 
 .divider-line {
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #10522d, transparent);
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--wedding-gold),
+    transparent
+  );
 }
 
 .divider-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--wedding-burgundy);
   font-family: "Playfair Display", serif;
-  font-size: 1.1rem;
-  color: #10522d;
-  font-weight: bold;
+  font-size: 19px;
+  font-weight: 600;
+
+  text-shadow: 0 2px 8px rgba(189, 152, 96, 0.2);
 }
 
 /* ==========================================
-   4. THẺ CARD TRẮNG TINH TẾ (GLASSMORPHISM)
+   6. COMMON CARD STYLE
    ========================================== */
-/* Áp dụng nền trắng mờ viền nét cho các hộp thông tin */
+
 .wedding-main-content section .card,
 .wedding-main-content section .info-box,
 .wedding-main-content section .timeline-item,
 .wedding-main-content section .wish-card,
 .wedding-main-content section .rsvp-container,
 .wedding-main-content section .gallery-wrapper {
-  background: #ffffff !important;
-  border: 1px solid #e1ebe3 !important;
-  box-shadow: 0 10px 25px rgba(16, 82, 45, 0.05) !important;
-  border-radius: 20px !important;
+  border: 1px solid rgba(189, 152, 96, 0.2) !important;
+  border-radius: var(--wedding-radius) !important;
+
+  background: rgba(255, 255, 255, 0.88) !important;
+
+  box-shadow: 0 8px 28px rgba(72, 24, 36, 0.055) !important;
 }
 
 /* ==========================================
-   5. RESPONSIVE
+   7. COMMON TYPOGRAPHY
    ========================================== */
-@media (max-width: 768px) {
+
+.wedding-main-content h1,
+.wedding-main-content h2,
+.wedding-main-content h3 {
+  font-family: "Playfair Display", serif;
+}
+
+.wedding-main-content p {
+  line-height: 1.75;
+}
+
+/* ==========================================
+   8. SCROLLBAR
+   ========================================== */
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8f0e8;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 20px;
+  background: linear-gradient(
+    180deg,
+    var(--wedding-gold),
+    var(--wedding-burgundy)
+  );
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--wedding-burgundy-dark);
+}
+
+/* ==========================================
+   9. RESPONSIVE TABLET
+   ========================================== */
+
+@media (max-width: 1024px) {
+  .wedding-main-content {
+    width: 78%;
+  }
+
   .seamless-section {
-    padding: 12px 0;
+    padding-bottom: 20px;
+  }
+}
+
+/* ==========================================
+   10. RESPONSIVE MOBILE
+   ========================================== */
+
+@media (max-width: 768px) {
+  html,
+  body {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  .wedding-app-container {
+    width: 100%;
+    overflow-x: clip;
+  }
+
+  .wedding-main-content {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;
+
+    background-image:
+      linear-gradient(rgba(255, 250, 243, 0.91), rgba(255, 250, 243, 0.94)),
+      url("./assets/wedding-background.webp");
+
+    background-attachment: scroll;
+    box-shadow: none;
+  }
+
+  .seamless-section {
+    width: 100%;
+    padding-bottom: 14px;
+    scroll-margin-top: 12px;
   }
 
   .section-divider {
-    margin: 12px auto;
+    width: 70%;
+    margin: 12px auto 16px;
+    gap: 11px;
+  }
+
+  .divider-icon {
+    font-size: 17px;
+  }
+
+  .divider-line {
+    height: 1px;
+  }
+
+  .wedding-main-content section .card,
+  .wedding-main-content section .info-box,
+  .wedding-main-content section .timeline-item,
+  .wedding-main-content section .wish-card,
+  .wedding-main-content section .rsvp-container,
+  .wedding-main-content section .gallery-wrapper {
+    border-radius: 15px !important;
+  }
+}
+
+/* ==========================================
+   11. SMALL MOBILE
+   ========================================== */
+
+@media (max-width: 380px) {
+  .section-divider {
+    width: 65%;
+    margin: 10px auto 13px;
+    gap: 9px;
+  }
+
+  .divider-icon {
+    font-size: 15px;
+  }
+
+  .seamless-section {
+    padding-bottom: 10px;
+  }
+}
+
+/* ==========================================
+   12. ACCESSIBILITY
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

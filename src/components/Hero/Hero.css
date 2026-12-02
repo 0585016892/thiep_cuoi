@@ -1,300 +1,727 @@
-@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&display=swap");
 
-:root {
-  --sage-main: #7a8b7b;
-  --sage-soft: #e8eee9;
-  --sage-dark: #2d382e;
-  --cream-bg: #faf8f5;
-  --gold-accent: #d4af37;
-  --text-primary: #1e241f;
-  --text-muted: #5e6b60;
-}
+/* =========================================
+   LUXURY WEDDING - BURGUNDY & CHAMPAGNE
+========================================= */
 
 .editorial-hero {
+  --burgundy: #782d3d;
+  --burgundy-dark: #57202e;
+  --burgundy-light: #9b5360;
+  --champagne: #c5a477;
+  --champagne-light: #e4cba6;
+  --cream: #fff9f1;
+  --cream-dark: #f7ece3;
+  --text: #60464a;
+  --muted: #987d76;
+
   position: relative;
+  isolation: isolate;
   width: 100%;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 80px 20px 40px;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  color: var(--text-primary);
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+
+  padding: clamp(35px, 5vw, 65px) clamp(16px, 4vw, 48px) 22px;
+  color: var(--text);
+  font-family: "Be Vietnam Pro", sans-serif;
 }
 
-/* Background Blur Effecct */
-.hero-blur-bg {
+.editorial-hero *,
+.editorial-hero *::before,
+.editorial-hero *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   BACKGROUND DECORATION
+========================================= */
+
+.hero-decoration {
   position: absolute;
-  inset: -20px;
-  z-index: 1;
-  opacity: 0.15;
-  filter: blur(30px);
+  z-index: -1;
+  width: 180px;
+  height: 180px;
+  border: 1px solid rgba(197, 164, 119, 0.2);
+  border-radius: 50%;
   pointer-events: none;
 }
 
-.hero-blur-bg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.hero-decoration-one {
+  top: -100px;
+  left: -90px;
+  animation: floating 8s ease-in-out infinite;
 }
 
-/* Bố cục chính 2 cột */
+.hero-decoration-two {
+  right: -100px;
+  bottom: -110px;
+  width: 240px;
+  height: 240px;
+  animation: floating 10s ease-in-out infinite reverse;
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
 .hero-main-layout {
   position: relative;
-  z-index: 2;
-  max-width: 1200px;
+  z-index: 1;
+
   width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 50px;
+  grid-template-columns: 1fr 0.85fr;
   align-items: center;
+
+  gap: clamp(20px, 4vw, 55px);
 }
 
-/* CỘT TRÁI */
+/* =========================================
+   LEFT CONTENT
+========================================= */
+
 .hero-text-side {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  min-width: 0;
+  text-align: center;
 }
+
+/* Top label */
 
 .editorial-tag {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: "Cinzel", serif;
-  font-size: 0.85rem;
-  letter-spacing: 4px;
-  color: var(--sage-main);
-  font-weight: 600;
-  margin-bottom: 35px;
-}
-
-.editorial-tag .dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-}
-
-/* Tên xếp tầng phá cách */
-.names-creative {
-  position: relative;
-  width: 100%;
-  margin-bottom: 20px;
-  display: flex;
   justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--burgundy);
+
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 4px;
+
+  animation: fadeDown 1s ease both;
+}
+
+.editorial-tag svg {
+  color: var(--champagne);
+  font-size: 12px;
+}
+
+.tag-line {
+  width: 25px;
+  height: 1px;
+  background: var(--champagne);
+}
+
+/* Couple names */
+
+.names-creative {
+  margin: 30px 0 18px;
+
+  display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 2px;
 }
 
-.groom-name {
-  font-family: "Cinzel", serif;
-  font-size: clamp(2.5rem, 5vw, 4.2rem);
-  font-weight: 700;
-  color: var(--sage-dark);
-  line-height: 1.1;
-  letter-spacing: 1px;
-}
+.names-creative h1 {
+  margin: 0;
 
-.bride-name {
-  font-family: "Great Vibes", cursive;
-  font-size: clamp(3.2rem, 6vw, 5.5rem);
-  color: var(--sage-main);
-  font-weight: 400;
-  margin-left: 40px;
-  margin-top: -10px;
-  line-height: 1;
+  color: var(--burgundy);
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(43px, 5vw, 65px);
+  font-weight: 500;
+
+  letter-spacing: -1.5px;
+  line-height: 1.05;
+
+  text-shadow: 0 3px 15px rgba(120, 45, 61, 0.08);
 }
 
 .ampersand-badge {
-  transform: translateY(-25%);
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid var(--sage-soft);
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  margin: 5px 0 8px;
+
+  color: var(--champagne);
+
   font-family: "Great Vibes", cursive;
-  font-size: 1.8rem;
-  color: var(--gold-accent);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  font-size: 53px;
+  font-weight: 400;
+  line-height: 1;
 }
+
+/* Divider */
+
+.hero-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+
+  margin: 18px 0;
+
+  color: var(--champagne);
+  font-size: 12px;
+
+  animation: fadeUp 1s ease 0.4s both;
+}
+
+.hero-divider span {
+  width: 45px;
+  height: 1px;
+  background: var(--champagne);
+}
+
+/* Quote */
 
 .wedding-quote {
+  max-width: 370px;
+  margin: 0 auto 25px;
+
+  color: #805b5b;
+
   font-family: "Cormorant Garamond", serif;
+  font-size: 21px;
+  font-weight: 500;
   font-style: italic;
-  font-size: 1.25rem;
-  color: var(--text-muted);
-  margin-bottom: 25px;
+
+  letter-spacing: 0.3px;
+  line-height: 1.6;
+
+  animation: fadeUp 1s ease 0.55s both;
 }
 
-/* Chips ngày & địa điểm */
+/* =========================================
+   WEDDING INFORMATION
+========================================= */
+
 .info-chips {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
   gap: 12px;
-  margin-bottom: 30px;
+
+  margin-bottom: 28px;
+
+  animation: fadeUp 1s ease 0.7s both;
 }
 
 .chip {
   display: flex;
   align-items: center;
-  gap: 8px;
-  background: white;
-  padding: 10px 18px;
-  border-radius: 30px;
-  font-size: 0.88rem;
+  justify-content: center;
+  gap: 10px;
+
+  color: var(--burgundy-dark);
+
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+}
+
+.chip svg {
+  color: var(--champagne);
+  font-size: 14px;
+}
+
+/* =========================================
+   COUNTDOWN
+========================================= */
+
+.countdown-heading {
+  margin-bottom: 13px;
+
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 9px;
   font-weight: 500;
-  color: var(--sage-dark);
-  border: 1px solid rgba(122, 139, 123, 0.2);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  letter-spacing: 3px;
+  text-align: center;
 }
 
-.chip-icon {
-  color: var(--sage-main);
+.countdown-heading span {
+  background: linear-gradient(90deg, #9b806a, #d3b17e, #9b806a);
+
+  background-size: 200% auto;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: shimmer 5s linear infinite;
 }
 
-/* Đồng hồ đếm ngược */
 .countdown-container {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  background: white;
-  padding: 18px 25px;
-  border-radius: 16px;
-  border: 1px solid var(--sage-soft);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
-}
-
-.time-block {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 45px;
-}
-
-.time-block .number {
-  font-family: "Cinzel", serif;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--sage-dark);
-}
-
-.time-block .label {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--text-muted);
-  margin-top: 2px;
-}
-
-.colon {
-  font-family: "Cinzel", serif;
-  font-size: 1.2rem;
-  color: var(--sage-main);
-  margin-top: -12px;
-}
-
-/* CỘT PHẢI: Frame Arch */
-.hero-image-side {
   display: flex;
   justify-content: center;
   align-items: center;
+  gap: 9px;
+
+  animation: fadeUp 1s ease 0.9s both;
+}
+
+.time-block {
+  width: 65px;
+  min-height: 68px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(255, 255, 255, 0.75);
+
+  border: 1px solid rgba(197, 164, 119, 0.4);
+  border-radius: 10px;
+
+  box-shadow: 0 5px 15px rgba(87, 32, 46, 0.04);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+
+.time-block:hover {
+  transform: translateY(-5px);
+  background: #fff;
+  box-shadow: 0 10px 25px rgba(120, 45, 61, 0.12);
+}
+
+.number {
+  color: var(--burgundy);
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 32px;
+  font-weight: 600;
+
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  margin-top: 4px;
+
+  color: #a58a78;
+
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+}
+
+/* =========================================
+   RIGHT IMAGE
+========================================= */
+
+.hero-image-side {
+  position: relative;
+
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  animation: fadeRight 1.2s ease 0.3s both;
 }
 
 .arch-frame {
   position: relative;
+
   width: 100%;
-  max-width: 420px;
-  height: 560px;
-  border-radius: 210px 210px 20px 20px; /* Khung vòm nghệ thuật */
+  max-width: 390px;
+
+  padding: 10px;
+
+  background: #fffaf3;
+
+  border: 1px solid rgba(197, 164, 119, 0.7);
+  border-radius: 200px 200px 18px 18px;
+
+  box-shadow: 0 18px 45px rgba(87, 32, 46, 0.13);
+
+  transition:
+    box-shadow 0.5s ease,
+    transform 0.5s ease;
+}
+
+.arch-frame:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 55px rgba(87, 32, 46, 0.2);
+}
+
+.arch-inner {
+  width: 100%;
+  height: clamp(280px, 37vw, 430px);
+
   overflow: hidden;
-  box-shadow: 0 20px 40px rgba(45, 56, 46, 0.15);
+
+  border-radius: 190px 190px 12px 12px;
+  background: #eadbd0;
 }
 
 .photo-main {
   width: 100%;
   height: 100%;
+
+  display: block;
+
   object-fit: cover;
   object-position: center;
-  display: block;
-  cursor: pointer;
+
+  transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.arch-frame:hover .photo-main {
+  transform: scale(1.04);
 }
 
 .frame-border {
   position: absolute;
-  inset: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: 200px 200px 12px 12px;
+  inset: 5px;
+
+  border: 1px solid rgba(197, 164, 119, 0.45);
+  border-radius: 200px 200px 15px 15px;
+
   pointer-events: none;
 }
 
+/* Save date badge */
+
 .save-date-badge {
   position: absolute;
-  bottom: 25px;
   left: 50%;
+  bottom: -22px;
+
   transform: translateX(-50%);
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(8px);
-  padding: 8px 20px;
-  border-radius: 20px;
+
+  width: 175px;
+  padding: 12px 15px;
+
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
-  font-family: "Cinzel", serif;
-  font-size: 0.8rem;
-  letter-spacing: 2px;
-  color: var(--sage-dark);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-  white-space: nowrap;
+  gap: 4px;
+
+  background: var(--burgundy);
+  border: 3px solid #fffaf3;
+  border-radius: 12px;
+
+  color: #fff8ef;
+
+  box-shadow: 0 8px 20px rgba(87, 32, 46, 0.2);
+
+  animation: fadeUp 1s ease 1.2s both;
+  transition: box-shadow 0.4s ease;
 }
 
-.badge-heart {
-  color: #d97777;
-  font-size: 0.75rem;
+.save-date-badge:hover {
+  box-shadow: 0 12px 30px rgba(87, 32, 46, 0.3);
 }
 
-/* Bottom Fade */
-.bottom-wave-fade {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 60px;
-  z-index: 3;
+.save-date-badge svg {
+  color: #e4c69b;
+  font-size: 12px;
+
+  animation: heartbeat 2.5s ease-in-out infinite;
 }
 
-/* Responsive */
-@media (max-width: 992px) {
-  .editorial-tag {
-    margin-bottom: 10px;
+.save-date-badge span {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 8px;
+  letter-spacing: 2.5px;
+}
+
+.save-date-badge strong {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* Photo caption */
+
+.photo-caption {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 40px;
+
+  color: #9b806a;
+
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.photo-caption svg {
+  color: var(--burgundy);
+  font-size: 10px;
+}
+
+/* Bottom note */
+
+.hero-bottom-note {
+  position: relative;
+  z-index: 1;
+
+  margin-top: 35px;
+  padding-top: 16px;
+
+  border-top: 1px solid rgba(197, 164, 119, 0.3);
+
+  text-align: center;
+
+  color: #ae947c;
+
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 8px;
+  letter-spacing: 3px;
+
+  animation: fadeUp 1s ease 1.4s both;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
   }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeRight {
+  from {
+    opacity: 0;
+    transform: translateX(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes floating {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  15% {
+    transform: scale(1.12);
+  }
+
+  30% {
+    transform: scale(1);
+  }
+
+  45% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .hero-main-layout {
+    grid-template-columns: 1fr 0.85fr;
+    gap: 20px;
+  }
+
+  .names-creative h1 {
+    font-size: clamp(37px, 5vw, 50px);
+  }
+
+  .arch-inner {
+    height: 340px;
+  }
+
+  .time-block {
+    width: 58px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .editorial-hero {
+    padding: 35px 16px 20px;
+    border-radius: 0;
+  }
+
   .hero-main-layout {
     grid-template-columns: 1fr;
-    gap: 40px;
-    text-align: center;
+    gap: 35px;
   }
 
   .hero-text-side {
-    align-items: center;
+    order: 1;
   }
 
-  .bride-name {
-    margin-top: 40px;
-    margin-left: 0;
+  .hero-image-side {
+    order: 2;
+  }
+
+  .editorial-tag {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .names-creative {
+    margin-top: 25px;
+  }
+
+  .names-creative h1 {
+    font-size: clamp(43px, 11vw, 58px);
   }
 
   .ampersand-badge {
-    transform: translate(0%, 10%);
+    font-size: 48px;
+  }
+
+  .wedding-quote {
+    font-size: 19px;
+    max-width: 320px;
   }
 
   .info-chips {
-    justify-content: center;
+    gap: 13px;
+  }
+
+  .chip {
+    font-size: 11px;
+  }
+
+  .countdown-container {
+    gap: 7px;
+  }
+
+  .time-block {
+    width: 62px;
+    min-height: 65px;
+  }
+
+  .number {
+    font-size: 29px;
   }
 
   .arch-frame {
-    max-width: 360px;
-    height: 480px;
+    width: 85%;
+    max-width: 320px;
+  }
+
+  .arch-inner {
+    height: 340px;
+  }
+
+  .save-date-badge {
+    width: 165px;
+  }
+
+  .photo-caption {
+    margin-top: 40px;
+  }
+
+  .hero-bottom-note {
+    margin-top: 35px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .editorial-hero {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .names-creative h1 {
+    font-size: 38px;
+  }
+
+  .countdown-container {
+    gap: 5px;
+  }
+
+  .time-block {
+    width: 57px;
+    min-height: 62px;
+  }
+
+  .number {
+    font-size: 26px;
+  }
+
+  .chip {
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-hero *,
+  .editorial-hero *::before,
+  .editorial-hero *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }

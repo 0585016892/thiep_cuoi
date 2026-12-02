@@ -54,6 +54,7 @@ import {
   capNhatMoi,
   capNhatXacNhan,
 } from "../api/guestApi";
+import { getWeddingPartyForGuest, weddingDate } from "../weddingInvitation";
 
 const { Title, Text } = Typography;
 const { Option } = Select;
@@ -348,6 +349,7 @@ const QuanLyKhachMoiContent = () => {
   const taoNoiDungMoi = (record) => {
     const ten = record.hoTen || "bạn";
     const linkThiep = record.link || "[Chưa có link thiệp]";
+    const weddingParty = getWeddingPartyForGuest(record.quanHe);
 
     // Xử lý cách xưng hô đơn giản
     let cachGoi = "bạn";
@@ -365,12 +367,13 @@ const QuanLyKhachMoiContent = () => {
 
     const doiTuong = laCapDoi ? "hai bạn" : cachGoi;
 
-    return `Ngày 27.12.2026, bố mẹ mình sẽ tổ chức lễ cưới cho mình. ❤️
+    return `Ngày ${weddingDate}, bố mẹ mình sẽ tổ chức lễ cưới cho mình. ❤️
 
 Đây là một ngày đặc biệt và ý nghĩa đối với mình cũng như gia đình. Mình rất mong ${doiTuong} có thể sắp xếp thời gian đến chung vui, ăn bữa cơm thân mật và gửi những lời chúc tốt đẹp nhất đến hai vợ chồng mình. 🥰
 
-💒 Ngày vui: 27.12.2026
-📍 Địa điểm: Nhà thờ Đồng Quan, xã Vũ Quý, tỉnh Hưng Yên
+💒 Ngày vui: ${weddingDate}
+🕗 Khai tiệc: ${weddingParty.khaiTiec}
+📍 Địa điểm: ${weddingParty.tenDiaDiem} · ${weddingParty.diaChi}
 💌 Thiệp cưới: ${linkThiep}
 
 Rất mong ${doiTuong} bớt chút thời gian đến chung vui với vợ chồng mình nhé! ❤️`;

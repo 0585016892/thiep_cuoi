@@ -413,16 +413,19 @@ function RSVP() {
           </motion.div>
 
           {/* SUBMIT BUTTON */}
-          <motion.div className="form-action-group" variants={itemVars}>
-            <button
-              type="submit"
-              className="editorial-submit-btn"
-              disabled={loading || dangTaiKhach}
-            >
-              <FaPaperPlane className="btn-icon" />
-              <span>{loading ? "ĐANG GỬI..." : "GỬI LỜI CHÚC PHÚC"}</span>
-            </button>
-          </motion.div>
+          <motion.button
+            type="submit"
+            className="editorial-submit-btn"
+            disabled={loading || dangTaiKhach}
+            whileHover={!loading ? { scale: 1.015 } : {}}
+            whileTap={!loading ? { scale: 0.97 } : {}}
+          >
+            <FaPaperPlane className="btn-icon" />
+
+            <span>
+              {loading ? "ĐANG GỬI LỜI CHÚC..." : "GỬI LỜI CHÚC PHÚC"}
+            </span>
+          </motion.button>
         </motion.form>
       </div>
     </section>

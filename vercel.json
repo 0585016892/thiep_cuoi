@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/nhatrai", "destination": "/index.html" },
+    { "source": "/nhagai", "destination": "/index.html" }
+  ]
+}

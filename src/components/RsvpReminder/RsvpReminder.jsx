@@ -1,20 +1,25 @@
 import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { FaCalendarCheck, FaEnvelopeOpenText, FaTimes } from "react-icons/fa";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import {
+  FaHeart,
+  FaEnvelopeOpenText,
+  FaTimes,
+  FaRegCalendarAlt,
+} from "react-icons/fa";
 import "./RsvpReminder.css";
 
 function RsvpReminder({ onOpenRsvpModal }) {
   const [isVisible, setIsVisible] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    // Tự động hiện banner sau khi người dùng lướt web 2 giây
+    const isDismissed = sessionStorage.getItem("rsvp_reminder_dismissed");
+
+    if (isDismissed) return undefined;
+
     const timer = setTimeout(() => {
-      // Kiểm tra nếu người dùng chưa đóng banner trong phiên truy cập này
-      const isDismissed = sessionStorage.getItem("rsvp_reminder_dismissed");
-      if (!isDismissed) {
-        setIsVisible(true);
-      }
-    }, 2000);
+      setIsVisible(true);
+    }, 2500);
 
     return () => clearTimeout(timer);
   }, []);
@@ -25,65 +30,109 @@ function RsvpReminder({ onOpenRsvpModal }) {
   };
 
   const handleRsvpClick = () => {
+    setIsVisible(false);
+
     if (onOpenRsvpModal) {
       onOpenRsvpModal();
-    } else {
-      // Tìm element theo class sage-rsvp-section
-      const element = document.querySelector(".sage-rsvp-section");
-
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth", block: "start" });
-      } else {
-        // Dự phòng trường hợp tìm theo id nếu có id="rsvp"
-        const elementById =
-          document.getElementById("rsvp-section") ||
-          document.getElementById("rsvp");
-        if (elementById) {
-          elementById.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      }
+      return;
     }
-    setIsVisible(false);
+
+    const element =
+      document.getElementById("rsvp") ||
+      document.getElementById("rsvp-section") ||
+      document.querySelector(".sage-rsvp-section");
+
+    if (element) {
+      element.scrollIntoView({
+        behavior: shouldReduceMotion ? "auto" : "smooth",
+        block: "start",
+      });
+    }
   };
 
   return (
     <AnimatePresence>
       {isVisible && (
-        <motion.div
+        <motion.aside
           className="rsvp-floating-banner"
-          initial={{ opacity: 0, y: 50, scale: 0.9 }}
+          role="dialog"
+          aria-label="Lời nhắc xác nhận tham dự đám cưới"
+          initial={
+            shouldReduceMotion ? false : { opacity: 0, y: 35, scale: 0.94 }
+          }
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 20, scale: 0.9 }}
-          transition={{ type: "spring", stiffness: 260, damping: 20 }}
+          exit={
+            shouldReduceMotion
+              ? { opacity: 0 }
+              : { opacity: 0, y: 20, scale: 0.96 }
+          }
+          transition={{
+            duration: 0.55,
+            ease: [0.22, 1, 0.36, 1],
+          }}
         >
+          <div className="rsvp-banner-decoration">
+            <span className="rsvp-decoration-line" />
+            <FaHeart />
+            <span className="rsvp-decoration-line" />
+          </div>
+
           <button
+            type="button"
             className="rsvp-close-btn"
             onClick={handleClose}
-            aria-label="Đóng"
+            aria-label="Đóng lời nhắc"
           >
             <FaTimes />
           </button>
 
           <div className="rsvp-banner-content">
             <div className="rsvp-icon-wrapper">
-              <FaCalendarCheck className="rsvp-icon" />
+              <FaRegCalendarAlt className="rsvp-icon" />
+              <span className="rsvp-icon-heart">
+                <FaHeart />
+              </span>
             </div>
 
             <div className="rsvp-text-group">
-              <span className="rsvp-tag">NHẮC NHỎ THÂN MẬT</span>
+              <span className="rsvp-tag">A LITTLE REMINDER</span>
+
+              <h3 className="rsvp-heading">
+                Bạn sẽ đến chung vui cùng tụi mình chứ?
+              </h3>
+
               <p className="rsvp-message">
-                Bạn sẽ đến chung vui cùng tụi mình chứ? Hãy xác nhận tham dự
-                nhé! ✨
+                Sự hiện diện của bạn là niềm hạnh phúc của chúng mình. Hãy xác
+                nhận tham dự nhé!
               </p>
+
+              <div className="rsvp-wedding-date">
+                <span />
+                27 . 12 . 2026
+                <span />
+              </div>
             </div>
           </div>
 
           <div className="rsvp-banner-actions">
-            <button className="btn-rsvp-primary" onClick={handleRsvpClick}>
-              <FaEnvelopeOpenText /> Xác nhận ngay
+            <button
+              type="button"
+              className="btn-rsvp-primary"
+              onClick={handleRsvpClick}
+            >
+              <FaEnvelopeOpenText />
+              <span>Xác nhận tham dự</span>
+            </button>
+
+            <button
+              type="button"
+              className="btn-rsvp-later"
+              onClick={handleClose}
+            >
+              Để mình xem sau
             </button>
           </div>
-        </motion.div>
+        </motion.aside>
       )}
     </AnimatePresence>
   );

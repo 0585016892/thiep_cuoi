@@ -17,62 +17,71 @@ import "swiper/css/navigation";
 
 import "yet-another-react-lightbox/styles.css";
 import "./Gallery.css";
-import kiniem5 from "../../assets/anhkiniem/anhcuoi.jpg";
-import kiniem6 from "../../assets/anhkiniem/anhcuoi5.jpg";
-import kiniem7 from "../../assets/anhkiniem/anhcuoi4.jpg";
-import kiniem8 from "../../assets/anhkiniem/anhcuoi6.jpg";
-import kiniem9 from "../../assets/anhkiniem/anhcuoi7.JPG";
-import kiniem10 from "../../assets/anhkiniem/anhcuoi1.jpg";
-import kiniem1 from "../../assets/anhkiniem/kiniem1.JPEG";
-import kiniem2 from "../../assets/anhkiniem/anhcuoi8.JPG";
-import kiniem3 from "../../assets/anhkiniem/kiniem3.JPEG";
-import kiniem4 from "../../assets/anhkiniem/anhcuoi9.JPG";
+import kiniem1 from "../../assets/anhkiniem/anhcuoi1.jpg";
+import kiniem2 from "../../assets/anhkiniem/anhcuoi2.jpg";
+import kiniem3 from "../../assets/anhkiniem/anhcuoi3.jpg";
+import kiniem4 from "../../assets/anhkiniem/anhcuoi4.jpg";
+import kiniem5 from "../../assets/anhkiniem/anhcuoi5.jpg";
+import kiniem6 from "../../assets/anhkiniem/anhcuoi6.jpg";
+import kiniem7 from "../../assets/anhkiniem/anhcuoi7.jpg";
+import kiniem8 from "../../assets/anhkiniem/anhcuoi8.jpg";
+import kiniem9 from "../../assets/anhkiniem/anhcuoi9.jpg";
+import kiniem10 from "../../assets/anhkiniem/anhcuoi10.jpg";
+import kiniem11 from "../../assets/anhkiniem/anhcuoi11.jpg";
+import kiniem12 from "../../assets/anhkiniem/anhcuoi12.jpg";
 function Gallery() {
   const [lightboxIndex, setLightboxIndex] = useState(-1);
 
   const images = [
     {
-      src: kiniem1,
-      title: "Khoảnh Khắc Đáng Nhớ",
+      src: kiniem5,
+      title: "Bên Nhau Bình Yên",
     },
     {
       src: kiniem2,
       title: "Hành Trình Yêu Thương",
     },
     {
+      src: kiniem9,
+      title: "Yêu Thương Đong Đầy",
+    },
+    {
+      src: kiniem1,
+      title: "Khoảnh Khắc Đáng Nhớ",
+    },
+    {
+      src: kiniem11,
+      title: "Hạnh Phúc Giản Đơn",
+    },
+    {
+      src: kiniem7,
+      title: "Những Ngày Hạnh Phúc",
+    },
+    {
       src: kiniem3,
       title: "Ngày Chung Đôi",
     },
     {
-      src: kiniem4,
-      title: "Nụ Cười An Yên",
-    },
-    {
-      src: kiniem5,
-      title: "Bên Nhau Bình Yên",
+      src: kiniem12,
+      title: "Mãi Là Nhà Của Nhau",
     },
     {
       src: kiniem6,
       title: "Trọn Vẹn Ước Mơ",
     },
     {
-      src: kiniem7,
-      title: "Ngày Chung Đôi",
+      src: kiniem10,
+      title: "Một Đời Có Nhau",
     },
     {
-      src: kiniem8,
+      src: kiniem4,
       title: "Nụ Cười An Yên",
     },
     {
-      src: kiniem9,
-      title: "Bên Nhau Bình Yên",
-    },
-    {
-      src: kiniem10,
-      title: "Trọn Vẹn Ước Mơ",
+      src: kiniem8,
+      title: "Cùng Nhau Viết Tiếp",
     },
   ];
-
   return (
     <section className="album-gallery-section">
       <div className="album-container">

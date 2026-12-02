@@ -1,234 +1,507 @@
-@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap");
 
-/* CONTAINER TỔNG VỪA KHÍT MÀN HÌNH */
+/* =========================================
+   BURGUNDY WEDDING TIMELINE
+========================================= */
+
 .compact-v-timeline-section {
+  --wine: #54191d;
+  --wine-dark: #421217;
+  --wine-light: #702a32;
+  --cream: #f8ecdd;
+  --cream-muted: #d9c2ae;
+  --gold: #c8a779;
+
+  position: relative;
   width: 100%;
-  padding: 25px 15px;
+  padding: 35px 15px 40px;
+  overflow: hidden;
+  box-sizing: border-box;
+
   background: transparent;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  display: flex;
-  justify-content: center;
+
+  font-family: "Be Vietnam Pro", sans-serif;
 }
+
+.compact-v-timeline-section * {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   CONTAINER
+========================================= */
 
 .compact-v-container {
   width: 100%;
-  max-width: 860px;
+  max-width: 850px;
   margin: 0 auto;
 }
 
-/* HEADER GỌN */
+/* =========================================
+   HEADER
+========================================= */
+
 .v-timeline-header {
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: 35px;
 }
 
-.v-badge {
-  font-size: 0.65rem;
-  letter-spacing: 2px;
-  color: #10522d;
+.wishes-badge-tag {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 8px;
+
+  color: #a98666;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 3px;
+}
+
+.wishes-badge-tag .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #a98666;
+}
+
+.wishes-title {
+  margin: 0;
+
+  color: #54191d;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(27px, 4vw, 38px);
   font-weight: 700;
-  text-transform: uppercase;
-  background: rgba(16, 82, 45, 0.08);
-  padding: 3px 10px;
-  border-radius: 10px;
+
+  line-height: 1.2;
 }
 
-.v-title {
-  font-family: "Playfair Display", serif;
-  font-size: 1.5rem;
-  color: #10522d;
-  margin: 6px 0 0 0;
-  font-weight: 700;
-}
+/* =========================================
+   TIMELINE WRAPPER
+========================================= */
 
-/* WRAPPER TIMELINE DỌC */
 .v-timeline-wrapper {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 12px; /* Khoảng cách giữa các mục rất ngắn */
-  padding: 10px 0;
+  width: 100%;
+  padding: 5px 0;
 }
 
-/* Trục kẻ chính giữa */
+/* Center line */
+
 .v-center-line {
   position: absolute;
-  top: 15px;
-  bottom: 15px;
+  top: 10px;
+  bottom: 10px;
   left: 50%;
-  width: 2px;
+
+  width: 1px;
+
   background: linear-gradient(
-    180deg,
-    rgba(16, 82, 45, 0.1),
-    #10522d,
-    rgba(16, 82, 45, 0.1)
+    to bottom,
+    transparent,
+    #c8a779 8%,
+    #c8a779 92%,
+    transparent
   );
+
   transform: translateX(-50%);
-  z-index: 1;
 }
 
-/* TỪNG ITEM SỰ KIỆN */
+/* =========================================
+   TIMELINE ITEM
+========================================= */
+
 .v-timeline-item {
   position: relative;
+
   display: flex;
-  width: 100%;
-  z-index: 2;
+  align-items: center;
+
+  width: 50%;
+  min-height: 110px;
+
+  padding: 8px 35px;
+  margin-bottom: 12px;
+}
+
+.v-timeline-item:last-child {
+  margin-bottom: 0;
 }
 
 .v-timeline-item.left-side {
-  justify-content: flex-start;
-  padding-right: 50%;
+  justify-content: flex-end;
+  margin-right: auto;
 }
 
 .v-timeline-item.right-side {
-  justify-content: flex-end;
-  padding-left: 50%;
+  justify-content: flex-start;
+  margin-left: 50%;
 }
 
-/* NODE ICON Ở GIỮA TRỤC */
+/* =========================================
+   NODE ICON
+========================================= */
+
 .v-node-icon {
   position: absolute;
-  top: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 28px;
-  height: 28px;
-  background: #10522d;
-  color: #ffffff;
-  border-radius: 50%;
+  top: 50%;
+
+  z-index: 3;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.75rem;
-  box-shadow:
-    0 0 0 4px #ffffff,
-    0 3px 8px rgba(16, 82, 45, 0.2);
-  z-index: 3;
+
+  width: 34px;
+  height: 34px;
+
+  border: 1px solid #c8a779;
+  border-radius: 50%;
+
+  background: #54191d;
+
+  color: #f5e5ce;
+  font-size: 13px;
+
+  box-shadow: 0 3px 10px rgba(84, 25, 29, 0.15);
+
+  transform: translateY(-50%);
 }
 
-/* CARD NỘI DUNG NHỎ GỌN */
+.left-side .v-node-icon {
+  right: -17px;
+}
+
+.right-side .v-node-icon {
+  left: -17px;
+}
+
+/* =========================================
+   EVENT CARD
+========================================= */
+
 .v-event-card {
-  width: calc(100% - 24px);
-  background: #ffffff !important;
-  border: 1px solid #e1ebe3 !important;
-  border-radius: 14px !important;
-  padding: 12px 14px;
-  box-shadow: 0 4px 15px rgba(16, 82, 45, 0.04) !important;
-  transition: all 0.3s ease;
-}
+  position: relative;
 
-.left-side .v-event-card {
-  margin-right: 24px;
-}
+  width: 100%;
+  max-width: 320px;
 
-.right-side .v-event-card {
-  margin-left: 24px;
+  padding: 15px 17px;
+
+  border: 1px solid rgba(200, 167, 121, 0.35);
+  border-radius: 10px;
+
+  background: linear-gradient(145deg, #fffaf3, #f8eee3);
+
+  box-shadow: 0 5px 15px rgba(84, 25, 29, 0.06);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .v-event-card:hover {
-  border-color: #a8e0b6 !important;
-  box-shadow: 0 6px 20px rgba(16, 82, 45, 0.08) !important;
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+
+  border-color: #c8a779;
+
+  box-shadow: 0 10px 22px rgba(84, 25, 29, 0.12);
 }
 
-/* PHẦN CHỮ TRONG CARD */
+/* =========================================
+   CARD HEADER
+========================================= */
+
 .v-card-header {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  margin-bottom: 4px;
+  gap: 5px;
+
+  margin-bottom: 8px;
 }
 
 .v-time-tag {
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: #10522d;
+  color: #a17b54;
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
 }
 
 .v-event-title {
-  font-family: "Playfair Display", serif;
-  font-size: 1.05rem;
-  color: #1a2e22;
   margin: 0;
+
+  color: #54191d;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 23px;
   font-weight: 700;
+
+  line-height: 1.15;
 }
 
+/* =========================================
+   DESCRIPTION
+========================================= */
+
 .v-event-desc {
-  font-size: 0.75rem;
-  color: #556358;
-  line-height: 1.35;
-  margin: 0 0 8px 0;
+  margin: 0 0 12px;
+
+  color: #78665b;
+
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.65;
 }
+
+/* =========================================
+   CARD FOOTER
+========================================= */
 
 .v-card-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-top: 1px dashed #e1ebe3;
-  padding-top: 6px;
-  gap: 6px;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  padding-top: 9px;
+
+  border-top: 1px solid rgba(200, 167, 121, 0.25);
 }
 
 .v-loc-text {
-  font-size: 0.72rem;
-  color: #2c352b;
-  font-weight: 600;
   display: flex;
   align-items: center;
-  gap: 4px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  gap: 5px;
+
+  min-width: 0;
+  flex: 1;
+
+  color: #765d50;
+
+  font-size: 10px;
+  line-height: 1.5;
 }
 
 .v-loc-icon {
-  color: #10522d;
   flex-shrink: 0;
+  color: #9e6a50;
+  font-size: 11px;
 }
+
+/* Maps button */
 
 .v-map-btn {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  background: #10522d;
-  color: #ffffff;
-  font-size: 0.65rem;
-  padding: 4px 8px;
-  border-radius: 6px;
+  justify-content: center;
+  gap: 5px;
+
+  flex-shrink: 0;
+
+  padding: 5px 10px;
+
+  border: 1px solid rgba(84, 25, 29, 0.2);
+  border-radius: 20px;
+
+  background: #54191d;
+  color: #f8ecdd;
+
+  font-size: 9px;
+  font-weight: 500;
+
   text-decoration: none;
-  font-weight: 600;
-  white-space: nowrap;
+
+  transition: all 0.25s ease;
 }
 
 .v-map-btn:hover {
-  opacity: 0.9;
+  background: #7a3038;
+  color: #fff;
+  border-color: #c8a779;
 }
 
-/* ==========================================
-   OPTIMIZE CHO DI ĐỘNG (DỜI TRỤC VỀ TRÁI)
-   ========================================== */
-@media (max-width: 640px) {
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .compact-v-timeline-section {
+    padding: 28px 12px 35px;
+  }
+
+  .compact-v-container {
+    max-width: 650px;
+  }
+
+  .v-timeline-item {
+    padding-left: 25px;
+    padding-right: 25px;
+  }
+
+  .v-event-card {
+    padding: 13px;
+  }
+
+  .v-event-title {
+    font-size: 21px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .compact-v-timeline-section {
+    padding: 25px 12px 30px;
+  }
+
+  .v-timeline-header {
+    margin-bottom: 25px;
+  }
+
+  .wishes-title {
+    font-size: 29px;
+  }
+
+  /* Timeline line bên trái */
+
   .v-center-line {
-    left: 18px;
+    left: 16px;
     transform: none;
   }
 
-  .v-node-icon {
-    left: 18px;
-    transform: translateX(-50%);
-  }
-
+  .v-timeline-item,
   .v-timeline-item.left-side,
   .v-timeline-item.right-side {
-    padding-left: 36px;
-    padding-right: 0;
+    width: 100%;
+
+    min-height: auto;
+
+    margin: 0 0 13px;
+    padding: 0 0 0 43px;
+
     justify-content: flex-start;
   }
 
-  .left-side .v-event-card,
-  .right-side .v-event-card {
-    margin-left: 0;
-    margin-right: 0;
+  .v-timeline-item:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Node */
+
+  .v-node-icon,
+  .left-side .v-node-icon,
+  .right-side .v-node-icon {
+    top: 20px;
+    left: 0;
+    right: auto;
+
+    width: 32px;
+    height: 32px;
+
+    font-size: 12px;
+
+    transform: none;
+  }
+
+  /* Card */
+
+  .v-event-card {
     width: 100%;
+    max-width: none;
+
+    padding: 12px 14px;
+
+    border-radius: 9px;
+  }
+
+  .v-card-header {
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+
+  .v-time-tag {
+    font-size: 9px;
+  }
+
+  .v-event-title {
+    font-size: 21px;
+  }
+
+  .v-event-desc {
+    font-size: 10px;
+    line-height: 1.55;
+    margin-bottom: 9px;
+  }
+
+  .v-card-footer {
+    padding-top: 8px;
+    gap: 6px;
+  }
+
+  .v-loc-text {
+    font-size: 9px;
+  }
+
+  .v-map-btn {
+    padding: 5px 9px;
+    font-size: 9px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .compact-v-timeline-section {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .v-timeline-item {
+    padding-left: 39px;
+  }
+
+  .v-center-line {
+    left: 15px;
+  }
+
+  .v-node-icon,
+  .left-side .v-node-icon,
+  .right-side .v-node-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .v-event-card {
+    padding: 11px;
+  }
+
+  .v-event-title {
+    font-size: 19px;
+  }
+
+  .v-card-footer {
+    align-items: flex-start;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .v-event-card,
+  .v-map-btn {
+    transition: none;
   }
 }
