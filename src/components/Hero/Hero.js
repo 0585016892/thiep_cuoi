@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import "./Hero.css";
 
-import anhcuoi from "../../assets/anhkiniem/anhcuoi7.jpg";
+import anhcuoi from "../../assets/anhkiniem/anhcuoi7.JPG";
 
 import { FaCalendarAlt, FaMapMarkerAlt, FaHeart } from "react-icons/fa";
 
