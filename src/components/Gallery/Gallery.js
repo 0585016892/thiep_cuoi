@@ -25,7 +25,7 @@ import kiniem5 from "../../assets/anhkiniem/anhcuoi5.jpg";
 import kiniem6 from "../../assets/anhkiniem/anhcuoi6.jpg";
 import kiniem7 from "../../assets/anhkiniem/anhcuoi7.jpg";
 import kiniem8 from "../../assets/anhkiniem/anhcuoi8.jpg";
-import kiniem9 from "../../assets/anhkiniem/anhcuoi9.jpg";
+import kiniem9 from "../../assets/anhkiniem/anhcuoi50.jpg";
 import kiniem10 from "../../assets/anhkiniem/anhcuoi10.jpg";
 import kiniem11 from "../../assets/anhkiniem/anhcuoi11.jpg";
 import kiniem12 from "../../assets/anhkiniem/anhcuoi12.jpg";
