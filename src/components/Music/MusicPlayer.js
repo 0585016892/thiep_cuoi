@@ -8,6 +8,7 @@ import leafRight from "../../assets/Phuong2.webp";
 import anhphongbilopduoi from "../../assets/envelope.webp";
 import anhphongbiloptren from "../../assets/envelope-cut.webp";
 import flower2 from "../../assets/flower2.webp";
+import guestFrame from "../../assets/guest-frame.webp";
 
 import { layKhach } from "../../api/guestApi";
 
@@ -64,10 +65,11 @@ function MusicPlayer() {
   }, [currentTrackIndex, playing]);
 
   const handleOpen = async () => {
-    // KHÔNG CHO PHÁT NẾU ĐANG TẢI TÊN KHÁCH HOẶC ĐANG MỞ
     if (dangTaiKhach || isOpening) return;
 
     setIsOpening(true);
+    setTimeout(() => setCardExited(true), 400);
+    setTimeout(() => setOpened(true), 1850);
 
     try {
       if (audioRef.current) {
@@ -77,16 +79,6 @@ function MusicPlayer() {
     } catch (err) {
       console.log("Không thể tự động phát nhạc:", err);
     }
-
-    // Phase 2: Thiệp xoay thẳng và rút nhô lên trên
-    setTimeout(() => {
-      setCardExited(true);
-    }, 400);
-
-    // Phase 3: Mở sang nội dung chính
-    setTimeout(() => {
-      setOpened(true);
-    }, 2200);
   };
 
   const toggleMusic = () => {
@@ -100,128 +92,128 @@ function MusicPlayer() {
     }
   };
 
+  const guestName = tenKhach || "Quý Khách";
+
   return (
     <>
       <AnimatePresence>
         {!opened && (
           <motion.section
             className="invite-screen"
+            aria-label="Thiệp cưới Khánh Hưng và Trang Trang"
             initial={{ opacity: 1 }}
-            exit={{ opacity: 0, scale: 1.05 }}
-            transition={{ duration: 0.8, ease: "easeInOut" }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.65, ease: "easeInOut" }}
           >
-            <div className="bg-overlay"></div>
-
-            {/* Container Khung Phong Bì */}
             <div
-              className={`envelope-container ${isOpening ? "is-opening" : ""} ${
-                cardExited ? "card-exited" : ""
-              }`}
+              className={`envelope-container ${cardExited ? "card-exited" : ""}`}
             >
-              {/* LỚP 1: Lòng phong bì / Mặt sau */}
-              <img
-                src={anhphongbilopduoi}
-                alt="Phong bì lớp dưới"
-                className="envelope-img back-layer"
-              />
-              <img
-                src={flower2}
-                alt="Ảnh hoa"
-                className="envelope-img back-flower"
-              />
+              <div className="envelope-art">
+                <img
+                  src={anhphongbilopduoi}
+                  alt=""
+                  width="496"
+                  height="500"
+                  className="envelope-img back-layer"
+                />
+                <img
+                  src={flower2}
+                  alt=""
+                  width="811"
+                  height="1938"
+                  className="envelope-img back-flower"
+                />
 
-              {/* LỚP 2: Card Thiệp cưới nghiêng */}
-              <div className="invitation-card-wrapper">
-                <div className="invitation-card">
-                  <div className="leaf-decor left">
-                    <img src={leafLeft} alt="" />
-                  </div>
-                  <div className="leaf-decor right">
-                    <img src={leafRight} alt="" />
-                  </div>
+                <div className="invitation-card-wrapper">
+                  <div className="invitation-card">
+                    <img className="leaf-decor left" src={leafLeft} alt="" />
+                    <img className="leaf-decor right" src={leafRight} alt="" />
 
-                  <div className="card-border"></div>
-
-                  <div className="card-content">
-                    <p className="save-the-date">SAVE THE DATE</p>
-
-                    <h1 className="couple-name">
-                      <div className="name-block">
+                    <div className="card-content">
+                      <p className="save-the-date">SAVE THE DATE</p>
+                      <h1 className="couple-name">
                         <span className="first-name">Khánh Hưng</span>
-                      </div>
-                      <span className="ampersand">&</span>
-                      <div className="name-block">
+                        <span className="ampersand">&</span>
                         <span className="first-name">Trang Trang</span>
+                      </h1>
+
+                      <p className="invitation-text">
+                        Đến dự bữa tiệc thân mật mừng ngày chung đôi của chúng
+                        mình
+                      </p>
+
+                      <div className="date-time">
+                        <p>27 / 12 / 2026</p>
+                        <span className="dot" aria-hidden="true"></span>
+                        <p>CHỦ NHẬT</p>
                       </div>
-                    </h1>
+                    </div>
+                  </div>
+                </div>
 
-                    <p className="invitation-text">
-                      Đến dự bữa tiệc thân mật mừng ngày chung đôi của chúng
-                      mình
-                    </p>
+                <div className="lop3-phongbi">
+                  <img
+                    src={anhphongbiloptren}
+                    alt=""
+                    width="545"
+                    height="376"
+                    className="envelope-img front-layer"
+                  />
 
-                    <div className="date-time">
-                      <p>27 / 12 / 2026</p>
-                      <span className="dot"></span>
-                      <p>CHỦ NHẬT</p>
+                  <div className="guest-section">
+                    <p className="invite-label">Trân trọng kính mời</p>
+                    <div className="guest-name-frame" aria-live="polite">
+                      <img
+                        src={guestFrame}
+                        alt=""
+                        width="496"
+                        height="106"
+                        className="guest-frame-image"
+                      />
+
+                      <AnimatePresence mode="wait">
+                        {dangTaiKhach ? (
+                          <motion.div
+                            className="guest-loading-box"
+                            key="loading"
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.2 }}
+                          >
+                            <span
+                              className="guest-spinner"
+                              aria-hidden="true"
+                            ></span>
+                            <p className="loading-text">
+                              Đang viết tên khách...
+                            </p>
+                          </motion.div>
+                        ) : (
+                          <motion.h2
+                            className={`guest-name-display ${
+                              guestName.length > 24 ? "long-name" : ""
+                            }`}
+                            key="content"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ duration: 0.3 }}
+                          >
+                            {guestName}
+                          </motion.h2>
+                        )}
+                      </AnimatePresence>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* LỚP 3: Nắp & Mặt trước phong bì */}
-              <div
-                className={`lop3-phongbi ${dangTaiKhach ? "disabled" : ""}`}
+              <button
+                type="button"
+                className="invite-open"
+                disabled={dangTaiKhach || isOpening}
                 onClick={handleOpen}
               >
-                <img
-                  src={anhphongbiloptren}
-                  alt="Phong bì lớp trên"
-                  className="envelope-img front-layer"
-                />
-
-                <div className="guest-section">
-                  <AnimatePresence mode="wait">
-                    {dangTaiKhach ? (
-                      /* KHU VỰC LOADING SANG TRỌNG */
-                      <motion.div
-                        className="guest-loading-box"
-                        key="loading"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.3 }}
-                      >
-                        <span className="guest-spinner"></span>
-                        <p className="loading-text">
-                          Đang viết tên quan khách...
-                        </p>
-                      </motion.div>
-                    ) : (
-                      /* KHU VỰC HIỂN THỊ TÊN KHI LOAD XONG */
-                      <motion.div
-                        className="guest-info-box"
-                        key="content"
-                        initial={{ opacity: 0, y: 10, filter: "blur(5px)" }}
-                        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                        transition={{ duration: 0.6, ease: "easeOut" }}
-                      >
-                        <p className="invite-label">Trân trọng kính mời</p>
-                        {tenKhach ? (
-                          <h3 className="guest-name-display">{tenKhach}</h3>
-                        ) : (
-                          <h3 className="guest-name-display default-guest">
-                            Quý Khách
-                          </h3>
-                        )}
-                        <span className="tap-hint">
-                          {isOpening ? "Đang mở..." : "Chạm để mở thiệp"}
-                        </span>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              </div>
+                {isOpening ? "Đang mở thiệp..." : "Chạm để mở thiệp"}
+              </button>
             </div>
           </motion.section>
         )}
@@ -235,14 +227,16 @@ function MusicPlayer() {
       />
 
       {opened && (
-        <div
+        <button
+          type="button"
           className={`music-toggle-btn ${playing ? "playing" : ""}`}
+          aria-label={playing ? "Tạm dừng nhạc" : "Phát nhạc"}
           onClick={toggleMusic}
         >
           <div className="bar"></div>
           <div className="bar"></div>
           <div className="bar"></div>
-        </div>
+        </button>
       )}
     </>
   );

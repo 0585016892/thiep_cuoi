@@ -1,449 +1,411 @@
-@import url("https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap");
+/* Phong bì và thiệp */
+html:has(.invite-screen) {
+  overflow: hidden;
+}
 
-/* MÀN HÌNH CHỜ OVERLAY */
 .invite-screen {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
   z-index: 9999;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: #f7f4ef;
+  display: grid;
+  place-items: center;
   overflow: hidden;
-  box-sizing: border-box;
+  background:
+    radial-gradient(ellipse at 50% 42%, #fffaf3 12%, transparent 68%),
+    linear-gradient(155deg, #f4e9dc, #f8eee5 52%, #eddcd6);
+  color: var(--wedding-burgundy, #702b3a);
   font-family: "Montserrat", sans-serif;
 }
 
-.bg-overlay {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    circle,
-    rgba(255, 255, 255, 0.85) 0%,
-    rgba(238, 232, 222, 0.65) 100%
-  );
-  pointer-events: none;
-}
-
-/* KHUNG PHONG BÌ */
 .envelope-container {
   position: relative;
-  width: 90%;
-  max-width: 360px;
-  height: 520px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  perspective: 1000px;
+  width: min(27rem, calc(100% - 2.5rem), 56vh);
+  width: min(27rem, calc(100% - 2.5rem), 56svh);
+  container-type: inline-size;
+  text-align: center;
 }
 
-.envelope-img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+.envelope-art {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 10 / 13;
   user-select: none;
+}
+
+.envelope-img,
+.leaf-decor,
+.guest-frame-image {
+  display: block;
+  height: auto;
+  pointer-events: none;
   -webkit-user-drag: none;
 }
-/* 1. Định nghĩa keyframes */
-@keyframes swayFlower {
-  0% {
-    transform: rotate(-18deg) scale(1);
-  }
-  50% {
-    transform: rotate(-14deg) scale(1.03); /* Đung đưa nhẹ & nở nhẹ */
-  }
-  100% {
-    transform: rotate(-18deg) scale(1);
-  }
-}
 
-/* 2. Áp dụng vào class */
-.back-flower {
+.envelope-img.back-layer,
+.lop3-phongbi {
   position: absolute;
-  width: 82%;
-  height: 75%;
-  left: -18%;
-  top: -2%;
-  z-index: 2;
-  transform: rotate(-18deg);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  animation: swayFlower 6s ease-in-out infinite;
-  transform-origin: bottom left;
+  inset: auto 0 0;
+  width: 100%;
 }
+
 .envelope-img.back-layer {
-  top: 8%;
+  height: 500px;
+
   z-index: 1;
-  filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.12));
+  filter: drop-shadow(0 3cqw 5cqw rgb(72 24 36 / 24%));
 }
 
-.envelope-img.front-layer {
-  top: 24%;
-  z-index: 3;
-  cursor: pointer;
+.envelope-img.back-flower {
+  position: absolute;
+  z-index: 2;
+  bottom: 43%;
+  left: max(-5%, calc((100cqw - 100vw) / 2 + 3cqw));
+  width: 33%;
+  rotate: -16deg;
+  transform-origin: 50% 88%;
+  animation: sway-flower 6s ease-in-out infinite alternate;
 }
 
-/* TẤM THIỆP ĐẶT NGHIÊNG BÊN TRONG PHONG BÌ */
-/* ==========================================
-   1. KEYFRAMES ANIMATION
-   ========================================== */
-
-/* Keyframe Floating: Nhấp nhô lên xuống nhẹ nhàng */
-@keyframes floatCard {
-  0%,
-  100% {
-    transform: rotate(9deg) translateY(0px);
-  }
-  50% {
-    transform: rotate(9deg) translateY(-8px); /* Nâng nhẹ lên 8px */
+@keyframes sway-flower {
+  to {
+    rotate: -13deg;
   }
 }
-
-/* ==========================================
-   2. BỘ CODE CSS ÁP DỤNG
-   ========================================== */
 
 .invitation-card-wrapper {
   position: absolute;
-  width: 82%;
-  height: 68%;
-  left: 13%;
-  top: 8%;
-  z-index: 2;
-  transform: rotate(9deg);
-  transition:
-    transform 1s cubic-bezier(0.34, 1.25, 0.64, 1),
-    z-index 0.1s linear 0.3s;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  /* 1. Kích hoạt hiệu ứng nhấp nhô lên xuống (3.5 giây/chu kỳ) */
-  animation: floatCard 3.5s ease-in-out infinite;
-}
-
-/* 2. Dải ánh kim phát sáng phủ lên tấm thiệp */
-.invitation-card-wrapper::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -120%;
-  width: 60%;
-  height: 100%;
-  transform: skewX(-25deg); /* Nghiêng dải sáng cho tự nhiên */
-  pointer-events: none; /* Không cản trở click */
-  border-radius: 12px;
-  z-index: 5;
-}
-
-/* ==========================================
-   3. XỬ LÝ KHI BẤM "MỞ THIỆP"
-   ========================================== */
-
-/* Khi rút thiệp ra: Tắt nhấp nhô & tắt ánh kim để thiệp trượt lên chuẩn xác */
-.envelope-container.card-exited .invitation-card-wrapper {
-  animation: none;
-  transform: translateY(-180px) rotate(0deg) scale(1.05);
-  z-index: 4;
-}
-
-.envelope-container.card-exited .invitation-card-wrapper::after {
-  display: none; /* Ẩn ánh kim khi thiệp đã mở hẳn */
+  z-index: 3;
+  top: -2%;
+  left: 50%;
+  width: 74%;
+  aspect-ratio: 4 / 5;
+  transform: translateX(-44%) rotate(11deg);
+  transition: transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .invitation-card {
-  width: 100%;
-  height: 100%;
-  background: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
   position: relative;
-  padding: 22px 16px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
+  height: 100%;
   overflow: hidden;
-  border: 1px solid #f0eae1;
+  padding: 8cqw 4cqw 5cqw;
+  border: 1px solid #e9d5b5;
+  border-radius: 2cqw;
+  background: linear-gradient(150deg, #fffdf8, #fbf2e5);
+  box-shadow: 0 1.5cqw 4cqw rgb(72 24 36 / 16%);
 }
 
-/* Viền & Trang trí lá */
-.card-border {
+.invitation-card::before {
   position: absolute;
-  inset: 8px;
-  border: 1px solid #e2d7c5;
-  border-radius: 8px;
+  inset: 2cqw;
+  border: 1px solid #d8be92;
+  border-radius: 1.2cqw;
+  content: "";
   pointer-events: none;
 }
 
 .leaf-decor {
   position: absolute;
-  width: 55px;
-  height: auto;
-  pointer-events: none;
-  opacity: 0.8;
-  z-index: 1;
-}
-
-.leaf-decor img {
-  width: 100%;
-  height: auto;
+  width: 17%;
+  opacity: 0.54;
 }
 
 .leaf-decor.left {
-  top: 0;
-  left: 0;
-}
-.leaf-decor.right {
-  bottom: 0;
-  right: 0;
+  top: 3.5%;
+  left: 4%;
 }
 
-/* NỘI DUNG THIỆP */
+.leaf-decor.right {
+  right: 4%;
+  bottom: 3.5%;
+  transform: rotate(180deg);
+}
+
 .card-content {
   position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 6.1cqw;
 }
 
-.save-the-date {
-  font-size: 0.65rem;
-  letter-spacing: 3px;
-  color: #8a7b6a;
-  text-transform: uppercase;
-  font-weight: 500;
-  margin-top: 4px;
+.invite-screen .save-the-date {
+  color: #80562e;
+  font-size: clamp(0.5rem, 2.5cqw, 0.7rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.2;
 }
 
 .couple-name {
-  margin: 14px 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-}
-
-.first-name {
-  font-family: "Alex Brush", cursive;
-  font-size: 2.1rem;
-  color: #782d3d;
-  line-height: 1.1;
-}
-
-.ampersand {
-  font-family: "Playfair Display", serif;
-  font-size: 0.9rem;
-  font-style: italic;
-  color: #c5a059;
-}
-
-.guest-section {
-  position: absolute;
-  z-index: 999999;
-  min-height: 42px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  bottom: 6%;
-  right: 22%;
-}
-
-.invite-label {
-  font-size: 0.9rem;
-  color: #fcfcfc;
-  letter-spacing: 1px;
-  margin: 0 0 2px 0;
-  text-transform: uppercase;
-  font-weight: 700;
-}
-
-.guest-name-display {
-  font-family: "Playfair Display", serif;
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: #ffffff;
+  display: grid;
+  justify-items: center;
+  gap: 0.5cqw;
   margin: 0;
 }
 
-.loading-guest {
-  font-size: 0.75rem;
-  color: #999;
-  font-style: italic;
+.first-name {
+  font-family: "Great Vibes", "Snell Roundhand", Georgia, cursive;
+  font-size: 10.5cqw;
+  font-weight: 400;
+  line-height: 1.04;
 }
 
-.invitation-text {
-  font-size: 0.7rem;
-  color: #555;
-  line-height: 1.35;
-  padding: 0 5px;
-  margin: 13px 0;
+.ampersand {
+  color: #966333;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 4.7cqw;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.invite-screen .invitation-text {
+  width: 85%;
+  color: #604c48;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(0.54rem, 3.5cqw, 0.95rem);
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
 .date-time {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  font-size: 0.75rem;
+  gap: 1.8cqw;
+  padding: 2cqw 2.5cqw;
+  border-block: 1px solid #e2cda9;
+  font-size: clamp(0.48rem, 2.5cqw, 0.7rem);
   font-weight: 600;
-  color: #782d3d;
-  letter-spacing: 1px;
-  border-top: 1px dashed #e0d6c8;
-  border-bottom: 1px dashed #e0d6c8;
-  padding: 5px 0;
-  width: 90%;
-  margin: 10px 0;
+  letter-spacing: 0.055em;
+  white-space: nowrap;
 }
 
 .date-time .dot {
-  width: 4px;
-  height: 4px;
-  background-color: #c5a059;
+  width: 0.8cqw;
+  aspect-ratio: 1;
   border-radius: 50%;
+  background: #ad7f45;
 }
 
-/* ANIMATION KHI NHẤN "MỞ THIỆP" */
-.envelope-container.card-exited .invitation-card-wrapper {
-  /* Xoay thiệp thẳng lại, đẩy nhô lên cao và nổi lên trên mặt trước phong bì */
-  transform: translateY(-180px) rotate(0deg) scale(1.05);
+/* Tên khách nằm giữa dấu sáp và họa tiết vàng ở mép phong bì. */
+.lop3-phongbi {
   z-index: 4;
 }
 
-/* NÚT BẬT TẮT NHẠC */
-.music-toggle-btn {
-  position: fixed;
-  bottom: 25px;
-  right: 25px;
-  width: 44px;
-  height: 44px;
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid #e0d6c8;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 3px;
-  cursor: pointer;
-  z-index: 1000;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-}
-
-.music-toggle-btn .bar {
-  width: 3px;
-  height: 14px;
-  background-color: #782d3d;
-  border-radius: 2px;
-}
-
-.music-toggle-btn.playing .bar:nth-child(1) {
-  animation: equalize 1s infinite alternate;
-}
-.music-toggle-btn.playing .bar:nth-child(2) {
-  animation: equalize 1.2s infinite alternate 0.2s;
-}
-.music-toggle-btn.playing .bar:nth-child(3) {
-  animation: equalize 0.8s infinite alternate 0.4s;
-}
-
-@keyframes equalize {
-  0% {
-    height: 5px;
-  }
-  100% {
-    height: 17px;
-  }
-}
-
-@media (max-height: 660px) {
-  .envelope-container {
-    height: 450px;
-  }
-  .envelope-container.card-exited .invitation-card-wrapper {
-    transform: translateY(-140px) rotate(0deg) scale(1.02);
-  }
-}
-/* Khóa tương tác bấm phong bì khi đang tải */
-.lop3-phongbi.disabled {
-  cursor: wait;
-  pointer-events: none;
+.envelope-img.front-layer {
+  height: 310px;
+  width: 100%;
 }
 
 .guest-section {
-  min-height: 80px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: absolute;
+  top: 63%;
+  inset-inline: 18%;
+  display: grid;
+  justify-items: center;
+  gap: 0.7cqw;
+  color: #fff5df;
 }
 
-/* Box Loading Tên Khách */
+.invite-screen .invite-label {
+  font-size: clamp(0.44rem, 2.35cqw, 0.66rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.guest-name-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 496 / 106;
+}
+
+.guest-frame-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+
+.invite-screen .guest-name-display,
+.invite-screen .guest-loading-box {
+  position: relative;
+  width: 75%;
+  color: #694321;
+}
+
+.invite-screen .guest-name-display {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(0.66rem, 4.35cqw, 1.18rem);
+  font-weight: 600;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.invite-screen .guest-name-display.long-name {
+  font-size: 3.35cqw;
+  line-height: 1.08;
+  -webkit-line-clamp: 3;
+}
+
 .guest-loading-box {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 1.4cqw;
 }
 
-/* Spinner quay dạng kim tuyến / rượu vang */
 .guest-spinner {
-  width: 22px;
-  height: 22px;
-  border: 2px solid rgba(139, 38, 62, 0.15);
-  border-top: 2px solid #8b263e;
+  flex: none;
+  width: 3.2cqw;
+  aspect-ratio: 1;
+  border: 1px solid #d9bd93;
+  border-top-color: #80562e;
   border-radius: 50%;
-  animation: spinGuest 0.8s linear infinite;
+  animation: guest-spin 850ms linear infinite;
 }
 
-.loading-text {
-  font-size: 0.82rem;
-  color: #8b263e;
-  font-style: italic;
-  letter-spacing: 0.5px;
-  margin: 0;
-  opacity: 0.8;
-}
-
-/* Nút nhắc bấm mở thiệp khi load xong */
-.tap-hint {
-  display: block;
-  font-size: 0.72rem;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: #ff0000;
-  margin-top: 6px;
-  animation: pulseHint 1.5s infinite ease-in-out;
-}
-
-@keyframes spinGuest {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
+@keyframes guest-spin {
+  to {
     transform: rotate(360deg);
   }
 }
 
-@keyframes pulseHint {
-  0%,
-  100% {
-    opacity: 0.4;
-    transform: scale(0.98);
+.invite-screen .loading-text {
+  font-size: clamp(0.48rem, 2.65cqw, 0.72rem);
+  line-height: 1.22;
+}
+
+.invite-open {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  margin-top: clamp(0.75rem, 4.5cqw, 1.25rem);
+  padding: 0.55rem 1.25rem;
+  border: 1px solid #a36c52;
+  border-radius: 999px;
+  background: var(--wedding-burgundy, #702b3a);
+  box-shadow: 0 5px 16px rgb(72 24 36 / 18%);
+  color: #ffefd6;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  transition:
+    background-color 180ms ease,
+    opacity 250ms ease;
+}
+
+/* Mở thiệp khi bấm nút hoặc chạm vào phong bì. */
+.invite-open::before {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  content: "";
+}
+
+@media (hover: hover) {
+  .invite-open:enabled:hover {
+    background: var(--wedding-burgundy-dark, #481824);
   }
-  50% {
-    opacity: 1;
-    transform: scale(1);
+}
+
+.invite-open:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+
+.invite-open:focus-visible,
+.music-toggle-btn:focus-visible {
+  outline: 2px solid var(--wedding-burgundy, #702b3a);
+  outline-offset: 4px;
+}
+
+.envelope-img.back-layer,
+.envelope-img.back-flower,
+.lop3-phongbi {
+  transition:
+    opacity 550ms ease,
+    transform 750ms ease;
+}
+
+.card-exited .invitation-card-wrapper {
+  z-index: 5;
+  transform: translate(-50%, -8%) scale(1.05);
+}
+
+.card-exited .envelope-img.back-layer,
+.card-exited .envelope-img.back-flower,
+.card-exited .lop3-phongbi {
+  opacity: 0;
+  transform: translateY(12%);
+}
+
+.card-exited .invite-open {
+  opacity: 0;
+}
+
+/* Nút nhạc sau khi mở thiệp */
+.music-toggle-btn {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 1000;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  grid-auto-columns: 3px;
+  grid-auto-flow: column;
+  place-content: center;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 1px solid #c9a574;
+  border-radius: 50%;
+  background: #fff8ef;
+  color: var(--wedding-burgundy, #702b3a);
+  box-shadow: 0 5px 16px rgb(72 24 36 / 16%);
+}
+
+.music-toggle-btn .bar {
+  height: 5px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.music-toggle-btn.playing .bar {
+  height: 16px;
+  animation: equalize 900ms ease-in-out infinite alternate;
+}
+
+.music-toggle-btn.playing .bar:nth-child(2) {
+  animation-delay: -300ms;
+}
+
+.music-toggle-btn.playing .bar:nth-child(3) {
+  animation-delay: -550ms;
+}
+
+@keyframes equalize {
+  to {
+    transform: scaleY(0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invite-screen *,
+  .music-toggle-btn .bar {
+    animation: none !important;
+    transition: none !important;
   }
 }
