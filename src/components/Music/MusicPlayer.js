@@ -3,8 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import "./MusicPlayer.css";
 
 // Assets
-import leafLeft from "../../assets/Phuong.webp";
-import leafRight from "../../assets/Phuong2.webp";
+import phoenix from "../../assets/phoenix.webp";
 import anhphongbilopduoi from "../../assets/envelope.webp";
 import anhphongbiloptren from "../../assets/envelope-cut.webp";
 import flower2 from "../../assets/flower2.webp";
@@ -126,8 +125,8 @@ function MusicPlayer() {
 
                 <div className="invitation-card-wrapper">
                   <div className="invitation-card">
-                    <img className="leaf-decor left" src={leafLeft} alt="" />
-                    <img className="leaf-decor right" src={leafRight} alt="" />
+                    <img className="leaf-decor left" src={phoenix} alt="" />
+                    <img className="leaf-decor right" src={phoenix} alt="" />
 
                     <div className="card-content">
                       <p className="save-the-date">SAVE THE DATE</p>
