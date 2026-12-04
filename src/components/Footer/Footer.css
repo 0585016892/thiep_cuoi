@@ -116,12 +116,12 @@
 
 .footer-couple-name {
   display: flex;
-  flex-direction: column;
   align-items: center;
   gap: 0;
   margin: 14px 0 10px;
   color: var(--footer-cream);
-  font-family: "Playfair Display", serif;
+  font-family: "Great Vibes", "Snell Roundhand", Georgia, cursive;
+
   font-size: clamp(30px, 4vw, 48px);
   font-weight: 400;
   line-height: 1.12;
@@ -129,13 +129,50 @@
 }
 
 .footer-ampersand {
-  margin: 1px 0;
-  color: var(--footer-gold);
+  margin: 1px 25px;
   font-size: 0.58em;
   font-style: italic;
   font-weight: 400;
+
+  background: linear-gradient(
+    110deg,
+    #8f6b35 0%,
+    #c5a477 20%,
+    #fff0c5 38%,
+    #d4af70 50%,
+    #fff8df 62%,
+    #b58a4c 80%,
+    #f3dfad 100%
+  );
+
+  background-size: 220% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: ampersandGoldShine 4s ease-in-out infinite;
+  filter: drop-shadow(0 1px 1px rgba(145, 105, 49, 0.2));
 }
 
+@keyframes ampersandGoldShine {
+  0% {
+    background-position: 100% center;
+  }
+
+  50% {
+    background-position: 0% center;
+  }
+
+  100% {
+    background-position: 100% center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-ampersand {
+    animation: none;
+  }
+}
 .footer-hero-description {
   margin: 6px 0 16px;
   color: rgba(255, 250, 244, 0.73);
@@ -522,24 +559,81 @@
   border-bottom: 1px solid rgba(195, 160, 106, 0.22);
   text-align: center;
 }
-
 .footer-thankyou-ornament {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   margin-bottom: 13px;
   color: var(--footer-gold);
 }
 
+/* Hai đường kẻ ánh kim */
 .footer-thankyou-ornament span {
   width: 30px;
   height: 1px;
-  background: rgba(195, 160, 106, 0.6);
+  flex-shrink: 0;
+
+  background: linear-gradient(
+    90deg,
+    #98713d 0%,
+    #d4af70 25%,
+    #fff3d1 50%,
+    #c5a477 75%,
+    #98713d 100%
+  );
+
+  background-size: 200% 100%;
+  animation: ornamentLineShine 4s ease-in-out infinite;
 }
 
+/* Icon ánh kim */
 .footer-thankyou-ornament svg {
   width: 15px;
   height: 15px;
+  flex-shrink: 0;
+
+  color: #d4af70;
+  stroke: url(#footerGoldGradient);
+  filter: drop-shadow(0 0 3px rgba(212, 175, 112, 0.4));
+
+  animation: ornamentIconShine 3s ease-in-out infinite;
+}
+
+/* Ánh sáng chạy trên đường kẻ */
+@keyframes ornamentLineShine {
+  0% {
+    background-position: 100% 0;
+  }
+
+  50% {
+    background-position: 0 0;
+  }
+
+  100% {
+    background-position: 100% 0;
+  }
+}
+
+/* Icon lấp lánh nhẹ */
+@keyframes ornamentIconShine {
+  0%,
+  100% {
+    opacity: 0.8;
+    filter: drop-shadow(0 0 2px rgba(197, 164, 119, 0.25));
+  }
+
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgba(255, 231, 183, 0.8));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-thankyou-ornament span,
+  .footer-thankyou-ornament svg {
+    animation: none;
+  }
 }
 
 .footer-thankyou h3 {
@@ -575,7 +669,8 @@
 
 .footer-signature strong {
   color: var(--footer-champagne);
-  font-family: "Playfair Display", serif;
+  font-family: "Great Vibes", "Snell Roundhand", Georgia, cursive;
+
   font-size: 17px;
   font-weight: 400;
   font-style: italic;
@@ -656,13 +751,74 @@
   }
 
   .footer-ornament {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
     margin-bottom: 10px;
   }
 
   .footer-ornament span {
+    position: relative;
     width: 25px;
+
+    background: linear-gradient(
+      90deg,
+      #98713d,
+      #d4af70,
+      #fff2ce,
+      #c5a477,
+      #98713d
+    );
+    background-size: 200% 100%;
+    animation: footerGoldLine 4s ease-in-out infinite;
   }
 
+  .footer-ornament::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -100%;
+    width: 45%;
+    height: 200%;
+    background: linear-gradient(
+      105deg,
+      transparent,
+      rgba(255, 255, 255, 0.8),
+      rgba(255, 239, 195, 0.9),
+      transparent
+    );
+    transform: skewX(-20deg);
+    animation: footerOrnamentShine 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes footerOrnamentShine {
+    0%,
+    15% {
+      left: -100%;
+    }
+    65%,
+    100% {
+      left: 150%;
+    }
+  }
+
+  @keyframes footerGoldLine {
+    0%,
+    100% {
+      background-position: 100% center;
+    }
+    50% {
+      background-position: 0% center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .footer-ornament::after,
+    .footer-ornament span {
+      animation: none;
+    }
+  }
   .footer-eyebrow {
     font-size: 7px;
     letter-spacing: 2px;

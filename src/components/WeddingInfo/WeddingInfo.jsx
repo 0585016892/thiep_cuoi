@@ -26,7 +26,7 @@ const WeddingInfo = ({ weddingParty }) => {
     title: "HỌ NHÀ GÁI",
     ong: "Nguyễn Ngọc Ánh",
     ba: "Đoàn Thị Thìn",
-    diaChi1: "Thôn Ngái Đông, xã Quang Bình, tỉnh Hưng Yên",
+    diaChi1: "Thôn Ngái Đông, xã Kiến Xương, tỉnh Hưng Yên",
     diaChi2: "Thôn Đông, xã Quang Bình, tỉnh Thái Bình",
   };
 
@@ -144,7 +144,7 @@ const WeddingInfo = ({ weddingParty }) => {
           transition={{ duration: 0.9, delay: 0.5 }}
         >
           <p>TRÂN TRỌNG BÁO TIN</p>
-          <p>LỄ THÀNH HÔN CỦA CON CHÚNG TÔI</p>
+          <p>LỄ THÀNH HÔN CỦA HAI CON CHÚNG TÔI</p>
         </motion.div>
 
         {/* COUPLE NAMES */}
@@ -203,7 +203,7 @@ const WeddingInfo = ({ weddingParty }) => {
 
           <p className="venue-header">
             {laNhaGai
-              ? "TẠI TƯ GIA NHÀ GÁI"
+              ? "LỄ VU QUY CỬ HÀNH  TẠI TƯ GIA NHÀ GÁI"
               : "LỄ THÀNH HÔN CỬ HÀNH TẠI TƯ GIA NHÀ TRAI"}
           </p>
 
@@ -235,7 +235,19 @@ const WeddingInfo = ({ weddingParty }) => {
         {/* FOOTER */}
         <div className="wedding-card-footer">
           <FaHeart />
-          <span>THANK YOU FOR BEING PART OF OUR STORY</span>
+          <span className="wave-text">
+            {"THANK YOU FOR BEING PART OF OUR STORY"
+              .split("")
+              .map((char, index) => (
+                <span
+                  key={index}
+                  className="wave-letter"
+                  style={{ animationDelay: `${index * 0.06}s` }}
+                >
+                  {char === " " ? "\u00A0" : char}
+                </span>
+              ))}
+          </span>
           <FaHeart />
         </div>
       </motion.div>

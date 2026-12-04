@@ -107,17 +107,89 @@
   animation: fadeDown 1s ease both;
 }
 
+/* Ánh kim trên chữ */
+.editorial-tag {
+  background: linear-gradient(
+    110deg,
+    var(--burgundy) 20%,
+    #a77b42 35%,
+    #fff0cc 45%,
+    #c8a675 55%,
+    var(--burgundy) 70%
+  );
+
+  background-size: 250% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation:
+    fadeDown 1s ease both,
+    editorialShine 4s linear infinite;
+}
+
 .editorial-tag svg {
   color: var(--champagne);
   font-size: 12px;
+  -webkit-text-fill-color: var(--champagne);
+
+  filter: drop-shadow(0 0 3px rgba(218, 185, 145, 0.5));
+  animation: iconMetallic 2.5s ease-in-out infinite;
 }
 
 .tag-line {
+  position: relative;
   width: 25px;
   height: 1px;
+  overflow: hidden;
+
   background: var(--champagne);
 }
 
+.tag-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(90deg, transparent, #fff, #fff3d1, transparent);
+
+  animation: tagLineShine 2.5s ease-in-out infinite;
+}
+
+.tag-line:last-child::after {
+  animation-delay: 1.25s;
+}
+
+@keyframes editorialShine {
+  0% {
+    background-position: 200% center;
+  }
+
+  100% {
+    background-position: -200% center;
+  }
+}
+
+@keyframes iconMetallic {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 2px rgba(218, 185, 145, 0.3));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 6px rgba(255, 235, 190, 0.9));
+  }
+}
+
+@keyframes tagLineShine {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
 /* Couple names */
 
 .names-creative {
@@ -134,7 +206,7 @@
 
   color: var(--burgundy);
 
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Great Vibes", "Snell Roundhand", Georgia, cursive;
   font-size: clamp(43px, 5vw, 65px);
   font-weight: 500;
 
@@ -145,16 +217,44 @@
 }
 
 .ampersand-badge {
-  margin: 5px 0 8px;
-
-  color: var(--champagne);
+  display: block;
+  width: fit-content;
+  margin: 5px auto 8px;
 
   font-family: "Great Vibes", cursive;
   font-size: 53px;
   font-weight: 400;
   line-height: 1;
+
+  background: linear-gradient(
+    110deg,
+    #a77b42 0%,
+    #d4af70 20%,
+    #fff8df 35%,
+    #c49a5a 50%,
+    #fff2ce 65%,
+    #a77b42 85%
+  );
+
+  background-size: 250% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter: drop-shadow(0 1px 2px rgba(166, 124, 70, 0.25));
+
+  animation: ampersandMetallic 3s linear infinite;
 }
 
+@keyframes ampersandMetallic {
+  0% {
+    background-position: 200% center;
+  }
+
+  100% {
+    background-position: -200% center;
+  }
+}
 /* Divider */
 
 .hero-divider {
@@ -171,12 +271,80 @@
   animation: fadeUp 1s ease 0.4s both;
 }
 
+/* Hai đường kẻ ánh kim */
 .hero-divider span {
+  position: relative;
   width: 45px;
   height: 1px;
-  background: var(--champagne);
+  overflow: hidden;
+
+  background: linear-gradient(
+    90deg,
+    rgba(200, 167, 121, 0.3),
+    var(--champagne),
+    rgba(200, 167, 121, 0.3)
+  );
 }
 
+.hero-divider span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffffff,
+    #fff4d6,
+    transparent
+  );
+
+  animation: heroLineShine 2.5s ease-in-out infinite;
+}
+
+.hero-divider span:last-of-type::after {
+  animation-delay: 1.25s;
+}
+
+/* Icon ánh kim */
+.hero-divider svg {
+  background: linear-gradient(
+    135deg,
+    #a77b42,
+    #fff8df,
+    #c8a675,
+    #ffffff,
+    #a77b42
+  );
+
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: heroIconShine 3s linear infinite;
+  filter: drop-shadow(0 0 3px rgba(218, 185, 145, 0.4));
+}
+
+@keyframes heroLineShine {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes heroIconShine {
+  0% {
+    background-position: 200% center;
+  }
+
+  100% {
+    background-position: -200% center;
+  }
+}
 /* Quote */
 
 .wedding-quote {
@@ -724,4 +892,71 @@
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+.wave-word {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+.wave-char {
+  display: inline-block;
+  animation: romanticWave 1.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes romanticWave {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  25% {
+    transform: translateY(-5px);
+  }
+
+  50% {
+    transform: translateY(0);
+  }
+}
+/* Khung hiển thị số */
+.flip-clock {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+
+  perspective: 500px;
+  transform-style: preserve-3d;
+}
+
+/* Từng chữ số */
+.flip-digit {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  min-width: 0.65em;
+
+  position: relative;
+  transform-origin: center center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+
+  font-variant-numeric: tabular-nums;
+  will-change: transform, opacity;
+}
+
+/* Đường chia giữa thẻ số */
+.flip-digit::after {
+  content: "";
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  top: 50%;
+
+  height: 1px;
+
+  background: rgba(255, 255, 255, 0.18);
+  pointer-events: none;
 }

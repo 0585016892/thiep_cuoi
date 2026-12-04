@@ -1,7 +1,10 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import "./App.css";
 import { layKhach } from "./api/guestApi";
-import { getWeddingPartyByPath, getWeddingPartyForGuest } from "./weddingInvitation";
+import {
+  getWeddingPartyByPath,
+  getWeddingPartyForGuest,
+} from "./weddingInvitation";
 
 // Components
 import Hero from "./components/Hero/Hero";
@@ -42,17 +45,25 @@ const SectionDivider = () => (
 // AUTO SCROLL SETTINGS
 // ============================================
 
-const AUTO_SCROLL_SPEED = 55; // Pixel / giây
-const START_DELAY = 2000; // Chờ 2 giây trước khi bắt đầu
-const RESUME_DELAY = 2000; // Chờ 5 giây sau tương tác
-const END_PAUSE = 8000; // Nghỉ 8 giây ở cuối trang
-const RETURN_TOP_DURATION = 1600; // Thời gian quay về đầu trang
+// ============================================
+// AUTO SCROLL SETTINGS
+// ============================================
 
+const AUTO_SCROLL_SPEED = 55; // Máy tính: px/giây
+const MOBILE_SCROLL_SPEED = 25; // Điện thoại: px/giây
+
+const START_DELAY = 2500;
+const RESUME_DELAY = 2000;
+const MOBILE_RESUME_DELAY = 4500;
+
+const END_PAUSE = 8000;
+const RETURN_TOP_DURATION = 1600;
 function useWeddingParty(pathname, isGuestPage) {
   const routeParty = getWeddingPartyByPath(pathname);
-  const guestId = routeParty || isGuestPage
-    ? null
-    : new URLSearchParams(window.location.search).get("guest");
+  const guestId =
+    routeParty || isGuestPage
+      ? null
+      : new URLSearchParams(window.location.search).get("guest");
   const [guestParty, setGuestParty] = useState(null);
 
   useEffect(() => {
@@ -63,20 +74,26 @@ function useWeddingParty(pathname, isGuestPage) {
       let relationship;
       try {
         const result = await layKhach(guestId);
-        relationship = result?.thanhCong === false
-          ? undefined
-          : (result?.khach ?? result)?.quanHe;
+        relationship =
+          result?.thanhCong === false
+            ? undefined
+            : (result?.khach ?? result)?.quanHe;
       } catch (error) {
         console.error("Không thể lấy thông tin khách mời:", error);
       }
 
       if (active) {
-        setGuestParty({ guestId, party: getWeddingPartyForGuest(relationship) });
+        setGuestParty({
+          guestId,
+          party: getWeddingPartyForGuest(relationship),
+        });
       }
     }
 
     loadParty();
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [guestId]);
 
   if (routeParty) return routeParty;
@@ -139,7 +156,7 @@ function App() {
   );
 
   // ============================================
-  // AUTO SCROLL ENGINE
+  // AUTO SCROLL ENGINE - MOBILE FRIENDLY
   // ============================================
 
   useEffect(() => {
@@ -152,14 +169,66 @@ function App() {
       return undefined;
     }
 
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    const scrollSpeed = isMobile ? MOBILE_SCROLL_SPEED : AUTO_SCROLL_SPEED;
+
     enabledRef.current = true;
 
     let mounted = true;
+    let isTouching = false;
 
+    const clearResumeTimer = () => {
+      clearTimeout(resumeTimerRef.current);
+      resumeTimerRef.current = null;
+    };
+
+    const startResumeTimer = (delay) => {
+      clearResumeTimer();
+
+      resumeTimerRef.current = setTimeout(() => {
+        if (!mounted || isTouching) return;
+
+        pausedRef.current = false;
+        lastFrameRef.current = 0;
+      }, delay);
+    };
+
+    // Tạm dừng khi người dùng thao tác
+    const pauseAutoScroll = () => {
+      pausedRef.current = true;
+      lastFrameRef.current = 0;
+
+      clearResumeTimer();
+      clearTimeout(endTimerRef.current);
+      clearTimeout(returnTopTimerRef.current);
+
+      startResumeTimer(isMobile ? MOBILE_RESUME_DELAY : RESUME_DELAY);
+    };
+
+    // Người dùng bắt đầu chạm màn hình
+    const handleTouchStart = () => {
+      isTouching = true;
+      pausedRef.current = true;
+      lastFrameRef.current = 0;
+
+      clearResumeTimer();
+      clearTimeout(endTimerRef.current);
+      clearTimeout(returnTopTimerRef.current);
+    };
+
+    // Người dùng kết thúc thao tác vuốt
+    const handleTouchEnd = () => {
+      isTouching = false;
+
+      // Đợi quán tính cuộn của điện thoại kết thúc
+      startResumeTimer(MOBILE_RESUME_DELAY);
+    };
+
+    // Engine cuộn
     const animateScroll = (timestamp) => {
       if (!mounted || !enabledRef.current) return;
 
-      if (pausedRef.current) {
+      if (pausedRef.current || isTouching) {
         lastFrameRef.current = 0;
       } else {
         const maxScroll = Math.max(
@@ -169,24 +238,23 @@ function App() {
 
         const currentScroll = window.scrollY;
 
-        // Đã đến cuối trang
-        if (currentScroll >= maxScroll - 1) {
+        // Đến cuối trang
+        if (currentScroll >= maxScroll - 2) {
           pausedRef.current = true;
           lastFrameRef.current = 0;
 
           clearTimeout(endTimerRef.current);
 
           endTimerRef.current = setTimeout(() => {
-            if (!mounted) return;
+            if (!mounted || isTouching) return;
 
-            // Quay về đầu trang
             window.scrollTo({
               top: 0,
               behavior: "smooth",
             });
 
             returnTopTimerRef.current = setTimeout(() => {
-              if (!mounted) return;
+              if (!mounted || isTouching) return;
 
               pausedRef.current = false;
               lastFrameRef.current = 0;
@@ -197,41 +265,59 @@ function App() {
             lastFrameRef.current = timestamp;
           }
 
-          // Giới hạn delta để tránh nhảy quá xa khi tab bị treo
-          const deltaTime = Math.min(timestamp - lastFrameRef.current, 50);
+          // Giới hạn delta để tránh nhảy khi tab bị treo
+          const deltaTime = Math.min(timestamp - lastFrameRef.current, 32);
 
           lastFrameRef.current = timestamp;
 
-          const distance = AUTO_SCROLL_SPEED * (deltaTime / 1000);
-          const nextPosition = Math.min(currentScroll + distance, maxScroll);
+          const distance = scrollSpeed * (deltaTime / 1000);
 
-          // CSS html dùng scroll-behavior: auto để tránh giật
-          window.scrollTo(0, nextPosition);
+          window.scrollTo(0, Math.min(currentScroll + distance, maxScroll));
         }
       }
 
       animationRef.current = requestAnimationFrame(animateScroll);
     };
 
-    // Bắt đầu sau START_DELAY
+    // Bắt đầu auto-scroll
     startTimerRef.current = setTimeout(() => {
       if (!mounted) return;
 
       animationRef.current = requestAnimationFrame(animateScroll);
     }, START_DELAY);
 
-    // Tạm dừng khi khách thao tác
-    const handleInteraction = () => {
+    // Máy tính
+    const handlePointerDown = (event) => {
+      // Không xử lý touch ở đây, tránh trùng touchstart
+      if (event.pointerType === "touch") return;
       pauseAutoScroll();
     };
 
-    const interactionEvents = ["wheel", "touchstart", "pointerdown", "keydown"];
+    const handleKeyDown = () => pauseAutoScroll();
+    const handleWheel = () => pauseAutoScroll();
 
-    interactionEvents.forEach((event) => {
-      window.addEventListener(event, handleInteraction, {
-        passive: true,
-      });
+    // Điện thoại
+    window.addEventListener("touchstart", handleTouchStart, {
+      passive: true,
     });
+
+    window.addEventListener("touchend", handleTouchEnd, {
+      passive: true,
+    });
+
+    window.addEventListener("touchcancel", handleTouchEnd, {
+      passive: true,
+    });
+
+    window.addEventListener("pointerdown", handlePointerDown, {
+      passive: true,
+    });
+
+    window.addEventListener("wheel", handleWheel, {
+      passive: true,
+    });
+
+    window.addEventListener("keydown", handleKeyDown);
 
     return () => {
       mounted = false;
@@ -244,11 +330,14 @@ function App() {
 
       cancelAnimationFrame(animationRef.current);
 
-      interactionEvents.forEach((event) => {
-        window.removeEventListener(event, handleInteraction);
-      });
+      window.removeEventListener("touchstart", handleTouchStart);
+      window.removeEventListener("touchend", handleTouchEnd);
+      window.removeEventListener("touchcancel", handleTouchEnd);
+      window.removeEventListener("pointerdown", handlePointerDown);
+      window.removeEventListener("wheel", handleWheel);
+      window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isGuestPage, pauseAutoScroll]);
+  }, [isGuestPage]);
 
   // ============================================
   // ACTIVE SECTION TRACKING

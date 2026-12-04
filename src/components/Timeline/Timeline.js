@@ -23,7 +23,7 @@ const EARLY_EVENTS = [
   {
     icon: <FaCalendarCheck />,
     title: "Lễ Ăn Hỏi",
-    time: "14:00 • 26.12.2026 • 18/11/2026 Âm lịch",
+    time: "14:00 AM• 26.12.2026 • 18/11/2026 Âm lịch",
     location: "Tư gia nhà gái",
     map: "https://maps.app.goo.gl/Wf1Fopbw9sWoW8Ab7",
     description: "Trao gửi sính lễ, đính ước tình yêu trăm năm.",
@@ -31,20 +31,21 @@ const EARLY_EVENTS = [
 ];
 
 function Timeline({ weddingParty }) {
-  const { laNhaGai, khaiTiec, tenDiaDiem, timelineMap, mapUrl } = weddingParty;
+  const { laNhaGai, khaiTiec, tenDiaDiem, timelineMap, mapUrl, tochuc } =
+    weddingParty;
   const timelineData = [
     ...EARLY_EVENTS,
     {
       icon: <FaChurch />,
       title: "Thánh Lễ Hôn Phối",
-      time: `${laNhaGai ? "07:00" : "08:00"} AM • 26.12.2026`,
+      time: `${laNhaGai ? "08:00" : "08:00"} AM • 26.12.2026`,
       location: "Giáo xứ Đồng Quan",
       map: "https://maps.app.goo.gl/qgz9At8wYAMLviVA8",
       description: "Nguyện hứa thủy chung trước Thiên Chúa & gia đình.",
     },
     {
       icon: <FaGlassCheers />,
-      title: "Tiệc Cưới - Lễ Thành Hôn",
+      title: "Tiệc Cưới - " + tochuc,
       time: `${khaiTiec} AM • ${weddingDate}`,
       location: tenDiaDiem,
       map: timelineMap || mapUrl,

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
 import "./Hero.css";
 
 import anhcuoi from "../../assets/anhkiniem/anhcuoi7.JPG";
@@ -253,47 +253,65 @@ function Hero({ weddingParty }) {
               { value: timeLeft.hours, label: "GIỜ" },
               { value: timeLeft.minutes, label: "PHÚT" },
               { value: timeLeft.seconds, label: "GIÂY" },
-            ].map((item, index) => (
-              <motion.div
-                className="time-block"
-                key={item.label}
-                variants={fadeUpVariants}
-                whileHover={
-                  shouldReduceMotion
-                    ? {}
-                    : {
-                        y: -5,
-                        scale: 1.04,
-                      }
-                }
-              >
-                <motion.span
-                  className="number"
-                  key={item.value}
-                  initial={
+            ].map((item) => {
+              const displayValue =
+                targetDate == null ? "–" : String(item.value).padStart(2, "0");
+
+              return (
+                <motion.div
+                  className="time-block"
+                  key={item.label}
+                  variants={fadeUpVariants}
+                  whileHover={
                     shouldReduceMotion
-                      ? false
+                      ? {}
                       : {
-                          opacity: 0.5,
-                          y: 5,
+                          y: -5,
+                          scale: 1.04,
                         }
                   }
-                  animate={{
-                    opacity: 1,
-                    y: 0,
-                  }}
-                  transition={{
-                    duration: 0.25,
-                  }}
                 >
-                  {targetDate == null
-                    ? "–"
-                    : String(item.value).padStart(2, "0")}
-                </motion.span>
+                  <div className="number flip-clock">
+                    <AnimatePresence mode="popLayout" initial={false}>
+                      {displayValue.split("").map((digit, index) => (
+                        <motion.span
+                          className="flip-digit"
+                          key={`${index}-${digit}`}
+                          initial={
+                            shouldReduceMotion
+                              ? false
+                              : {
+                                  rotateX: -90,
+                                  opacity: 0,
+                                }
+                          }
+                          animate={{
+                            rotateX: 0,
+                            opacity: 1,
+                          }}
+                          exit={
+                            shouldReduceMotion
+                              ? {}
+                              : {
+                                  rotateX: 90,
+                                  opacity: 0,
+                                }
+                          }
+                          transition={{
+                            duration: 0.55,
+                            ease: [0.22, 0.61, 0.36, 1],
+                          }}
+                        >
+                          {digit}
+                        </motion.span>
+                      ))}
+                    </AnimatePresence>
+                  </div>
 
-                <span className="label">{item.label}</span>
-              </motion.div>
-            ))}
+                  <span className="label">{item.label}</span>
+                </motion.div>
+              );
+            })}
           </motion.div>
         </motion.div>
 
@@ -397,9 +415,31 @@ function Hero({ weddingParty }) {
               once: true,
             }}
           >
-            <span>FOREVER</span>
+            <span className="wave-word">
+              {"FOREVER".split("").map((char, index) => (
+                <span
+                  className="wave-char"
+                  key={index}
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                >
+                  {char}
+                </span>
+              ))}
+            </span>
+
             <FaHeart />
-            <span>TOGETHER</span>
+
+            <span className="wave-word">
+              {"TOGETHER".split("").map((char, index) => (
+                <span
+                  className="wave-char"
+                  key={index}
+                  style={{ animationDelay: `${(index + 7) * 0.1}s` }}
+                >
+                  {char}
+                </span>
+              ))}
+            </span>
           </motion.div>
         </motion.div>
       </div>
