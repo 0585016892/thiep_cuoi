@@ -25,8 +25,8 @@ const nhaTrai = createWeddingParty({
 const nhaGai = createWeddingParty({
   laNhaGai: true,
   khuVuc: "Thôn Ngái Đông, Xã Kiến Xương, Tỉnh Hưng Yên",
-  donKhach: "07:30",
-  khaiTiec: "08:00",
+  donKhach: "08:00",
+  khaiTiec: "09:00",
   tenDiaDiem: "Tư Gia Nhà Gái",
   diaChi: "20°23'32.3\"N 106°24'18.6\"E",
   mapUrl: "https://www.google.com/maps?q=20.392352741369223,106.402550805051",
