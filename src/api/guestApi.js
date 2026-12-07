@@ -3,8 +3,7 @@
 // ========================================
 
 const API_URL =
-  "https://script.google.com/macros/s/AKfycbzANen1Y3Di1kwk7el0laP00hadjDYVXpZ1QNppPetsmhu34xQLCoh-2ZUG5lPsZkuz/exec";
-
+  "https://script.google.com/macros/s/AKfycbw0alm1spI0OrmOqb-xP2fRzdKj2sbB6NWE4i8jjhpMhEc0lEbQqZ7UTgAx7TmZaFgeqg/exec";
 // ========================================
 // GET API
 // ========================================
