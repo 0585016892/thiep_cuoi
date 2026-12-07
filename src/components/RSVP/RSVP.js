@@ -20,6 +20,8 @@ function RSVP() {
   // ======================
   const guestId = new URLSearchParams(window.location.search).get("guest");
 
+  console.log("RSVP Component Rendered. Guest ID:", guestId);
+
   const [khachInfo, setKhachInfo] = useState(null);
   const [dangTaiKhach, setDangTaiKhach] = useState(false);
 
@@ -180,10 +182,10 @@ function RSVP() {
         // =====================================
 
         // Chỉ lưu lời chúc, không xác nhận tham dự
-        const resultLoiChuc = await xacNhanThamDu("", "", loiChuc);
+        const resultLoiChuc = await xacNhanThamDu("", "", loiChuc, tenNguoiGui);
 
-        if (resultLoiChuc?.thanhCong === false) {
-          throw new Error(resultLoiChuc.thongBao || "Lưu lời chúc thất bại.");
+        if (!resultLoiChuc || resultLoiChuc.thanhCong !== true) {
+          throw new Error(resultLoiChuc?.thongBao || "Lưu lời chúc thất bại.");
         }
       }
 
