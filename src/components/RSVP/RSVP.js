@@ -102,36 +102,20 @@ function RSVP() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!guestId) {
-      Swal.fire({
-        html: `
-          <div class="sage-popup-wrapper">
-            <div class="error-icon-badge">🍃</div>
-            <h2 class="popup-heading">Thiếu thông tin thiệp</h2>
-            <p class="popup-subtext">
-              Vui lòng mở thiệp từ đường link riêng được gửi cho bạn.
-            </p>
-          </div>
-        `,
-        background: "#fdfcf9",
-        confirmButtonText: "Đóng",
-        customClass: {
-          popup: "editorial-sage-popup",
-          confirmButton: "sage-popup-btn error-btn",
-        },
-      });
-      return;
-    }
+    const laKhachMoi = Boolean(guestId);
+    const tenNguoiGui = formData.name.trim();
+    const loiChuc = formData.message.trim();
 
-    if (!formData.name.trim()) {
+    // Kiểm tra họ tên
+    if (!tenNguoiGui) {
       Swal.fire({
         html: `
-          <div class="sage-popup-wrapper">
-            <div class="error-icon-badge">🍃</div>
-            <h2 class="popup-heading">Chưa nhập họ tên</h2>
-            <p class="popup-subtext">Vui lòng nhập tên của bạn.</p>
-          </div>
-        `,
+        <div class="sage-popup-wrapper">
+          <div class="error-icon-badge">🍃</div>
+          <h2 class="popup-heading">Chưa nhập họ tên</h2>
+          <p class="popup-subtext">Vui lòng nhập tên của bạn.</p>
+        </div>
+      `,
         background: "#fdfcf9",
         confirmButtonText: "Đã hiểu",
         customClass: {
@@ -142,15 +126,18 @@ function RSVP() {
       return;
     }
 
-    if (!formData.message.trim()) {
+    // Kiểm tra lời chúc
+    if (!loiChuc) {
       Swal.fire({
         html: `
-          <div class="sage-popup-wrapper">
-            <div class="error-icon-badge">🍃</div>
-            <h2 class="popup-heading">Chưa gửi lời chúc</h2>
-            <p class="popup-subtext">Hãy để lại một lời chúc dành cho dâu rể nhé ❤️</p>
-          </div>
-        `,
+        <div class="sage-popup-wrapper">
+          <div class="error-icon-badge">🍃</div>
+          <h2 class="popup-heading">Chưa gửi lời chúc</h2>
+          <p class="popup-subtext">
+            Hãy để lại một lời chúc dành cho dâu rể nhé ❤️
+          </p>
+        </div>
+      `,
         background: "#fdfcf9",
         confirmButtonText: "Đã hiểu",
         customClass: {
@@ -165,60 +152,99 @@ function RSVP() {
     showLoadingPopup();
 
     try {
-      const giaTriXacNhan = formData.attend === "Có tham dự" ? "Có" : "Không";
+      const giaTriXacNhan = laKhachMoi
+        ? formData.attend === "Có tham dự"
+          ? "Có"
+          : "Không"
+        : "";
 
-      // 1. Cập nhật trạng thái Xác Nhận Tham Dự qua Guest API
-      const resultXacNhan = await xacNhanThamDu(guestId, giaTriXacNhan);
-      if (resultXacNhan && resultXacNhan.thanhCong === false) {
-        throw new Error(
-          resultXacNhan?.thongBao || "Cập nhật xác nhận thất bại.",
-        );
+      if (laKhachMoi) {
+        // =====================================
+        // TRƯỜNG HỢP 1: KHÁCH MỜI CÓ ID
+        // =====================================
+
+        // 1. Cập nhật xác nhận tham dự
+        const resultXacNhan = await xacNhanThamDu(guestId, giaTriXacNhan);
+
+        if (resultXacNhan?.thanhCong === false) {
+          throw new Error(
+            resultXacNhan.thongBao || "Cập nhật xác nhận thất bại.",
+          );
+        }
+
+        // 2. Lưu lời chúc vào ghi chú khách mời
+        await capNhatGhiChu(guestId, loiChuc);
+      } else {
+        // =====================================
+        // TRƯỜNG HỢP 2: KHÁCH LẠ KHÔNG CÓ ID
+        // =====================================
+
+        // Chỉ lưu lời chúc, không xác nhận tham dự
+        const resultLoiChuc = await xacNhanThamDu("", "", loiChuc);
+
+        if (resultLoiChuc?.thanhCong === false) {
+          throw new Error(resultLoiChuc.thongBao || "Lưu lời chúc thất bại.");
+        }
       }
 
-      // 2. Lưu Lời Chúc vào Ghi Chú của khách mời
-      await capNhatGhiChu(guestId, formData.message.trim());
-
-      // 3. Gửi Email thông báo qua EMAILJS (Đặt trong try-catch riêng)
+      // =====================================
+      // GỬI EMAIL THÔNG BÁO
+      // =====================================
       try {
         await emailjs.send(
           "service_tuayi7m",
           "template_u5jkivi",
           {
-            name: formData.name.trim(),
-            attend: formData.attend,
-            message: formData.message.trim(),
-            guestId: guestId,
-            xacNhan: giaTriXacNhan,
+            name: tenNguoiGui,
+            attend: laKhachMoi
+              ? formData.attend
+              : "Khách gửi lời chúc phúc (không có ID)",
+            message: loiChuc,
+            guestId: guestId || "Khách truy cập tự do",
+            xacNhan: laKhachMoi ? giaTriXacNhan : "Không áp dụng",
           },
           "zRoDm7uaLucckV6vI",
         );
       } catch (emailError) {
-        // Ghi log lỗi EmailJS nhưng không throw error để khách vẫn nhận thông báo thành công
         console.warn("EmailJS Service Warning:", emailError);
       }
 
       Swal.close();
 
-      // SUCCESS POPUP
+      // =====================================
+      // THÔNG BÁO THÀNH CÔNG
+      // =====================================
       Swal.fire({
         html: `
-          <div class="sage-popup-wrapper">
-            <div class="success-icon-badge">🌿</div>
-            <span class="popup-tag">WEDDING WISHES</span>
-            <h2 class="popup-heading">Cảm ơn ${formData.name.trim()} rất nhiều!</h2>
-            <p class="popup-subtext">
-              ${
-                formData.attend === "Có tham dự"
-                  ? "Lời chúc ý nghĩa của bạn đã được trao tận tay<br/><strong>Khánh Hưng & Trang Trang</strong> ❤️"
-                  : "Dù không thể tham dự, dâu rể vẫn trân trọng tình cảm trân quý từ bạn ❤️"
-              }
-            </p>
-            <div class="popup-divider"></div>
-            <span class="popup-note">
-              Rất hân hạnh được đón tiếp bạn trong ngày cử hành hôn lễ ✨
-            </span>
-          </div>
-        `,
+        <div class="sage-popup-wrapper">
+          <div class="success-icon-badge">🌿</div>
+          <span class="popup-tag">WEDDING WISHES</span>
+
+          <h2 class="popup-heading">
+            Cảm ơn ${tenNguoiGui} rất nhiều!
+          </h2>
+
+          <p class="popup-subtext">
+            ${
+              laKhachMoi
+                ? formData.attend === "Có tham dự"
+                  ? `Lời chúc ý nghĩa của bạn đã được trao tận tay<br/>
+                     <strong>Khánh Hưng & Trang Trang</strong> ❤️`
+                  : `Dù không thể tham dự, dâu rể vẫn trân trọng
+                     tình cảm quý báu từ bạn ❤️`
+                : `Lời chúc phúc của bạn đã được gửi đến<br/>
+                   <strong>Khánh Hưng & Trang Trang</strong> ❤️`
+            }
+          </p>
+
+          <div class="popup-divider"></div>
+
+          <span class="popup-note">
+            Xin chân thành cảm ơn tình cảm và sự yêu thương
+            mà bạn dành cho hai chúng mình ✨
+          </span>
+        </div>
+      `,
         background: "#fdfcf9",
         confirmButtonText: "Đóng",
         customClass: {
@@ -227,7 +253,7 @@ function RSVP() {
         },
       });
 
-      // Reset form (giữ lại thông tin tên từ API)
+      // Reset form
       setFormData((prev) => ({
         ...prev,
         attend: "Có tham dự",
@@ -237,18 +263,17 @@ function RSVP() {
       console.error("RSVP ERROR:", error);
       Swal.close();
 
-      // ERROR POPUP
       Swal.fire({
         html: `
-          <div class="sage-popup-wrapper">
-            <div class="error-icon-badge">🍃</div>
-            <h2 class="popup-heading">Gửi chưa thành công</h2>
-            <p class="popup-subtext">
-              Có vẻ đường truyền mạng gặp chút trở ngại.<br/>
-              Bạn vui lòng thử lại sau giây lát nhé!
-            </p>
-          </div>
-        `,
+        <div class="sage-popup-wrapper">
+          <div class="error-icon-badge">🍃</div>
+          <h2 class="popup-heading">Gửi chưa thành công</h2>
+          <p class="popup-subtext">
+            Có vẻ đường truyền mạng gặp chút trở ngại.<br/>
+            Bạn vui lòng thử lại sau giây lát nhé!
+          </p>
+        </div>
+      `,
         background: "#fdfcf9",
         confirmButtonText: "Thử lại",
         customClass: {
@@ -332,6 +357,7 @@ function RSVP() {
           viewport={{ once: true, margin: "-30px" }}
         >
           {/* NAME INPUT */}
+          {/* NAME INPUT */}
           <motion.div className="form-input-group" variants={itemVars}>
             <label
               className="field-label"
@@ -344,6 +370,7 @@ function RSVP() {
               <span>
                 <FaUser className="field-icon" /> Họ và tên của bạn
               </span>
+
               {khachInfo && (
                 <span
                   style={{
@@ -358,6 +385,7 @@ function RSVP() {
                 </span>
               )}
             </label>
+
             <div className="input-box-wrapper">
               <input
                 type="text"
@@ -374,26 +402,31 @@ function RSVP() {
           </motion.div>
 
           {/* ATTENDANCE SELECT */}
-          <motion.div className="form-input-group" variants={itemVars}>
-            <label className="field-label">
-              <FaCalendarCheck className="field-icon" /> Bạn sẽ tham dự cùng
-              chúng mình chứ?
-            </label>
-            <div className="input-box-wrapper">
-              <select
-                name="attend"
-                value={formData.attend}
-                onChange={handleChange}
-              >
-                <option value="Có tham dự">
-                  Có, mình chắc chắn sẽ đến tham dự ✨
-                </option>
-                <option value="Không tham dự">
-                  Rất tiếc mình không thể tham dự được
-                </option>
-              </select>
-            </div>
-          </motion.div>
+          {/* ATTENDANCE SELECT - CHỈ HIỆN VỚI KHÁCH CÓ ID */}
+          {guestId && (
+            <motion.div className="form-input-group" variants={itemVars}>
+              <label className="field-label">
+                <FaCalendarCheck className="field-icon" />
+                Bạn sẽ tham dự cùng chúng mình chứ?
+              </label>
+
+              <div className="input-box-wrapper">
+                <select
+                  name="attend"
+                  value={formData.attend}
+                  onChange={handleChange}
+                >
+                  <option value="Có tham dự">
+                    Có, mình chắc chắn sẽ đến tham dự ✨
+                  </option>
+
+                  <option value="Không tham dự">
+                    Rất tiếc mình không thể tham dự được
+                  </option>
+                </select>
+              </div>
+            </motion.div>
+          )}
 
           {/* MESSAGE TEXTAREA */}
           <motion.div className="form-input-group" variants={itemVars}>

@@ -3,7 +3,7 @@
 // ========================================
 
 const API_URL =
-  "https://script.google.com/macros/s/AKfycbw0alm1spI0OrmOqb-xP2fRzdKj2sbB6NWE4i8jjhpMhEc0lEbQqZ7UTgAx7TmZaFgeqg/exec";
+  "https://script.google.com/macros/s/AKfycby4LsqAnrVOT_ZcK33_GbfaBARIA09jaA1_TIUrwW6UxNy8LXGlp77FeX7BFqfitb1C/exec";
 // ========================================
 // GET API
 // ========================================
@@ -333,15 +333,11 @@ export async function capNhatFacebook(id, facebook) {
 // KHÁCH XÁC NHẬN THAM DỰ
 // ========================================
 
-export async function xacNhanThamDu(id, giaTri) {
-  if (!id) {
-    return {
-      thanhCong: false,
-      thongBao: "Thiếu ID khách mời.",
-    };
-  }
+export async function xacNhanThamDu(id, giaTri, loiChuc = "") {
+  // Có ID: xác nhận tham dự
+  // Không có ID: chỉ gửi lời chúc phúc
 
-  if (!giaTri) {
+  if (id && !giaTri) {
     return {
       thanhCong: false,
       thongBao: "Thiếu trạng thái xác nhận.",
@@ -350,10 +346,9 @@ export async function xacNhanThamDu(id, giaTri) {
 
   return await postAPI({
     hanhDong: "xacNhanThamDu",
-
-    id: String(id),
-
-    giaTri: String(giaTri),
+    id: id ? String(id) : "",
+    giaTri: giaTri ? String(giaTri) : "",
+    loiChuc: String(loiChuc || "").trim(),
   });
 }
 
