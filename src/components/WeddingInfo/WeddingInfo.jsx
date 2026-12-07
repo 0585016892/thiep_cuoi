@@ -10,7 +10,7 @@ import {
 import "./WeddingInfo.css";
 import ringImage from "../../assets/Bill.png";
 const WeddingInfo = ({ weddingParty }) => {
-  const { laNhaGai, khaiTiec } = weddingParty;
+  const { laNhaGai, khaiTiec, cuhanhle } = weddingParty;
 
   const nhaTrai = {
     className: "groom-family",
@@ -198,7 +198,11 @@ const WeddingInfo = ({ weddingParty }) => {
           <h5>
             TRÂN TRỌNG KÍNH MỜI QUÝ KHÁCH
             <br />
-            ĐẾN CHUNG VUI CÙNG GIA ĐÌNH CHÚNG TÔI
+            ĐẾN CHUNG VUI VÀ DÙNG BỮA CƠM THÂN MẬT
+            <br />
+            CÙNG GIA ĐÌNH CHÚNG TÔI
+            <br />
+            VÀO LÚC {khaiTiec} SÁNG
           </h5>
 
           <p className="venue-header">
@@ -209,7 +213,7 @@ const WeddingInfo = ({ weddingParty }) => {
 
           <div className="event-time-badge">
             <FaClock />
-            <span>VÀO LÚC {khaiTiec} SÁNG</span>
+            <span>VÀO LÚC {cuhanhle} SÁNG</span>
           </div>
 
           {/* WEDDING DATE */}
